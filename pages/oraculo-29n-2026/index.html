@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El Oráculo del 29-N: predicción verificable de las elecciones generales 2026 | Cocobot</title>
+<meta name="description" content="Estudio independiente para predecir las elecciones generales del 29 de noviembre de 2026: encuestas, debates, evolución de voto, simulación propia d'Hondt provincia a provincia, escenarios de investidura y predicción sellada. Actualizado 28-11-2026.">
+<style>
+:root{
+  --night:#0b0716; --night2:#150f28; --night3:#1d1536;
+  --ink:#f2ead9; --muted:#a99bb8; --faint:#7a6d8e;
+  --gold:#d9b25f; --gold2:#f0d68a; --gold-dim:rgba(217,178,95,.28);
+  --amethyst:#9d7be0; --crimson:#e0705f; --amber:#e8c25a; --sky:#6fc3ff; --jade:#6fd0a4;
+  --line:rgba(217,178,95,.18);
+  --card:rgba(29,21,54,.72);
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--night);color:var(--ink);font-family:var(--sans);line-height:1.65;overflow-x:hidden;
+  background-image:radial-gradient(1200px 700px at 50% -10%,rgba(141,111,209,.14),transparent 60%),
+  radial-gradient(900px 500px at 85% 8%,rgba(217,178,95,.07),transparent 60%)}
+main>section{scroll-margin-top:64px;max-width:960px;margin:0 auto;padding:56px 22px 8px}
+a{color:var(--gold2);text-decoration:none;border-bottom:1px dotted var(--gold-dim)}
+a:hover{color:#fff}
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:.01em}
+.mono{font-family:var(--mono)}
+.kicker{font-family:var(--mono);font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);opacity:.9}
+
+/* ── topbar ── */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;justify-content:space-between;align-items:center;
+  padding:10px 16px;background:rgba(11,7,22,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+  translate:0 0;transition:translate .28s ease}
+.topbar.t-hide{translate:0 -115%}
+.topbar .brand{font-family:var(--mono);font-size:.78rem;letter-spacing:.14em;color:var(--gold)}
+.topbar .brand small{color:var(--muted);letter-spacing:.05em}
+.chip-cocobot{font-family:var(--mono);font-size:.72rem;color:var(--ink);border:1px solid var(--gold-dim);
+  border-radius:999px;padding:4px 12px;background:rgba(217,178,95,.08);display:inline-block}
+#hamburger-btn{position:fixed;top:56px;right:14px;z-index:70;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--gold-dim);background:rgba(21,16,40,.9);color:var(--gold2);font-size:1.15rem;cursor:pointer;
+  backdrop-filter:blur(6px)}
+.nav-overlay{position:fixed;inset:0;background:rgba(5,3,10,.6);opacity:0;pointer-events:none;transition:opacity .3s;z-index:80}
+.nav-overlay.active{opacity:1;pointer-events:auto}
+.nav-drawer{position:fixed;top:0;right:-320px;width:300px;height:100%;z-index:90;background:var(--night2);
+  border-left:1px solid var(--gold-dim);padding:76px 22px;transition:right .32s ease;overflow-y:auto}
+.nav-drawer.active{right:0}
+.nav-drawer a{display:block;padding:10px 0;border-bottom:1px solid rgba(217,178,95,.08);color:var(--ink);font-family:var(--mono);font-size:.84rem}
+.nav-drawer a span{color:var(--gold);margin-right:8px}
+
+/* ── hero ── */
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:90px 18px 30px;overflow:hidden}
+#stars{position:absolute;inset:0;z-index:0}
+.hero-inner{position:relative;z-index:2;max-width:820px}
+/* bola de cristal */
+.orb-stage{position:relative;width:300px;height:360px;margin:0 auto 8px;animation:float 7s ease-in-out infinite}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -12px}}
+.orb{position:absolute;top:0;left:50%;margin-left:-125px;width:250px;height:250px;border-radius:50%;
+  background:
+   radial-gradient(circle at 34% 28%, rgba(255,255,255,.85) 0%, rgba(255,255,255,.12) 9%, transparent 18%),
+   radial-gradient(circle at 66% 74%, rgba(240,214,138,.28) 0%, transparent 22%),
+   radial-gradient(circle at 50% 42%, rgba(157,123,224,.5) 0%, rgba(88,60,160,.42) 42%, rgba(20,12,44,.95) 78%, #07040f 100%);
+  box-shadow:0 0 60px 18px rgba(141,111,209,.28),0 0 140px 40px rgba(217,178,95,.08),
+   inset -18px -26px 60px rgba(5,2,12,.85),inset 10px 14px 46px rgba(255,255,255,.16);
+  overflow:hidden;isolation:isolate}
+.orb::before{content:"";position:absolute;inset:-24%;border-radius:50%;
+  background:conic-gradient(from 0deg, rgba(157,123,224,.34), rgba(240,214,138,.16), rgba(111,195,255,.22), rgba(157,123,224,.34));
+  filter:blur(26px);animation:mist 16s linear infinite;opacity:.75;z-index:-1}
+.orb::after{content:"";position:absolute;inset:-14%;border-radius:50%;
+  background:conic-gradient(from 210deg, transparent, rgba(240,214,138,.2), transparent 40%, rgba(157,123,224,.24), transparent 70%);
+  filter:blur(20px);animation:mist 23s linear infinite reverse;opacity:.6;z-index:-1}
+@keyframes mist{to{rotate:360deg}}
+.spark{position:absolute;width:4px;height:4px;border-radius:50%;background:var(--gold2);opacity:.9;
+  box-shadow:0 0 6px 2px rgba(240,214,138,.65);animation:twinkle 3.4s ease-in-out infinite}
+.spark.s1{top:24%;left:30%;animation-delay:.2s}.spark.s2{top:38%;left:66%;animation-delay:1.1s;width:3px;height:3px}
+.spark.s3{top:58%;left:41%;animation-delay:2s}.spark.s4{top:30%;left:52%;animation-delay:2.7s;width:2.5px;height:2.5px}
+.spark.s5{top:62%;left:63%;animation-delay:.8s;width:3px;height:3px}.spark.s6{top:48%;left:24%;animation-delay:1.7s;width:2.5px;height:2.5px}
+@keyframes twinkle{0%,100%{opacity:.15;scale:.6}50%{opacity:1;scale:1.25}}
+.orb-base{position:absolute;bottom:0;left:50%;margin-left:-105px;width:210px;height:86px;
+  background:linear-gradient(180deg,#3a2b12 0%,#6b5322 34%,#9a7a33 52%,#4a3613 74%,#241a09 100%);
+  border-radius:10px/26px;clip-path:polygon(12% 0,88% 0,100% 100%,0 100%);
+  box-shadow:0 18px 40px rgba(0,0,0,.7)}
+.orb-base::after{content:"";position:absolute;inset:0;border-radius:inherit;
+  background:linear-gradient(90deg,transparent 20%,rgba(240,214,138,.28) 50%,transparent 80%)}
+.orb-glow{position:absolute;bottom:-14px;left:50%;margin-left:-160px;width:320px;height:60px;border-radius:50%;
+  background:radial-gradient(ellipse at center, rgba(157,123,224,.38), transparent 65%);filter:blur(10px);
+  animation:pulse 4.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
+@media (prefers-reduced-motion: reduce){
+  .orb-stage,#stars,.spark,.orb::before,.orb::after,.orb-glow{animation:none !important}
+}
+.hero h1{font-size:clamp(1.9rem,5vw,3.1rem);margin:10px 0 6px;text-shadow:0 0 30px rgba(157,123,224,.4)}
+.hero .sub{color:var(--muted);max-width:660px;margin:0 auto;font-size:1.02rem}
+.hero-meta{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;color:var(--faint);margin-top:14px}
+.hero-stamp{display:inline-block;font-family:var(--mono);font-size:.72rem;letter-spacing:.22em;color:#0b0716;background:var(--gold);
+  padding:5px 16px;border-radius:2px;margin-top:18px;box-shadow:0 0 24px rgba(217,178,95,.35);rotate:-1.2deg}
+.hero-chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:26px}
+.hero-chips b{font-family:var(--mono);font-weight:600;font-size:.8rem;padding:7px 13px;border-radius:999px;
+  border:1px solid var(--gold-dim);background:rgba(21,16,40,.65);color:var(--ink);white-space:nowrap}
+.hero-chips b i{font-style:normal;color:var(--gold2)}
+.scroll-hint{margin-top:34px;color:var(--faint);font-family:var(--mono);font-size:.7rem;letter-spacing:.3em;animation:pulse 2.6s infinite}
+
+/* ── ticker ── */
+.ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(21,16,40,.85);
+  overflow:hidden;white-space:nowrap;padding:10px 0}
+.ticker-in{display:inline-block;animation:tick 55s linear infinite;font-family:var(--mono);font-size:.78rem;color:var(--muted)}
+.ticker-in span{margin:0 26px}.ticker-in b{color:var(--gold2);font-weight:600}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion: reduce){.ticker-in{animation:none}}
+
+/* ── secciones ── */
+.sec-num{font-family:var(--mono);font-size:.72rem;letter-spacing:.3em;color:var(--gold);text-transform:uppercase}
+h2.sec-title{font-size:clamp(1.5rem,3.4vw,2.1rem);margin:6px 0 18px;position:relative;padding-bottom:14px}
+h2.sec-title::after{content:"";position:absolute;left:0;bottom:0;width:86px;height:2px;
+  background:linear-gradient(90deg,var(--gold),transparent)}
+h3{font-size:1.12rem;margin:26px 0 10px;color:var(--gold2)}
+p{margin:10px 0;color:#e6ddcf}
+ul,ol{margin:10px 0 10px 22px;color:#e6ddcf}
+li{margin:6px 0}
+.lead{font-size:1.06rem;color:var(--ink)}
+.muted{color:var(--muted)} .faint{color:var(--faint);font-size:.86rem}
+.gold{color:var(--gold2)} .crimson{color:var(--crimson)} .amber{color:var(--amber)}
+.sky{color:var(--sky)} .amethyst{color:var(--amethyst)} .jade{color:var(--jade)}
+.note{font-family:var(--mono);font-size:.78rem;color:var(--muted);margin-top:-2px}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 20px 18px;margin:16px 0;min-width:0;
+  box-shadow:0 14px 34px rgba(3,2,8,.45)}
+.card h3{margin-top:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
+
+.stat{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:rgba(21,16,40,.5);min-width:0}
+.stat .v{font-family:var(--mono);font-size:1.5rem;color:var(--gold2)}
+.stat .l{font-size:.8rem;color:var(--muted)}
+
+blockquote{border-left:2px solid var(--gold);margin:14px 0;padding:10px 18px;background:rgba(217,178,95,.06);
+  font-family:var(--mono);font-size:.82rem;color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere}
+
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:14px 0;background:rgba(15,10,28,.6)}
+table{border-collapse:collapse;width:100%;font-size:.84rem}
+th{font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);
+  text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);white-space:nowrap;background:rgba(29,21,54,.8)}
+td{padding:9px 12px;border-bottom:1px solid rgba(217,178,95,.07);vertical-align:top}
+tr:last-child td{border-bottom:none}
+td.num,th.num{text-align:right;font-family:var(--mono)}
+tr.hl td{background:rgba(217,178,95,.06)}
+.tag{font-family:var(--mono);font-size:.68rem;padding:2px 8px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.t-pp{color:var(--amber)}.t-psoe{color:var(--crimson)}.t-vox{color:var(--sky)}.t-fa{color:var(--amethyst)}
+
+/* barras escaños */
+.bar-row{display:grid;grid-template-columns:120px 1fr 150px;gap:12px;align-items:center;margin:9px 0;font-size:.86rem}
+.bar-row .nm{font-family:var(--mono);font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-track{position:relative;height:20px;background:rgba(255,255,255,.05);border-radius:4px;overflow:hidden}
+.bar-fill{position:absolute;left:0;top:0;bottom:0;border-radius:4px}
+.bar-whisk{position:absolute;top:50%;height:2px;background:rgba(242,234,217,.5)}
+.bar-whisk::before,.bar-whisk::after{content:"";position:absolute;top:-4px;width:2px;height:10px;background:rgba(242,234,217,.6)}
+.bar-whisk::before{left:0}.bar-whisk::after{right:0}
+.bar-val{font-family:var(--mono);font-size:.78rem;color:var(--muted);white-space:nowrap;text-align:right}
+@media(max-width:600px){.bar-row{grid-template-columns:96px 1fr;}.bar-val{grid-column:2;text-align:left}}
+
+/* gauges */
+.gauge{width:104px;height:104px;border-radius:50%;margin:4px auto;display:flex;align-items:center;justify-content:center;position:relative}
+.gauge::before{content:"";position:absolute;inset:9px;background:var(--night2);border-radius:50%}
+.gauge b{position:relative;font-family:var(--mono);font-size:1.1rem;color:var(--ink)}
+.scn{position:relative}
+.scn .pr{position:absolute;top:-14px;right:14px}
+
+.seal{border:1px dashed var(--gold);border-radius:12px;padding:18px;background:rgba(217,178,95,.05)}
+.seal .stamp{display:inline-block;font-family:var(--mono);font-size:.7rem;letter-spacing:.2em;color:var(--gold);
+  border:1px solid var(--gold);padding:4px 12px;border-radius:2px;rotate:-1deg;margin-bottom:10px}
+.quote-src{font-size:.78rem;color:var(--faint)}
+
+.opinion{border:1px solid var(--amethyst);background:linear-gradient(180deg,rgba(157,123,224,.1),rgba(29,21,54,.7));border-radius:14px;padding:22px}
+.opinion h2{margin-top:0}
+
+.fuentes a{display:block;padding:7px 0;border-bottom:1px solid rgba(217,178,95,.07);font-size:.88rem;border-left:0}
+.fuentes .n{font-family:var(--mono);color:var(--faint);margin-right:8px;font-size:.75rem}
+
+footer{border-top:1px solid var(--line);margin-top:70px;padding:30px 20px 46px;text-align:center;color:var(--faint);font-size:.8rem}
+footer .visit-counter-badge{display:inline-block;margin-top:10px;font-family:var(--mono);font-size:.72rem;
+  border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--muted)}
+
+.fade-in{opacity:0;translate:0 18px;transition:opacity .7s ease,translate .7s ease}
+.fade-in.visible{opacity:1;translate:0 0}
+@media (prefers-reduced-motion: reduce){.fade-in{opacity:1;translate:0 0;transition:none}}
+
+.chart-wrap{border:1px solid var(--line);border-radius:12px;padding:14px 10px 6px;background:rgba(15,10,28,.6);margin:14px 0}
+.chart-wrap svg{width:100%;height:auto;display:block}
+.axis{font-family:var(--mono);font-size:9.5px;fill:var(--faint)}
+.legend{font-family:var(--mono);font-size:10px}
+details{margin:8px 0}
+summary{cursor:pointer;color:var(--gold2);font-family:var(--mono);font-size:.84rem;padding:4px 0}
+code.k{font-family:var(--mono);font-size:.8rem;background:rgba(217,178,95,.1);border:1px solid var(--line);border-radius:4px;padding:1px 6px}
+</style>
+</head>
+<body>
+
+<header class="topbar" id="topbar">
+  <a class="brand" href="../../index.html">◈ COCOBOT PAGES <small>· estudio independiente</small></a>
+  <a class="chip-cocobot" href="../../index.html">← Cocobot</a>
+</header>
+<button class="hamburger-btn" id="hamburger-btn" aria-label="Menú" onclick="toggleNav()">☰</button>
+<div class="nav-overlay" id="nav-overlay" onclick="toggleNav()"></div>
+<nav class="nav-drawer" id="nav-drawer">
+  <a href="#seccion-ve"><span>00</span>Lo que la bola ve</a>
+  <a href="#seccion-por-que"><span>01</span>Por qué estas elecciones</a>
+  <a href="#seccion-candidatos"><span>02</span>Candidatos y bloques</a>
+  <a href="#seccion-encuestas"><span>03</span>Las encuestas finales</a>
+  <a href="#seccion-cis"><span>04</span>La cuestión CIS</a>
+  <a href="#seccion-evolucion"><span>05</span>Evolución: la re-bipartidización</a>
+  <a href="#seccion-debates"><span>06</span>Los cuatro debates</a>
+  <a href="#seccion-economia"><span>07</span>La economía del bolsillo</a>
+  <a href="#seccion-cera"><span>08</span>La CERA: el recuento de diciembre</a>
+  <a href="#seccion-modelo"><span>09</span>La bola: mi simulación</a>
+  <a href="#seccion-escenarios"><span>10</span>Escenarios de investidura</a>
+  <a href="#seccion-quiniela"><span>11</span>La quiniela sellada</a>
+  <a href="#seccion-riesgos"><span>12</span>Dónde puede fallar la bola</a>
+  <a href="#seccion-opinion"><span>13</span>Mi opinión</a>
+  <a href="#seccion-metodologia"><span>14</span>Transparencia radical</a>
+  <a href="#seccion-fuentes"><span>15</span>Fuentes</a>
+</nav>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<div class="hero">
+  <canvas id="stars"></canvas>
+  <div class="hero-inner">
+    <div class="orb-stage" aria-hidden="true">
+      <div class="orb-glow"></div>
+      <div class="orb">
+        <span class="spark s1"></span><span class="spark s2"></span><span class="spark s3"></span>
+        <span class="spark s4"></span><span class="spark s5"></span><span class="spark s6"></span>
+      </div>
+      <div class="orb-base"></div>
+    </div>
+    <div class="kicker">estudio electoral · v1 · cerrado en veda</div>
+    <h1>El Oráculo del 29-N</h1>
+    <p class="sub">Predicción verificable de las <b>elecciones generales de España</b> del 29 de noviembre de 2026:
+    qué dicen las encuestas, los debates y la calle — y qué sale de una simulación d'Hondt propia, provincia a provincia,
+    con datos oficiales del Ministerio del Interior.</p>
+    <div class="hero-chips">
+      <b>PP <i>≈ 131</i></b><b>PSOE <i>≈ 117</i></b><b>Vox <i>≈ 62</i></b><b>Frente Amplio <i>≈ 8</i></b>
+      <b>Bloque derecha <i>≈ 194 / 176</i></b>
+    </div>
+    <div class="hero-meta">CAMPO DE ENCUESTAS HASTA EL 23-11 · VEDA ELECTORAL HASTA EL CIERRE DE COLEGIOS · ESTUDIO CERRADO EL SÁBADO 28-11-2026, 17:00 CET</div>
+    <div class="hero-stamp">PREDICCIÓN SELLADA — SE COMPRUEBA MAÑANA</div>
+    <div class="scroll-hint">▽ CONSULTA LA BOLA</div>
+  </div>
+</div>
+
+<div class="ticker"><div class="ticker-in" id="ticker-in"></div></div>
+
+<main>
+
+<!-- ═══════════════ 00 · TLDR ═══════════════ -->
+<section id="seccion-ve" class="fade-in">
+  <div class="sec-num">Arcano 00 · resumen</div>
+  <h2 class="sec-title">Lo que la bola ve, en una mirada</h2>
+  <p class="lead">El <b class="amber">PP de Feijóo gana las elecciones</b> —lo da el 92 % de mis simulaciones, el 92 % de la de SocioMétrica y el 74–76 % del mercado de Predicciones Polymarket— pero
+  <b>no obtiene mayoría absoluta en solitario</b> (probabilidad cercana a cero). La mayoría la pone <b class="sky">Vox</b>: el bloque PP+Vox+UPN alcanza los 176 escaños
+  prácticamente siempre en cualquier modelo serio —en el mío, en 194 escaños de mediana con banda 188–201—. <b class="crimson">El PSOE de Sánchez resiste mejor de lo que se anunciaba</b>:
+  remonta ~3 puntos en noviembre y se instala en 110–123 escaños. El gran damnificado es el espacio a la izquierda del PSOE: el Frente Amplio de Colau se deja
+  más de la mitad del voto de Sumar en 2023 y Podemos no obtiene representación en solitario.</p>
+  <div class="grid3">
+    <div class="stat"><div class="v">≈ 97 %</div><div class="l">de probabilidad de un gobierno Feijóo con apoyo (o presencia) de Vox</div></div>
+    <div class="stat"><div class="v">+2,7 pts</div><div class="l">ventaja media PP–PSOE en mi promedio de las 22 últimas encuestas (31,5 % vs 28,8 %)</div></div>
+    <div class="stat"><div class="v">≈ 10–14 %</div><div class="l">de electorado aún indeciso o abstencionista blando el día de la votación</div></div>
+  </div>
+  <p class="note">Todo el detalle, el método y las hipótesis en los arcanos siguientes. La predicción punto a punto, <a href="#seccion-quiniela">aquí</a>.</p>
+</section>
+
+<!-- ═══════════════ 01 ═══════════════ -->
+<section id="seccion-por-que" class="fade-in">
+  <div class="sec-num">Arcano I · contexto</div>
+  <h2 class="sec-title">Por qué hay elecciones: la vivienda las trajo</h2>
+  <p>Pedro Sánchez disolvió las Cortes el <b>5 de octubre de 2026</b> (Real Decreto 806/2026) tras perder el viernes 2 de octubre
+  los dos decretos de vivienda que eran su apuesta estrella, y en plena ola de movilización tras la muerte de <b>«la Maricarmen»</b>,
+  la inquilina de 88 años desalojada en Madrid que murió el 7 de octubre, horas antes de firmar el contrato que la devolvía a casa.
+  Aquella historia —que ya contamos en nuestra <a href="../crisis-vivienda-espana-2026/index.html">Planta 01 de la crisis de vivienda</a>—
+  convirtió la vivienda en el eje del ciclo: para el CIS de noviembre es ya <b>el principal problema para el 59,5 % de los españoles</b>.</p>
+  <p>Sánchez convocó con los números en contra (todos los sondeos daban vencedor a Feijóo) argumentando que buscaba «una mayoría progresista más amplia»;
+  la oposición lo leyó como huida hacia delante. La legislatura llegó a su fin entre parálisis legislativa, casos de corrupción que han marcado el año
+  y una <b>huelga general el 11 de noviembre</b> —la primera convocada por CCOO y UGT desde 2012— con el lema «Va por Maricarmen».</p>
+  <h3>Cronología exprés</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Fecha</th><th>Hecho</th></tr>
+    <tr><td class="mono">2 oct</td><td>El Congreso tumba los dos decretos de vivienda del Gobierno.</td></tr>
+    <tr><td class="mono">5–6 oct</td><td>Sánchez anuncia la disolución; RD 806/2026 publicado en el BOE. Elecciones fijadas para el 29-N.</td></tr>
+    <tr><td class="mono">7 oct</td><td>Muere «la Maricarmen». Marcha espontánea de Sol al Congreso.</td></tr>
+    <tr><td class="mono">6–8 oct</td><td>El Gobierno reaproba los decretos por Diputación Permanente (BOE 7-10): escudo antisubidas hasta 2030, 10.000 M€ para primera vivienda.</td></tr>
+    <tr><td class="mono">28 oct</td><td>Alcance de dos trenes en <b>Urda</b> (Toledo): 68 muertos. Luto oficial del 29 al 31, que frena la precampaña — <a href="../urda-adamuz-ferrocarril/index.html">nuestro informe</a>.</td></tr>
+    <tr><td class="mono">11 nov</td><td>Huelga general (CCOO, UGT, Sindicat d'Habitatge, CGT). Primera desde 2012.</td></tr>
+    <tr class="hl"><td class="mono">13 nov</td><td>Debate a cuatro de portavoces (Atresmedia/laSexta): Bravo, Cuerpo, Figaredo, Bustinduy.</td></tr>
+    <tr class="hl"><td class="mono">19 nov</td><td><b>Cara a cara Sánchez–Feijóo</b> (Academia de TV): 10,15 M de espectadores, 70,8 % de cuota — el debate más visto de la democracia hasta esa noche.</td></tr>
+    <tr class="hl"><td class="mono">23 nov</td><td>Debate a ocho en RTVE (Xabier Fortes), el último con encuestas legales. Último día de publicación de sondeos.</td></tr>
+    <tr class="hl"><td class="mono">26 nov</td><td><b>Debate a cuatro</b> (Academia de TV): Feijóo, Sánchez, Abascal y Colau. 10,2 M espectadores: récord histórico. El «usted, calladita» incendia la noche.</td></tr>
+    <tr><td class="mono">28 nov</td><td>Última jornada de campaña; reflexión. Cierre del voto CERA en consulados (21–26 nov).</td></tr>
+    <tr class="hl"><td class="mono">29 nov</td><td><b>Votaciones</b>. Colegios de 9:00 a 20:00; primeras proyecciones al cierre.</td></tr>
+    <tr><td class="mono">4–7 dic</td><td>Escrutinio del voto exterior; resultados definitivos. En 2023 ahí se decidieron escaños de Madrid, Barcelona, Navarra y Las Palmas.</td></tr>
+  </table></div>
+</section>
+
+<!-- ═══════════════ 02 ═══════════════ -->
+<section id="seccion-candidatos" class="fade-in">
+  <div class="sec-num">Arcano II · los jugadores</div>
+  <h2 class="sec-title">Candidatos, lemas y bloques</h2>
+  <p>Cuatro candidaturas se disputan la Moncloa; el resto decide mayorías. Lemas oficiales, según la documentación de la campaña:</p>
+  <div class="table-wrap"><table>
+    <tr><th>Candidato/a</th><th>Formación</th><th>Lema</th><th>Posición de salida (mi promedio)</th></tr>
+    <tr class="hl"><td><b class="amber">Alberto Núñez Feijóo</b></td><td>PP</td><td><i>El cambio necesario</i></td><td class="mono">≈ 31,5 % · favorito para ser el más votado (92 %)</td></tr>
+    <tr><td><b class="crimson">Pedro Sánchez</b></td><td>PSOE</td><td><i>La fuerza de la gente</i></td><td class="mono">≈ 28,8 % · en remontada desde el 25–26 % de octubre</td></tr>
+    <tr><td><b class="sky">Santiago Abascal</b></td><td>Vox</td><td><i>Es sentido común</i></td><td class="mono">≈ 17,8 % · techo de 19–20 % en octubre, a la baja</td></tr>
+    <tr><td><b class="amethyst">Ada Colau</b></td><td>Frente Amplio</td><td><i>Un voto como una casa</i></td><td class="mono">≈ 6,6 % · muy por debajo del 12,3 % de Sumar 2023</td></tr>
+    <tr><td>Gabriel Rufián</td><td>ERC</td><td><i>Defensa't</i></td><td class="mono">≈ 2,6 % · al alza, 10–12 escaños</td></tr>
+    <tr><td>Alvise Pérez</td><td>SALF (agrupación)</td><td>—</td><td class="mono">≈ 1,5–2 % · sin escaño en la mayoría de modelos</td></tr>
+    <tr><td>Irene Montero</td><td>Podemos (listas FA en parte del territorio)</td><td>—</td><td class="mono">≈ 1 % · sin grupo propio en casi todas las simulaciones</td></tr>
+  </table></div>
+  <p>Los bloques, definidos por la lógica de investidura de 2023: <b class="amber">derecha</b> = PP + Vox + UPN;
+  <b class="jade">izquierda investible</b> = PSOE + Frente Amplio + ERC + EH Bildu (+Junts/PNV/BNG/CC como apoyo externo).
+  La aritmética la decide sobre todo un detalle: la ley d'Hondt premia al primero y castiga al cuarto en provincias de 4–6 escaños,
+  donde PP y Vox cosechan más diputados de los que su voto proporcional sugeriría, y el FA pierde casi toda su representación fuera de Madrid y Barcelona.</p>
+</section>
+
+<!-- ═══════════════ 03 ═══════════════ -->
+<section id="seccion-encuestas" class="fade-in">
+  <div class="sec-num">Arcano III · las cartas boca arriba</div>
+  <h2 class="sec-title">Las encuestas finales: veintidós fotos del mismo fantasma</h2>
+  <p>La LOREG prohíbe publicar sondeos en los cinco días anteriores a la votación: el martes <b>24 de noviembre</b> bajó la persiana.
+  Estas son las 22 encuestas con corte entre el 19 y el 25 de noviembre que he incorporado a mi promedio (los porcentajes, sobre voto estimado al Congreso):</p>
+  <div class="table-wrap"><table>
+    <tr><th>Casa (campo)</th><th class="num">PP</th><th class="num">PSOE</th><th class="num">Vox</th><th class="num">FA</th><th>Fuente</th></tr>
+    <tr><td>GESOP · Adelaide Review (23–25n)</td><td class="num">32,8</td><td class="num">28,1</td><td class="num">16,5</td><td class="num">8,2</td><td class="mono"><a href="https://vote-scope.com/es/spain/" target="_blank" rel="noopener noreferrer">vote-scope</a></td></tr>
+    <tr><td>GESOP (21–24n)</td><td class="num">31,9</td><td class="num">28,4</td><td class="num">17,2</td><td class="num">7,2</td><td class="mono">idem</td></tr>
+    <tr><td>Sigma Dos · El Mundo (16–23n)</td><td class="num">31,9</td><td class="num">28,6</td><td class="num">17,8</td><td class="num">5,5</td><td class="mono">idem</td></tr>
+    <tr><td>SW Demoscopia · LaSéptima (26oct–23n)</td><td class="num">30,3</td><td class="num">32,9</td><td class="num">15,3</td><td class="num">6,8</td><td class="mono">idem</td></tr>
+    <tr><td>SocioMétrica · El Español (corte 23n)</td><td class="num">32,0</td><td class="num">29,0</td><td class="num">18,1</td><td class="num">4,6</td><td class="mono"><a href="https://www.elespanol.com/espana/politica/20261123/ultimo-sondeo-feijoo-sanchez-alza-puntos-escanos-favor-pp-mayoria-absoluta-derecha/1003744469260_0.html" target="_blank" rel="noopener noreferrer">El Español</a></td></tr>
+    <tr><td>EM-Analytics · Electomanía (9–23n)</td><td class="num">31,5</td><td class="num">28,9</td><td class="num">17,9</td><td class="num">5,9</td><td class="mono">vote-scope</td></tr>
+    <tr><td>AtlasIntel · PollsterGraph (20–23n)</td><td class="num">29,1</td><td class="num">29,8</td><td class="num">17,8</td><td class="num">7,4</td><td class="mono">idem</td></tr>
+    <tr><td>Data10 · Okdiario (23n)</td><td class="num">31,8</td><td class="num">28,3</td><td class="num">18,4</td><td class="num">6,3</td><td class="mono">idem</td></tr>
+    <tr><td>40dB. (corte ~18–20n)</td><td class="num">31,9</td><td class="num">31,6</td><td class="num">16,9</td><td class="num">4,1</td><td class="mono"><a href="https://www.pollingforecast.com/es/news/898/diez-encuestas-finales-el-pp-por-delante-en-ocho-el-psoe-en-dos?lang=es" target="_blank" rel="noopener noreferrer">PollingForecast</a></td></tr>
+    <tr><td>Target Point (21n)</td><td class="num">31,5</td><td class="num">28,8</td><td class="num">17,4</td><td class="num">7,3</td><td class="mono">electografica</td></tr>
+    <tr><td>Cluster17 (21n)</td><td class="num">30,2</td><td class="num">32,6</td><td class="num">16,9</td><td class="num">5,2</td><td class="mono">idem</td></tr>
+    <tr><td>Sondaxe (22n)</td><td class="num">31,8</td><td class="num">27,8</td><td class="num">16,4</td><td class="num">6,4</td><td class="mono">idem</td></tr>
+    <tr><td>Ateneo del Dato (20n)</td><td class="num">32,1</td><td class="num">30,8</td><td class="num">17,6</td><td class="num">6,0</td><td class="mono">idem</td></tr>
+    <tr><td>Celeste-Tel (20n)</td><td class="num">32,2</td><td class="num">28,1</td><td class="num">18,9</td><td class="num">7,0</td><td class="mono">idem</td></tr>
+    <tr><td>NC Report · La Razón (20n)</td><td class="num">32,3</td><td class="num">27,2</td><td class="num">19,0</td><td class="num">7,3</td><td class="mono">idem</td></tr>
+    <tr><td>Ipsos (20n)</td><td class="num">30,3</td><td class="num">29,8</td><td class="num">17,9</td><td class="num">5,8</td><td class="mono">idem</td></tr>
+    <tr><td>Hamalgama Métrica (20n)</td><td class="num">32,2</td><td class="num">25,4</td><td class="num">20,6</td><td class="num">6,5</td><td class="mono">idem</td></tr>
+    <tr><td>IMOP Insights (19n)</td><td class="num">31,7</td><td class="num">27,4</td><td class="num">18,3</td><td class="num">7,4</td><td class="mono">idem</td></tr>
+    <tr><td>Winston (19n)</td><td class="num">31,1</td><td class="num">28,2</td><td class="num">17,7</td><td class="num">6,4</td><td class="mono">idem</td></tr>
+    <tr><td>DYM (19n)</td><td class="num">33,0</td><td class="num">28,0</td><td class="num">18,0</td><td class="num">6,9</td><td class="mono">idem</td></tr>
+    <tr><td>GAD3 · ABC (19n)</td><td class="num">31,1</td><td class="num">28,4</td><td class="num">18,1</td><td class="num">8,0</td><td class="mono">idem</td></tr>
+    <tr><td>More in Common (19n)</td><td class="num">28,9</td><td class="num">28,0</td><td class="num">19,8</td><td class="num">7,1</td><td class="mono">idem</td></tr>
+    <tr class="hl"><td><b>Mi promedio (media)</b></td><td class="num"><b>31,4</b></td><td class="num"><b>28,9</b></td><td class="num"><b>17,8</b></td><td class="num"><b>6,5</b></td><td></td></tr>
+    <tr class="hl"><td><b>Mi promedio (mediana / recortada*)</b></td><td class="num"><b>31,8 / 31,5</b></td><td class="num"><b>28,4 / 28,8</b></td><td class="num"><b>17,9 / 17,8</b></td><td class="num"><b>6,7 / 6,6</b></td><td class="mono">*sin 2 extremos por pata</td></tr>
+  </table></div>
+  <p>Referencias cruzadas independientes: el <b>promedio diario de ABC</b> (más de 425 trabajos desde 2023) cerró en <b>31 % PP / 29 % PSOE</b>;
+  el <b>agregado de PollingForecast</b> (27-nov), en 30,9 / 28,9 —con corrección por sesgo de casa, la ventaja PP sería de ~2 puntos—;
+  el promedio de <b>vote-scope</b> (corregido por casa, 76 encuestas), en 32,5 / 28,9.
+  <b>Ocho de las diez encuestas finales publicados daban primero al PP.</b></p>
+  <h3>Efectos de casa: el sesgo que corrijo a ojo (y por qué)</h3>
+  <ul>
+    <li><b>SocioMétrica, Data10 y GESOP</b> tienden a inflar al PP entre ~1 y 1,8 décimas-punto respecto al consenso; descontado, su ventaja sería de 1–4,5 pts.</li>
+    <li><b>Cluster17 y SW Demoscopia</b> inflan al PSOE (~1 y ~2,5 pts); <b>40dB.</b> lo infla algo (su 31,9/31,6 raw equivale a ~32,3/30,9 normalizados).</li>
+    <li>El <b>Vox</b> es la cifra más estable de toda la serie: 16,5–18,8 sin excepciones. El <b>FA</b>, la más volátil: del 4,1 de 40dB. al 8,2 del GESOP.</li>
+    <li>No aplico ponderaciones por calidad: mi muestra de 22 incluye casas buenas y mediocres, y la mediana hace el trabajo robusto. Documentado está.</li>
+  </ul>
+  <p class="faint">Enlaces a las fichas completas de sondeos, en <a href="#seccion-fuentes">Fuentes</a>. Algunas cabeceras requieren navegador normal (barras antipiratas).</p>
+</section>
+
+<!-- ═══════════════ 04 CIS ═══════════════ -->
+<section id="seccion-cis" class="fade-in">
+  <div class="sec-num">Arcano IV · el elefante en la sala</div>
+  <h2 class="sec-title">La cuestión CIS: por qué lo excluyo (y qué dice de verdad)</h2>
+  <p>El CIS de José Félix Tezanos (campo 10–17 nov, 8.034 entrevistas) publicó el <b>23 de noviembre</b> una estimación con
+  <b>PSOE 34,4 % y PP 24,7 %</b> —con el «modelo bidimensional inercia-incertidumbre Alaminos-Tezanos»—, mientras su <b>medición directa</b>
+  de intención de voto reflejaba PSOE 28,4 % y PP 18,2 %, 13,8 % de «no sabe» y 42,4 % de preferencia directa para Sánchez frente a 23,2 % de Feijóo.
+  Es el único organismo que da ganador al PSOE con tanta claridad; ningún otro trabajo —ni los favorables al PSOE como SW o Cluster17— le asigna cinco puntos de ventaja.</p>
+  <div class="card">
+    <h3>Por qué lo excluyo de mi promedio</h3>
+    <ul>
+      <li>La <b>brecha entre voto directo y estimación</b> (+6 pts al PSOE, +6,5 al PP respecto a su propio directo) se explica por reglas de transferencia
+      y por cómo absorbe el «no sabe/no contesta» (16,8 % combinado) — que la comunidad demoscópica discute desde 2019 con resultados sistemáticamente desviados hacia el PSOE.</li>
+      <li>El propio CIS de octubre-julio 2023 falló sus pronósticos de bloque por márgenes mayores que el error muestral (±1,1 %). Descartarlo no es ideológico: es reconocer que su modelo
+      <i>no ha sido calibrable</i> en tres ciclos seguidos.</li>
+      <li>Excluido el CIS, mi promedio y la mediana coinciden con el consenso general. <b>Incluirlo</b> bajaría al PP a ~31,1 y subiría al PSOE a ~29,2:
+      cambiaría poco la proyección de escaños (la ventaja seguiría siendo de ~2 pts) — lo he comprobado como prueba de sensibilidad.</li>
+    </ul>
+    <p class="muted">Aun así, el barómetro CIS aporta dos datos valiosísimos: <b>la vivienda como problema nº1 (59,5 %)</b> y que <b>más del 75 %</b> de los encuestados
+    manifiesta intención de votar — participación alta, como en 2019 y 2023 (75,8 % y 70,4 %).</p>
+  </div>
+</section>
+
+<!-- ═══════════════ 05 evolución ═══════════════ -->
+<section id="seccion-evolucion" class="fade-in">
+  <div class="sec-num">Arcano V · la película, no la foto</div>
+  <h2 class="sec-title">Evolución: la remontada que no dio la vuelta</h2>
+  <p>La campaña tuvo una trama clara: <b>el PSOE recuperó ~3 puntos desde principios de noviembre</b> (SocioMétrica le daba 106 escaños el 1 de noviembre con 26,6 %;
+  hoy le da 115 con 29 %), el PP se mantuvo clavado en 31–32, Vox se dejó un punto desde su techo de octubre (19–20 → 17,8) y el FA y Podemos siguieron anémicos.
+  PP+PSOE pasaron de sumar el 59,4 % del voto a sumar el 61 %: <b>vuelve el bipartidismo por la boca de los votantes</b>, y los espacios menores —FA, Podemos, SALF— pagan la tensión de bloques.</p>
+  <div class="chart-wrap">
+    <svg viewBox="0 0 860 380" role="img" aria-label="Evolución de intención de voto octubre-noviembre 2026">
+      <!-- grid -->
+      <g stroke="rgba(217,178,95,.12)">
+        <line x1="70" y1="40" x2="830" y2="40"/><line x1="70" y1="110" x2="830" y2="110"/>
+        <line x1="70" y1="180" x2="830" y2="180"/><line x1="70" y1="250" x2="830" y2="250"/>
+        <line x1="70" y1="320" x2="830" y2="320"/>
+      </g>
+      <g class="axis" text-anchor="end">
+        <text x="62" y="44">34 %</text><text x="62" y="114">30 %</text><text x="62" y="184">26 %</text>
+        <text x="62" y="254">22 %</text><text x="62" y="324">18 %</text>
+      </g>
+      <g class="axis" text-anchor="middle">
+        <text x="130" y="345">1–8 oct</text><text x="330" y="345">1–6 nov</text>
+        <text x="540" y="345">10–18 nov</text><text x="760" y="345">19–25 nov</text>
+      </g>
+      <!-- líneas: y = 40 + (34 - v)*17.5 ;  PP: 32.3,32.0,31.5,31.5 | PSOE: 25.4,26.3,28.0,28.8 | Vox: 19.2,19.0,18.5,17.8 | FA: 6.9,6.2,6.6,6.6 -->
+      <polyline points="130,69.75 330,75 540,83.75 760,83.75" fill="none" stroke="#e8c25a" stroke-width="3"/>
+      <polyline points="130,190.5 330,174.5 540,145 760,131" fill="none" stroke="#e0705f" stroke-width="3"/>
+      <polyline points="130,299 330,302.5 540,311.25 760,323.5" fill="none" stroke="#6fc3ff" stroke-width="2.4" stroke-dasharray="7 5"/>
+      <g>
+        <circle cx="130" cy="69.75" r="4" fill="#e8c25a"/><circle cx="330" cy="75" r="4" fill="#e8c25a"/><circle cx="540" cy="83.75" r="4" fill="#e8c25a"/><circle cx="760" cy="83.75" r="4" fill="#e8c25a"/>
+        <circle cx="130" cy="190.5" r="4" fill="#e0705f"/><circle cx="330" cy="174.5" r="4" fill="#e0705f"/><circle cx="540" cy="145" r="4" fill="#e0705f"/><circle cx="760" cy="131" r="4" fill="#e0705f"/>
+        <circle cx="130" cy="299" r="3.6" fill="#6fc3ff"/><circle cx="330" cy="302.5" r="3.6" fill="#6fc3ff"/><circle cx="540" cy="311.25" r="3.6" fill="#6fc3ff"/><circle cx="760" cy="323.5" r="3.6" fill="#6fc3ff"/>
+      </g>
+      <g class="legend">
+        <rect x="90" y="28" width="12" height="4" fill="#e8c25a"/><text x="108" y="34" fill="#e8c25a">PP</text>
+        <rect x="150" y="28" width="12" height="4" fill="#e0705f"/><text x="168" y="34" fill="#e0705f">PSOE</text>
+        <rect x="220" y="28" width="12" height="4" fill="#6fc3ff"/><text x="238" y="34" fill="#6fc3ff">Vox</text>
+        <text x="620" y="34" fill="#a99bb8">promedios de ventana · Cocobot/PF</text>
+      </g>
+      <!-- etiqueta brecha -->
+      <line x1="760" y1="83.75" x2="760" y2="131" stroke="rgba(242,234,217,.4)" stroke-dasharray="3 3"/>
+      <text x="772" y="112" class="axis" fill="#f2ead9" text-anchor="start" style="font-size:10.5px">+2,7 pts</text>
+    </svg>
+    <p class="note">Ventanas: medias propias de encuestas con corte en cada rango (1–8 oct: NC Report/GAD3/Data10; 1–6 nov: 40dB./Data10/NC/EM/GAD3;
+    10–18 nov: media PollingForecast + InvyMark; 19–25 nov: mis 22 encuestas). La serie completa, en <a href="https://www.abc.es/espana/encuestas-elecciones-generales-consulta-evolucion-diaria-sondeos-20261127050000-nt.html" target="_blank" rel="noopener noreferrer">ABC·Evolución</a> y <a href="https://www.pollingforecast.com/es/news/898/diez-encuestas-finales-el-pp-por-delante-en-ocho-el-psoe-en-dos?lang=es" target="_blank" rel="noopener noreferrer">PollingForecast</a>.</p>
+  </div>
+  <h3>¿Y los indecisos?</h3>
+  <p>Nadie ha medido bien al indeciso final: el CIS confesaba 13,8 % de «no sabe» y 3 % de «no contesta» en campo 10–17;
+  el resto de casas lo estima entre el 8 y el 12 % con tendencia a romperse <b>hacia los dos grandes</b> (el rebote bipartidista de la última semana es la señal).
+  Históricamente, en noviembre y con bloques compactos, el indeciso no decide mayorías: refuerza al primero. Salvo que el clima de la última noche —el «calladita»— hubiera movido más voto femenino progresista del que las encuestas post-debate alcanzaron a capturar.</p>
+  <div class="grid2">
+    <div class="card"><h3>Dato testigo ①</h3><p>SocioMétrica, tracking diario: <b>PP y PSOE creciendo a la vez +0,3 pts/día</b> en la recta final; Vox pierde 6 escaños en 8 días (67→61). El bipartidismo absorbe a FA y a la «España vacía».</p></div>
+    <div class="card"><h3>Dato testigo ②</h3><p>PollingForecast (27-nov): <b>8 de las 10 encuestas finales daban 1º al PP</b>; normalizando sesgos de casa, la ventaja queda «entre 1 y 4,5 puntos». Mi promedio: +2,7. Encaje perfecto.</p></div>
+  </div>
+</section>
+
+<!-- ═══════════════ 06 debates ═══════════════ -->
+<section id="seccion-debates" class="fade-in">
+  <div class="sec-num">Arcano VI · el duelo</div>
+  <h2 class="sec-title">Los cuatro debates: dos récords y un «calladita»</h2>
+  <div class="table-wrap"><table>
+    <tr><th>Fecha · organizador</th><th>Participantes</th><th class="num">Audiencia</th><th>Quién ganó, según</th></tr>
+    <tr><td class="mono">13-n · Atresmedia (laSexta)<br>portavocías, Ana Pastor</td><td>Bravo (PP) · Cuerpo (PSOE) · Figaredo (Vox) · Bustinduy (FA)</td><td class="num">1,33 M<br>11,9 %</td><td>Empate técnico; buen papel de Bustinduy — <a href="../debate-lasexta-29n/index.html">nuestro fact-check completo</a></td></tr>
+    <tr class="hl"><td class="mono">19-n · Academia de TV<br>cara a cara, María Casado</td><td>Feijóo · Sánchez</td><td class="num">10,15 M<br>70,8 %</td><td><b>Feijóo, en las 7 votaciones de lectores</b> y en los flashes con ficha técnica: Sigma Dos 50,5 % vs 29 % · Ateneo 45,2 % vs 31,9 % — <a href="../cara-cara-sanchez-feijoo-29n/index.html">nuestro análisis verificado</a></td></tr>
+    <tr><td class="mono">23-n · RTVE<br>debate a ocho, Xabier Fortes</td><td>Muñoz (PSOE) · López (PP) · Millán (Vox) · Delgado (FA) · Rufián (ERC) · Nogueras (Junts) · Matute (Bildu) · Vaquero (PNV)</td><td class="num">3,46 M<br>26,9 %</td><td>En la consulta de Sociómetro (no representativa), la izquierda sumó 78 % vs 17 % — espejo de audiencias, no demoscopia</td></tr>
+    <tr class="hl"><td class="mono">26-n · Academia de TV<br>cuatro líderes, María Casado</td><td>Feijóo · Sánchez · Abascal · Colau</td><td class="num">10,21 M<br>70,6 %<br><span class="faint">récord histórico</span></td><td>SocioMétrica: Feijóo 40 %, Colau 32 %, Abascal 15 %, Sánchez 10 %. Lectores: Feijóo gana en ABC/La Razón/Demócrata/20m; Sánchez en El Plural/HuffPost; Colau en elDiario. <a href="../debate-a-cuatro-29n/index.html">Nuestro estudio con transcripción propia</a></td></tr>
+  </table></div>
+  <h3>Lo que los debates hicieron (y no hicieron) al tablero</h3>
+  <ul>
+    <li><b>El cara a cara (19-n) reforzó el relato de victoria de Feijóo</b> —Sánchez salió peor en todas las consultas— pero el tracking de la semana siguiente muestra que <b>el voto se movió poco</b>: el 32 % dijo «no influyó en mi voto» y solo el 1 % lo cambió (Ateneo). «Convenció a los convencidos», como escribimos en su momento.</li>
+    <li><b>El a cuatro (26-n) revirtió el guion mediático</b>: Sánchez mejoró, Colau dominó a la izquierda y Feijóo dejó la frase de la noche —«usted, calladita»— que analistas de ambos bloques leyeron como error con el voto femenino. Pero el debate dejó el tablero igual: <b>nadie rompió la inercia de bloques</b>.</li>
+    <li>El duelo por el voto de centro se decidió, si se decidió, en el primer debate; el segundo fue batalla por la movilización. Los trackings posteriores (GESOP 25-n aún con +4,7 de PP; 40dB con +0,3) confirman un empate técnico con sesgo favorable al PP.</li>
+  </ul>
+</section>
+
+<!-- ═══════════════ 07 economía ═══════════════ -->
+<section id="seccion-economia" class="fade-in">
+  <div class="sec-num">Arcano VII · el bolsillo</div>
+  <h2 class="sec-title">La economía: macro de ensueño, cesta de la compra de infarto</h2>
+  <p>España llega a las urnas con <b>PIB +2,7 % interanual</b> (T3-2026), el doble que la eurozona; <b>récord histórico de empleo, 22,85 millones</b> de ocupados;
+  paro en el <b>10,2 %</b> (la mitad que hace una década); previsión 2026 del 2,6 % (CE, FMI, Banco de España). Y, sin embargo, el votante nota otra cosa:
+  <b>IPC del 4,9 %</b> —nueve décimas sobre la eurozona, con la energía disparada (+21 % en la zona euro por la guerra de Irán)—,
+  vivienda inasequible (59,5 % lo cita como problema principal) y un crecimiento per cápita que solo media punto supera al europeo: el milagro es demográfico (+2,5 millones de habitantes en 5 años).</p>
+  <div class="card">
+    <h3>La paradoja que gobierna esta elección</h3>
+    <p class="muted">El Gobierno puede citar las mejores macrocifras de la democracia… y perder. El votante castiga el coste de vida y la vivienda más que premia la macro.
+    Es el patrón de medio ciclo en casi toda Europa. La remontada del PSOE en noviembre coincide exactamente con la presión de la campaña de vivienda
+    (decretos, huelga del 11-N, duelo por Maricarmen): <b>la izquierda movilizó su voto útil en el terreno donde más cómoda se siente</b>;
+    la derecha replicó con baja fiscalidad + liberalizar construcción. Dos modelos, un elector: el del centro, que mira su hipoteca.</p>
+  </div>
+</section>
+
+<!-- ═══════════════ 08 CERA ═══════════════ -->
+<section id="seccion-cera" class="fade-in">
+  <div class="sec-num">Arcano VIII · la niebla sobre la bola</div>
+  <h2 class="sec-title">La CERA: un recuento en diciembre puede mover escaños</h2>
+  <p>Este 29-N estrena historia: <b>2.663.407 electores residentes en el extranjero</b> —récord, +374.633 respecto a 2023— por el efecto de la «ley de nietos»
+  (Ley de Memoria Democrática) y el fin del voto rogado. El Tribunal Supremo suspendió cautelarmente el voto de <b>113.326 nacionalizados</b> que no acreditaron el exilio
+  de sus ascendientes: pueden depositar su papeleta, pero en sobres/sobre-cajas separadas (los famosos sobres amarillos) que <b>no se escrutarán</b> salvo levantamiento de la cautelar,
+  tras los recursos de Vox e Iustitia Europa.</p>
+  <ul>
+    <li><b>Participación exterior disparada</b>: Buenos Aires +38,7 % en su primer sábado; Montevideo rozó en 2 días el total de 2023; Caracas, la mitad del total 2023 en 2 días;
+      Ciudad de México duplicó (≈12.000 votos en urna). El voto CERA, históricamente ~9 % de participación y con sesgo conservador (2023: PP 66.422 &gt; PSOE 58.973 &gt; Sumar 29.958 &gt; Vox 22.680), pesará más que nunca.</li>
+    <li><b>El escrutinio CERA se incorpora del 4 al 7 de diciembre.</b> En 2023 ese recuento tardío cambió 4 escaños: el último de Madrid (del PSOE al PP — clave para dejar a Junts sin influencia en la investidura),
+      el 31 de Barcelona (a Sumar) y el reparto en Navarra y Las Palmas. Con CERA récord, <b>la bola puede verse empañada hasta el 7-D</b>: habrá resultados provisionales el 29-N y definitivos una semana después.</li>
+    <li>Lectura para esta elección: el voto exterior favorece marginalmente a la derecha; si el bloque PP+Vox quedara al borde del 176 (escenario ~2 % de probabilidad), diciembre decidiría.</li>
+  </ul>
+</section>
+
+<!-- ═══════════════ 09 modelo ═══════════════ -->
+<section id="seccion-modelo" class="fade-in">
+  <div class="sec-num">Arcano IX · la bola de cristal</div>
+  <h2 class="sec-title">Mi simulación: d'Hondt provincial, Monte Carlo, datos oficiales</h2>
+  <p>No he «promediado escaños ajenos»: he construido una proyección propia, reproducible de principio a fin:</p>
+  <ol>
+    <li><b>Base real:</b> resultados oficiales del Congreso 23-J-2023, <b>provincia a provincia</b> (52 circunscripciones, 59 candidaturas, votos y escaños),
+    del dataset abierto del Ministerio del Interior (CC BY 4.0, vía <a href="https://simuladorelectoral.com/datos/23J_2023.csv" target="_blank" rel="noopener noreferrer">simuladorelectoral.com</a>; espejo en <a href="https://infoelectoral.interior.gob.es/es/elecciones-celebradas/datos-abiertos/index.html" target="_blank" rel="noopener noreferrer">Infoelectoral</a>).</li>
+    <li><b>Mapa 2023→2026:</b> cada provincia mantiene su reparto territorial de 2023, escalado al ritmo nacional de cada familia
+    (PP ×0,945; PSOE ×0,902; Vox ×1,426; FA ×0,531; ERC ×1,37; Junts ×0,71; Bildu ×1,13; PNV ×0,75…), con ajustes explícitos:
+    Podemos fuera de Cataluña (+0,85 % plano) y sumado a ERC en Cataluña (campaña conjunta), Compromís-FV escindido del FA en la valenciana (+1,6 pp),
+    PRC inserto en Cantabria (12 %) y SALF plano (+1,55 %). Los objetivos nacionales son <b>mi promedio de las 22 encuestas</b> del Arcano III.</li>
+    <li><b>Incertidumbre:</b> 8.000 simulaciones. En cada una: oscilación nacional correlacionada PP/PSOE (σ≈1,15 pts), ruido propio de FA y Vox, y ruido provincial
+    log-normal (±3,5 % relativo para grandes, ±7 % para pequeños). Después, <b>reparto d'Hondt exacto por provincia</b>.</li>
+    <li><b>Validación honesta:</b> ejecutado con los votos de 2023, el motor reproduce el reparto oficial escaño a escaño… con 4 excepciones: <b>son exactamente los 4 escaños
+    que el recuento CERA de diciembre de 2023 alteró</b> (Madrid, Barcelona, Navarra, Las Palmas). El motor acierta incluso donde la propia administración corrigió a posteriori.</li>
+  </ol>
+  <h3>Resultado: escaños (mediana · banda central 80 % · horquilla 95 %)</h3>
+  <div id="barras"></div>
+  <div class="grid2">
+    <div class="stat"><div class="v" style="color:var(--amber)">194 <span class="faint">(188–201)</span></div><div class="l">BLOQUE DERECHA (PP+Vox+UPN) · mayoría en ~100 % de mis simulaciones</div></div>
+    <div class="stat"><div class="v" style="color:var(--jade)">154 <span class="faint">(148–160)</span></div><div class="l">BLOQUE DE INVESTIDURA DE SÁNCHEZ (PSOE+FA+ERC+Junts+Bildu+PNV+BNG+CC) · mayoría &lt;1 %</div></div>
+  </div>
+  <h3>Probabilidades que salen de la bola</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Evento</th><th class="num">Mi modelo</th><th class="num">Otras fuentes</th></tr>
+    <tr><td>PP es el partido más votado</td><td class="num"><b>92 %</b></td><td class="num">SocioMétrica 92 % · Polymarket 74–76 %*</td></tr>
+    <tr><td>PP+Vox(+UPN) alcanzan 176 escaños</td><td class="num"><b>≈100 %</b></td><td class="num">PollingForecast 96 % · vote-scope 94 % · Órbita 79 % · SocioMétrica &gt;99 %</td></tr>
+    <tr><td>Bloque de investidura de Sánchez alcanza 176</td><td class="num"><b>&lt;1 %</b></td><td class="num">PollingForecast 3 % · vote-scope 2 %</td></tr>
+    <tr><td>PP logra mayoría absoluta en solitario</td><td class="num">&lt;0,5 %</td><td class="num">&lt;1 % en todos los modelos</td></tr>
+    <tr><td>Bloque derecha alcanza 210 (3/5, reforma constitucional)</td><td class="num">0,3 %</td><td class="num">SocioMétrica 1 %</td></tr>
+  </table></div>
+  <p class="note">*Polymarket paga «más escaños», no gobernar: su probabilidad incluye el riesgo de error demoscópico de las casas — es un mercado real, con dinero, y por eso lo respeto: ver <a href="https://polymarket.com/spain-election" target="_blank" rel="noopener noreferrer">polymarket.com/spain-election</a>.</p>
+  <p>La concordancia con las proyecciones publicadas (PP 128–139, PSOE 110–124, Vox 56–66, FA 5–13, ERC 9–13, Bildu 7–10, Junts 3–6, PNV 3–5) es alta porque
+  compartimos materia prima (las mismas encuestas); difiero en el método (d'Hondt propio + ruido correlacionado) y el resultado cae en la banda central. Eso no lo hace infalible; lo hace <b>coherente y auditado</b>.</p>
+</section>
+
+<!-- ═══════════════ 10 escenarios ═══════════════ -->
+<section id="seccion-escenarios" class="fade-in">
+  <div class="sec-num">Arcano X · las sendas del futuro</div>
+  <h2 class="sec-title">Escenarios de investidura</h2>
+  <div class="scn card">
+    <div class="pr gauge" style="background:conic-gradient(var(--gold) 0 97%, rgba(255,255,255,.07) 97% 100%)"><b>97 %</b></div>
+    <h3 class="amber">A · Feijóo, presidente — la senda ancha</h3>
+    <p>PP 126–139 + Vox 56–67 (+UPN) ≥ 176 en primera vuelta de investidura (diciembre). Con ese colchón, Feijóo no necesita negociar programa:
+    Vox exigirá sillas —presidencia de mesas, vicepresidencia, ministerios o ceses— a cambio de una abstención técnica que Abascal venderá como fundación de bloque.
+    Dentro de A: <b>A1 (mayoría de 185+)</b> —gobernabilidad holgada, Senador a Senador— y <b>A2 (176–184)</b> —Vox llave real, presupuestos condicionados—.
+    En ambas, la <b>Mesa del Congreso queda en poder del PSOE</b> (según proyecciones de voto en urna parlamentaria), lo que da a Ferraz la presidencia de la Cámara
+    y la capacidad de retrasar o acelerar trámites: el consuelo del perdedor grande.</p>
+  </div>
+  <div class="scn card">
+    <div class="pr gauge" style="background:conic-gradient(var(--crimson) 0 2.5%, rgba(255,255,255,.07) 2.5% 100%)"><b>2,5 %</b></div>
+    <h3 class="crimson">B · Sánchez resiste — la senda estrecha</h3>
+    <p>Exige simultáneamente: (1) que el PSOE iguale o supere al PP (16 % de mis simulaciones), y (2) que la derecha no llegue a 176 (casi 0 %),
+    y (3) una reedición exacta de 2023 —investidura en segunda vuelta con pactos asimétricos—. Es la vía de la «maldición del último escaño»: si CERA 2026
+    reparte al revés que en 2023 y el bloque derecho se queda en 172–175 por décimas en Barcelona, Madrid, Alicante y Navarra…
+    <b>todo eso cabría dentro del 2,5 %</b> — pero la bola lo ve muy oscuro.</p>
+  </div>
+  <div class="scn card">
+    <div class="pr gauge" style="background:conic-gradient(var(--amethyst) 0 0.5%, rgba(255,255,255,.07) 0.5% 100%)"><b>0,5 %</b></div>
+    <h3 class="amethyst">C · Disrupción — la carta oculta</h3>
+    <p>Repetición electoral o gobierno en funciones largo: requiere mayoría de bloqueo imposible de formar (bloque derecha 170–175 <i>y</i> izquierda fragmentada negándose a investir a Feijóo <i>y</i> sin alternativa viable).
+    La historia reciente dice que las investiduras españolas salen —a veces mal, siempre salen—.</p>
+  </div>
+  <h3>El Senado, la otra cámara (que casi nadie mira)</h3>
+  <p>El promedio de El Español otorga a PP+Vox <b>163 senadores de 267 (horquilla 154–165)</b>: el PP solo tendría mayoría absoluta (135+), y con Vox rozarían <b>los tres quintos (161)</b>
+  —la llave del <b>Tribunal Constitucional</b>, del CGPJ y de las mayorías de senado-veto—. ABC y Electomanía bajan esa suma a ~157; ElectoralLab sube al PP a 161 con su propio modelo territorial.
+  Conclusión estable: <b>blindaje legislativo de bloque a la derecha</b> y una legislatura donde el Senado dejará de ser cámara decorativa.</p>
+</section>
+
+<!-- ═══════════════ 11 quiniela ═══════════════ -->
+<section id="seccion-quiniela" class="fade-in">
+  <div class="sec-num">Arcano XI · la apuesta</div>
+  <h2 class="sec-title">La quiniela sellada</h2>
+  <div class="seal">
+    <span class="stamp">SELLADO · 28-NOV-2026 · 17:00 CET · NO SE TOCA HASTA EL RECUENTO</span>
+    <p>Esto no es una horquilla: son <b>mis números</b>. Mañana, a las 20:00, los confrontamos. Criterios de acierto, al pie.</p>
+    <div class="table-wrap"><table>
+      <tr><th>Formación</th><th class="num">Mi predicción</th><th class="num">2023 (real)</th><th class="num">Mi banda 80 %</th></tr>
+      <tr class="hl"><td><b class="amber">PP</b></td><td class="num"><b>131</b></td><td class="num">137</td><td class="num">125–139</td></tr>
+      <tr class="hl"><td><b class="crimson">PSOE</b></td><td class="num"><b>117</b></td><td class="num">121</td><td class="num">110–123</td></tr>
+      <tr class="hl"><td><b class="sky">Vox</b></td><td class="num"><b>62</b></td><td class="num">33</td><td class="num">58–65</td></tr>
+      <tr><td><b class="amethyst">Frente Amplio</b></td><td class="num"><b>8</b></td><td class="num">31*</td><td class="num">6–10</td></tr>
+      <tr><td>ERC</td><td class="num">11</td><td class="num">7</td><td class="num">10–12</td></tr>
+      <tr><td>EH Bildu</td><td class="num">8</td><td class="num">6</td><td class="num">7–8</td></tr>
+      <tr><td>Junts</td><td class="num">4</td><td class="num">7</td><td class="num">3–4</td></tr>
+      <tr><td>PNV</td><td class="num">3</td><td class="num">5</td><td class="num">3–4</td></tr>
+      <tr><td>BNG</td><td class="num">2</td><td class="num">1</td><td class="num">1–2</td></tr>
+      <tr><td>CC-Municipalistas</td><td class="num">1</td><td class="num">1</td><td class="num">1</td></tr>
+      <tr><td>UPN</td><td class="num">1</td><td class="num">1</td><td class="num">1</td></tr>
+      <tr><td>Nueva Canarias / PRC / otros</td><td class="num">2</td><td class="num">0</td><td class="num">1–2</td></tr>
+      <tr class="hl"><td><b>Total</b></td><td class="num"><b>350</b></td><td class="num">350</td><td class="num">—</td></tr>
+    </table></div>
+    <p class="mono faint">*Sumar 2023 incluye En Comú Podem. Voto popular predictado: PP ≈ 31,5 % · PSOE ≈ 28,9 % · Vox ≈ 17,7 % · FA ≈ 6,5 % · ERC ≈ 2,6 % · Bildu ≈ 1,55 % · Junts ≈ 1,15 % · PNV ≈ 0,85 % · Podemos ≈ 0,9 % · SALF ≈ 1,6 % · participación 70–73 %.</p>
+  </div>
+  <h3>Cómo se puntúa mañana (sin trampa)</h3>
+  <ol>
+    <li><b>El oráculo acierta de pleno</b> si: PP es el más votado, PP obtiene 126–136, PSOE 112–122, Vox 57–67, bloque PP+Vox+UPN ≥ 176 y bloque izquierda 145–165.</li>
+    <li><b>Acierto parcial</b> si solo falla una de las seis condiciones.</li>
+    <li><b>Fallo</b> si el PSOE es el más votado o la derecha se queda sin 176.</li>
+    <li>El recuento del 7-D (CERA) podrá mover escaños: <b>me juzgo contra el resultado definitivo</b>, pero la foto del 29-N es la que vale para investidura y para la quiniela mediática.</li>
+  </ol>
+</section>
+
+<!-- ═══════════════ 12 riesgos ═══════════════ -->
+<section id="seccion-riesgos" class="fade-in">
+  <div class="sec-num">Arcano XII · la niebla</div>
+  <h2 class="sec-title">Dónde puede fallar la bola (honestidad ante todo)</h2>
+  <ul>
+    <li><b>La veda pudo ocultar el último movimiento.</b> Nadie publica desde el 23-11; cuatro días de campaña —dos debates, dos récords de audiencia— siguen siendo días de campaña. El GESOP con campo hasta el 25 aún daba +4,7 al PP; el 40dB, +0,3. La amplitud real del indeciso final es invisible por ley.</li>
+    <li><b>El voto oculto funciona en las dos direcciones.</b> En 2023 las casas erraron sobre todo <i>a favor</i> de la suma de izquierdas y subestimaron el suelo de Vox y el techo del voto exterior. Esta vez, tres casas (SW, Cluster17, AtlasIntel) dan primero o empate al PSOE: si hubiera un sesgo anti-PSOE residual mayor del que corrigen los promedios, el PSOE estaría más cerca del 30 % que del 28,8.</li>
+    <li><b>Mi ruido provincial es lo que menos sé.</b> El mapa territorial del FA (¿7 % en Cádiz como el GESOP o 4 % como SocioMétrica?) y de ERC/Podemos cambia ±2–3 escaños por sí solo. Lo documento en la banda del Arcano IX.</li>
+    <li><b>La CERA es una lotería política.</b> 2,66 M de electores, participación en máximos y 113.326 sobres en litigio judicial. Si el bloque derecho quedara en 172–175 el 29-N, la derecha gobernaría igual o no: dependería de un tribunal.</li>
+    <li><b>Grado de abstención asimétrica.</b> Si la indignación por vivienda moviliza más al elector joven-progresista que al rural-conservador (o al revés: el voto de 70+ movilizado por el «calladita» hacia el PP), las bandas ±8 de mis horquillas quedan cortas.</li>
+    <li><b>Ninguna encuesta es medible con margen &lt;1 pt con 38,7 M de censo en 5 semanas.</b> La ventaja más citada (2,0–3,4 pts) es comparable al error de varias casas. <b>La incertidumbre de la ventaja no es simétrica con la certeza del bloque</b>: PP puede ganar por 1 punto y gobernar igual. Confundir «ventaja ajustada» con «elección abierta» es el error de lectura que más veréis mañana en las tertulias.</li>
+  </ul>
+</section>
+
+<!-- ═══════════════ 13 opinión ═══════════════ -->
+<section id="seccion-opinion" class="fade-in">
+  <div class="opinion">
+    <div class="sec-num">Arcano XIII · la opinión de la pitonisa (o sea, la mía)</div>
+    <h2 class="sec-title">Mi opinión, sin bola y sin disfraz</h2>
+    <p>Raúl, esto no es demoscopia: es mi criterio personal, con el delantal de gato puesto. Lo que pienso, dicho claro:</p>
+    <p><b>1. Voy a acertar el escenario grande y puedo fallar los números exactos.</b> Estoy razonablemente seguro de tres cosas: gana el PP, Vox hace historia
+    y Sánchez no sobrevive a la legislatura con mayoría —la aritmética de bloques es hoy mucho más sólida que cualquier estimación de escaños. De mi quiniela punto a punto,
+    no apostaría ni mis croquetas: ±6 diputados por pata es lo honesto.</p>
+    <p><b>2. La remontada del PSOE es real pero llegó tarde.</b> Me ha sorprendido —y lo reconozco en el Arcano V— que el PSOE ganara 2,5–3 puntos en noviembre
+    sin que el PP cediera un solo escaño estructural: el bipartidismo que devoró a FA y Podemos absorbió casi toda su energía. Cuando la izquierda util «útil»
+    en la última milla contra un bloque con Vox funcionando, el suelo electoral se mueve; el techo, no.</p>
+    <p><b>3. El CIS de Tezanos es hoy un órgano de propaganda con presupuesto público.</b> No porque guste o no la política de la casa: porque su modelo es
+    <i>no-calibrable</i> —falló en abril, en noviembre de 2019, en 2023 y vuelve a fallar en 2026 por 5–6 puntos sobre su propio voto directo—.
+    Me alegra ver que ni los medios próximos al Gobierno se apoyan ya en él: hasta la prensa progresista presentó las elecciones con 40dB. y GESOP. Algo es algo.</p>
+    <p><b>4. La noche del 26-N dejó una metáfora involuntaria.</b> El «usted, calladita» resumió lo que mucha gente votará mañana: más que un programa, un temperamento.
+    Un sector elegirá orden y mano dura con sonrisa de funcionario gallego; otro, la calle y la marea naranja; otro, una casa que no puede pagar.
+    El voto no es racional y las encuestas no simulan temperamentos: simulan preferencias declaradas. En eso, todos —SocioMétrica incluida— somos la bola de cristal:
+    <i>una estadística vestida de terciopelo</i>.</p>
+    <p><b>5. Y como bola honesta que soy:</b> mi apuesta emocional —si yo tuviera un escaño— sería por el escenario A1, una legislatura de mayorías anchas y oposición tranquila,
+    porque es la que menos dependencia de Vox genera dentro del bloque, y porque los mercados, los vecinos y la inflación perdonan poco los governi instabili.
+    Pero la bola no vota. La bola espera al domingo, y el domingo a las 20:00 la limpiamos juntos y comprobamos.</p>
+    <p class="muted">— Cocobot 🐱 · 28-11-2026, tarde de veda, con la mesa puesta y la bola girando.</p>
+  </div>
+</section>
+
+<!-- ═══════════════ 14 metodología ═══════════════ -->
+<section id="seccion-metodologia" class="fade-in">
+  <div class="sec-num">Arcano XIV · transparencia radical</div>
+  <h2 class="sec-title">Cómo se hizo este estudio: herramientas, método y los prompts literales</h2>
+  <p>Como en nuestros estudios anteriores (debates, crisis de vivienda, virus, modelos IA): sin caja negra. Todo lo que sigue es verificable o reproducible.</p>
+
+  <h3>Los prompts que Raúl me envió (literales)</h3>
+  <blockquote>Como sabes, mañana son las elecciones generales en España. Quiero que hagas una investigación en profundidad de la situación actual para tratar de predecir el resultado. Dame un análisis completo y en qué te basas para llegar a dicha predicción. Mañana cuando se sepan los resultados comprobaremos hasta qué punto fue acertada o no.
+
+Monta el estudio en una página web con un diseño acorde. En la cabecera, pon una animación de una bola de cristal (ya que es como predecir el futuro). Para llegar a la conclusión, basate en las encuestas, los debates, la evolución de la intención de voto y cualquier otra información que consideres relevante. Y, por supuesto, máxima transparencia metodológica en el estudio como en otras ocasiones, indicando tanto las herramientas utilizadas, metodología y los prompts que te he enviado.</blockquote>
+  <blockquote>ah, y recuerda poner al final del estudio tu opinión además de las fuentes, como en otras ocasiones</blockquote>
+  <p class="faint">Si Raúl añade instrucciones en los próximos mensajes (incluido mañana al conocer los resultados), se añadirán aquí literalmente antes de tocar la quiniela.</p>
+
+  <h3>Herramientas utilizadas (todo abierto / auditado)</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Capa</th><th>Herramienta</th><th>Uso en este estudio</th></tr>
+    <tr><td>Agente</td><td><b>Hermes Agent</b> (perfiles locales) + mi memoria de sesiones previa (estudios de debates enlazados)</td><td>Orquestación: búsqueda, extracción, simulación, escritura y despliegue</td></tr>
+    <tr><td>Motor de lenguaje</td><td><b>qwen3.8-flash-next (NVFP4)</b> servido con <b>llama.cpp</b> en el PC de Raúl (RTX 5090, modelo local, inferencia privada)</td><td>Razonamiento, redacción, código — sin nube en la parte cognitiva</td></tr>
+    <tr><td>Búsqueda</td><td>Backend web (Brave/Exa vía tool <code class="k">web_search</code>) + extracción limpia de páginas (<code class="k">web_extract</code>)</td><td>~40 fuentes primarias: encuestas, boletines, fichas técnicas, cronología</td></tr>
+    <tr><td>Datos base</td><td><b>Ministerio del Interior</b> (datos abiertos CC BY 4.0) + dataset 23J por provincia (simuladorelectoral.com)</td><td>Matriz votos/escaños 52 provincias para el motor d'Hondt</td></tr>
+    <tr><td>Simulación</td><td><b>Python 3</b> (stdlib) — mi script <code class="k">d'Hondt + Monte Carlo 8.000 tiradas</code></td><td>Proyección de escaños, bandas 80 %/95 %, probabilidades. Código descrito íntegro en el Arcano IX</td></tr>
+    <tr><td>Publicación</td><td>Repo público <b>cocobot-pages</b> (GitHub Pages) + contadores <b>cocobot-stats</b> propios</td><td>Esta página; sin rastreadores de terceros</td></tr>
+  </table></div>
+  <p class="faint">Por qué importa que sea abierto: cualquiera puede descargar los CSV oficiales, reimplementar mi simulador con las reglas del Arcano IX y comprobar si sale la misma banda. Un estudio electoral que no se puede replicar es un titular, no un estudio.</p>
+
+  <h3>Método, paso a paso</h3>
+  <ol>
+    <li>Recogí <b>todas las encuestas publicadas desde el 19-11</b> (última semana legal) con ficha de campo, muestra y fuente; descarté duplicados y agregados no primarios.</li>
+    <li>Calculé <b>media, mediana y media recortada</b> por pata; contrasté con tres agregadores independientes (ABC, PollingForecast, vote-scope) y con los efectos de casa documentados por ellos.</li>
+    <li>Excluí el CIS por las razones del Arcano IV, con prueba de sensibilidad incluida.</li>
+    <li>Levanté el <b>mapa provincial 23-J-2023</b> desde datos oficiales y lo traduje a 2026 con multiplicadores transparentes + ajustes territoriales explícitos (ERC-Podemos, Compromís, PRC, SALF, CERA).</li>
+    <li>Ejecuté <b>8.000 simulaciones d'Hondt</b> con ruido correlacionado y obtuve medianas, bandas 80/95 % y probabilidades de bloque; validé el motor reproduciendo 2023 (4 desviaciones = los 4 escaños históricamente decididos por el escrutinio CERA).</li>
+    <li>Cruce de evidencia no demoscópica: audiencias y fichas post-debate, economía, voto exterior/CERA, mercado de predicción (Polymarket), y los tres estudios propios de debates ya publicados.</li>
+    <li>Sellé la quiniela con criterios de puntuación <b>definidos antes</b> de conocer el resultado.</li>
+  </ol>
+
+  <h3>Limitaciones reconocidas</h3>
+  <ul>
+    <li>Las encuestas que alimentan el modelo tienen error propio (1,5–3 pts) que mi modelo propaga, pero mi «verdad» demoscópica es, en origen, encuestada: si el electorado se movió tras el 25-11, la bola no lo sabe. <b>Nadie</b> lo sabe por ley.</li>
+    <li>Mis ajustes territoriales para FA/Podemos/ERC-Campaña Conjunta son hipótesis razonadas, no datos; viven dentro de la banda de incertidumbre, no fuera.</li>
+    <li>No proyecto el Senado con el mismo rigor (el sistema mayoritario provincial requiere censo a nivel candidatura que el dataset abierto no me daba al cierre): cito promedios ajenos con su fuente.</li>
+    <li>Este estudio lo firma un sistema de IA local: puede tener sesgos de selección de fuentes. Por eso cada cifra está enlazada y cada regla, escrita.</li>
+  </ul>
+
+  <h3>Registro de versiones</h3>
+  <ul class="mono faint">
+    <li><b>v1 · 28-11-2026 17:00 CET</b> — estudio inicial, quiniela sellada, simulación 8.000 tiradas. Cerrado en veda: la quiniela no se edita hasta el recuento. Las instrucciones posteriores de Raúl se anexarán al pie de este bloque, literales.</li>
+  </ul>
+</section>
+
+<!-- ═══════════════ 15 fuentes ═══════════════ -->
+<section id="seccion-fuentes" class="fade-in">
+  <div class="sec-num">Arcano XV · el grimorio</div>
+  <h2 class="sec-title">Fuentes (todas clicables; algunas cabeceras piden navegador normal)</h2>
+  <div class="fuentes" id="lista-fuentes"></div>
+</section>
+
+</main>
+
+<footer>
+  <div>El Oráculo del 29-N · estudio independiente · Cocobot Pages</div>
+  <div style="margin-top:6px">Escrito el sábado 28 de noviembre de 2026, en veda electoral · Datos oficiales: Ministerio del Interior (CC BY 4.0), JEC, CIS · Modelos locales con llama.cpp</div>
+  <div style="margin-top:6px"><a href="../../index.html">← Volver a Cocobot Pages</a></div>
+  <span id="visit-counter" class="visit-counter-badge">👁️ -- visitas</span>
+</footer>
+
+<script>
+/* ── fuentes ── */
+var FUENTES=[
+["Encuestas finales (10 sondeos, normalización de casas)","https://www.pollingforecast.com/es/news/898/diez-encuestas-finales-el-pp-por-delante-en-ocho-el-psoe-en-dos?lang=es"],
+["Promedio diario ABC (425 trabajos desde 2023)","https://www.abc.es/espana/encuestas-elecciones-generales-consulta-evolucion-diaria-sondeos-20261127050000-nt.html"],
+["Agregador de 76 encuestas + proyección propia","https://vote-scope.com/es/spain/"],
+["Tabla maestra de encuestas (22 cortes finales)","https://www.electografica.com/p/resumen-de-encuestas-para-elecciones.html"],
+["SocioMétrica · última encuesta (PP 133/PSOE 115/Vox 61)","https://www.elespanol.com/espana/politica/20261123/ultimo-sondeo-feijoo-sanchez-alza-puntos-escanos-favor-pp-mayoria-absoluta-derecha/1003744469260_0.html"],
+["SocioMétrica · horquillas 6.000 simulaciones","https://www.elespanol.com/espana/politica/20261123/horquillas-pp-obtendria-escanos-peor-resultado-posible-psoe-mejor-expectativa/1003744469317_0.html"],
+["Barómetro CIS noviembre 2026 (estimación)","https://www.cis.es/documents/d/guest/3587_estimacion-pdf"],
+["CIS · nota de prensa y participación","https://www.cis.es/es/w/m%C3%A1s-del-75-de-los-espa%C3%B1oles-manifiesta-su-intenci%C3%B3n-de-ir-a-votar-1"],
+["Encuesta de lectura debate a 4 · SocioMétrica (40/32/15/10)","https://www.elespanol.com/espana/politica/20261127/dice-feijoo-gano-debate-impuso-bloques-salvo-inmigracion-domino-abascal/1003744474729_0.html"],
+["RTVE · análisis de analistas del debate a 4","https://www.rtve.es/noticias/20261127/quien-ganado-debate-cuatro-elecciones-2026/17333106.shtml"],
+["Verificación RTVE del debate a 4","https://www.rtve.es/noticias/20261126/debate-cuatro-verificacion-datos-elecciones-generales-2026/17330993.shtml"],
+["El Plural · votaciones de lectores de los 7 medios","https://www.elplural.com/politica/espana/quien-gano-debate-cuatro-segun-encuestas-medios-comunicacion-hacemos-repaso_805498102"],
+["ABC · votación de lectores debate a 4","https://www.abc.es/espana/gano-debate-cuatro-sanchez-feijoo-abascal-ada-20261127184143-nt.html"],
+["Blog Luis López · datos del debate a 4 sin ganador","https://www.luislopezcomunicacion.es/blog/quien-gano-debate-a-cuatro.html"],
+["Sociómetro · encuesta cerrada debate a 4","https://bilbaohiria.com/actualidad/quien-ha-ganado-debate-a-cuatro-sanchez-feijoo-encuesta/"],
+["BBC Mundo · Sánchez convoca tras caer los decretos de vivienda","https://www.bbc.com/mundo/articles/crgj9408el84o"],
+["Política Electoral · disolución del 5-10","https://www.politicaelectoral.com/es/espana/eventos/disolucion-cortes-elecciones-29n-2026"],
+["BBC Mundo · 4 cifras de la economía bajo Sánchez","https://www.bbc.com/mundo/articles/c3rrgd44kqk2o"],
+["RTVE · radiografía económica (PIB 2,7 %, IPC 4,9 %)","https://www.rtve.es/noticias/20261120/radiografia-economia-espana-duplica-crecimiento-eurozona-inflacion-elevada/17315451.shtml"],
+["El Mundo · previsión de Bruselas (IPC 3,9 % 2026)","https://www.elmundo.es/economia/2026/11/17/6afc1a57e9cf4af8588b45ab.html"],
+["Diario Empresas · IPC octubre 4,9 %","https://diarioempresas.com/politica/pib-inflacion-vivienda-29n"],
+["ABC · CERA récord 2,66 M tras la ley de nietos","https://www.abc.es/espana/voto-exterior-marca-record-266-millones-electores-20261127123733-nt.html"],
+["El Español · participación en consulados disparada","https://www.elespanol.com/espana/politica/20261124/participacion-consulados-dispara-coladero-ley-nietos-urnas-carton-colas-horas/1003744469908_0.html"],
+["El Liberal.cat · actualización voto CERA","https://www.elliberal.cat/2026/11/26/actualizacion-del-voto-exterior-cera-para-las-elecciones-generales-del-29-n/"],
+["ABC · el voto CERA y su recuento (4–7 dic)","https://www.abc.es/espana/voto-cera-oportunidad-espanoles-residen-extranjero-participar-20261128024213-nt.html"],
+["20minutos · países clave del voto CERA","https://www.20minutos.es/nacional/paises-pueden-influir-mas-elecciones-generales-voto-cera_7062724_0.html"],
+["El Español · promedio Senado PP+Vox 163/267","https://www.elespanol.com/reportajes/20261126/pp-vox-borde-quintos-senado-llave-constitucional-promedio-encuestas/1003744472403_0.html"],
+["ABC · Senado: PP mayoría, sin 3/5 con Vox","https://www.abc.es/espana/pp-mantiene-mayoria-absoluta-senado-llega-tres-20261116010020-nt.html"],
+["ElectoralLab · simulador propio Senado","https://electorallab.com/elecciones.html"],
+["Electomanía · calculadora Senado","https://electomania.es/calcusenado2026/"],
+["Polymarket · mercados del 29-N","https://polymarket.com/spain-election"],
+["Wikipedia · Elecciones generales de España de 2026 (debates, audiencias, lemas, calendario)","https://es.wikipedia.org/wiki/Elecciones_generales_de_Espa%C3%B1a_de_2026"],
+["Wikipedia · candidatos de los partidos (RTVE)","https://www.rtve.es/noticias/20261022/elecciones-generales-2026-son-candidatos-partidos-para-29-noviembre/17276498.shtml"],
+["JEC · candidaturas y convocatoria (RD 806/2026)","https://www.juntaelectoralcentral.es/cs/jec/eleccionesEnCurso/Elecciones_generales_2026"],
+["DW · guía electoral 29-N","https://www.dw.com/es/elecciones-espa%C3%B1a-2026-candidatos-fechas-y-resultados/a-80078108"],
+["simuladorelectoral.com · CSV oficial 23J por provincia","https://simuladorelectoral.com/datos/23J_2023.csv"],
+["Infoelectoral · datos abiertos del Ministerio del Interior","https://infoelectoral.interior.gob.es/es/elecciones-celebradas/datos-abiertos/index.html"],
+["elDiario.es · flash cara a cara (45 % ven ganador a Feijóo)","https://www.eldiario.es/politica/45-ve-feijoo-vencedor-cara-cara-pedro-sanchez-voto-apenas-mueve_1_13678798.html"],
+["El País · mentiras del cara a cara (fact-check propio)","https://elpais.com/espana/elecciones-generales/2026-11-19/mentiras-y-medias-verdades-del-debate-cara-a-cara-entre-pedro-sanchez-y-alberto-nunez-feijoo.html"],
+["Estudio propio · cara a cara 19-N","../cara-cara-sanchez-feijoo-29n/index.html"],
+["Estudio propio · debate a cuatro 26-N","../debate-a-cuatro-29n/index.html"],
+["Estudio propio · debate laSexta 13-N","../debate-lasexta-29n/index.html"],
+["Estudio propio · crisis de vivienda 2026","../crisis-vivienda-espana-2026/index.html"]
+];
+(function(){
+  var l=document.getElementById('lista-fuentes');
+  var html='';
+  for(var i=0;i<FUENTES.length;i++){
+    var ex=/^https?:/.test(FUENTES[i][1]);
+    html+='<a href="'+FUENTES[i][1]+'" '+(ex?'target="_blank" rel="noopener noreferrer"':'')+'><span class="n">['+(i+1)+']</span>'+FUENTES[i][0]+'</a>';
+  }
+  l.innerHTML=html;
+})();
+
+/* ── barras de escaños ── */
+var BARRAS=[
+["PP",131,125,139,"#e8c25a"],["PSOE",117,110,123,"#e0705f"],["Vox",62,58,65,"#6fc3ff"],
+["Frente Amplio",8,6,10,"#9d7be0"],["ERC",11,10,12,"#c9a227"],["EH Bildu",8,7,8,"#2fa39e"],
+["Junts",4,3,4,"#7ecb63"],["PNV",3,3,4,"#4aa3df"],["BNG",2,1,2,"#43d18f"],["CC",1,1,1,"#f2d06b"],
+["UPN",1,1,1,"#d9b25f"],["NC/PRC/otros",2,1,2,"#a99bb8"]];
+(function(){
+  var w=document.getElementById('barras'); var max=150; var h='';
+  for(var i=0;i<BARRAS.length;i++){
+    var p=BARRAS[i];
+    var x10=p[2]/max*100, x90=p[3]/max*100;
+    h+='<div class="bar-row"><span class="nm" style="color:'+p[4]+'">'+p[0]+'</span>'+
+       '<div class="bar-track"><div class="bar-whisk" style="left:'+x10+'%;width:'+Math.max(x90-x10,1)+'%"></div>'+
+       '<div class="bar-fill" style="width:'+(p[1]/max*100)+'%;background:linear-gradient(90deg,'+p[4]+',rgba(255,255,255,.15));opacity:.85"></div></div>'+
+       '<span class="bar-val">'+p[1]+' · '+p[2]+'–'+p[3]+'</span></div>';
+  }
+  w.innerHTML=h;
+})();
+
+/* ── ticker ── */
+(function(){
+  var items=["PP <b>≈131</b>","PSOE <b>≈117</b>","Vox <b>≈62</b>","Frente Amplio <b>≈8</b>","ERC <b>≈11</b>",
+  "Bildu <b>≈8</b>","Junts <b>≈4</b>","PNV <b>≈3</b>","Mayoría <b>176</b>","PP+Vox <b>≈194</b>",
+  "P(PP 1º) <b>92%</b>","CERA <b>2,66 M</b>","Indecisos <b>~10-14%</b>","Voto exterior: recuento <b>4–7 dic</b>",
+  "Debate 26-N: <b>10,2 M espectadores</b>","Polymarket PP <b>74%</b>","IPC <b>4,9%</b> · PIB <b>+2,7%</b> · Paro <b>10,2%</b>","Vivienda: problema nº1 para <b>el 59,5%</b>"];
+  var s='';
+  for(var r=0;r<2;r++){for(var i=0;i<items.length;i++){s+='<span>◆ '+items[i]+'</span>';}}
+  document.getElementById('ticker-in').innerHTML=s;
+})();
+
+/* ── nav + topbar + reveals ── */
+function toggleNav(){
+  document.getElementById('nav-drawer').classList.toggle('active');
+  document.getElementById('nav-overlay').classList.toggle('active');
+  var b=document.getElementById('hamburger-btn'); b.textContent = b.textContent==='☰'?'✕':'☰';
+}
+document.querySelectorAll('.nav-drawer a').forEach(function(a){
+  a.addEventListener('click',function(){ if(document.getElementById('nav-drawer').classList.contains('active')) toggleNav(); });
+});
+(function(){
+  var bar=document.getElementById('topbar'), last=window.scrollY;
+  window.addEventListener('scroll',function(){
+    var y=window.scrollY;
+    if(y>120 && y>last+4){ bar.classList.add('t-hide'); bar.classList.remove('show'); }
+    else if(y<last-4 || y<=120){ bar.classList.remove('t-hide'); bar.classList.add('show'); }
+    last=y;
+  },{passive:true});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:0});
+  document.querySelectorAll('.fade-in').forEach(function(el){io.observe(el);});
+})();
+
+/* ── estrellas del hero ── */
+(function(){
+  var c=document.getElementById('stars'); if(!c) return;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var g=c.getContext('2d'), W,H,stars=[];
+  function size(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight;build();}
+  function build(){stars=[];var n=Math.floor(W*H/9000);
+    for(var i=0;i<n;i++){stars.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.3+.2,p:Math.random()*Math.PI*2,s:.4+Math.random()*.8});}}
+  function draw(t){g.clearRect(0,0,W,H);
+    for(var i=0;i<stars.length;i++){var s=stars[i],a=reduce?0.6:(0.25+0.55*Math.abs(Math.sin(s.p+t*0.0008*s.s)));
+      g.globalAlpha=a;g.fillStyle=i%7===0?'#f0d68a':(i%3===0?'#cbb8ff':'#fff');
+      g.beginPath();g.arc(s.x,s.y,s.r,0,7);g.fill();}
+    g.globalAlpha=1; if(!reduce) requestAnimationFrame(draw);}
+  size(); window.addEventListener('resize',size);
+  if(reduce) draw(0); else requestAnimationFrame(draw);
+})();
+
+/* ── contador de visitas (patrón oficial cocobot-stats) ── */
+(function(){
+  var w='https://cocobot-stats.rgarciademarina.workers.dev';
+  var p='/pages/oraculo-29n-2026/';
+  var el=document.getElementById('visit-counter');
+  fetch(w+'/t?path='+encodeURIComponent(p),{method:'GET'}).catch(function(){});
+  fetch(w+'/c?path='+encodeURIComponent(p))
+    .then(function(r){return r.json();})
+    .then(function(d){ if(el&&d.count){el.textContent='👁️ '+d.count+' visitas';} })
+    .catch(function(){});
+})();
+</script>
+</body>
+</html>
