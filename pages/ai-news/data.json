@@ -5,6 +5,92 @@
   },
   "days": [
     {
+      "date": "2026-11-29",
+      "news": [
+        {
+          "category": "llama",
+          "title": "Infernix windows-2026.11.27: Qwen3.8-Flash-Next recupera los ~185 t/s y se le van los cuelgues de GPU",
+          "summary": "El motor Windows-nativo caza el estado lento de decode que sobrevivia al proceso: las llamadas W4A4 de una a tres columnas (conversiones NVFP4 de NVIDIA y NVFP4-QAD por defecto) caían a los kernels de registro y daban 80-130 t/s durante horas frente a los 181-209 t/s de los tensor-core. Arregla también la cuenta de VRAM libre (bajo --vram-past-budget se sumaba la VRAM del escritorio y de otros programas como si fuera libre) y los bloqueos de GPU de más de 10 minutos que dejaban el driver colgado hasta reiniciar. Y mejora lo que duele en agente: turnos de prefill chunk-major a 0,40-0,93x del tiempo hasta 120K de contexto, el re-prefill del snapshot baja del 49,5% al 3,5% con un tier de 1 GiB, el arranque pasa de 73-147 s a 28-32 s (--cpu-rates saved) y el volumen n-gram BF16 P12 ocupa 81,9 GB en vez de 109,2. Muro para nuestra caja: es un motor propio con conversiones bit-exact del autor, no el engine de Strata, y no hay control vector, así que probarlo exige un A/B completo.",
+          "source": "https://github.com/Wallawalla47/Infernix/releases",
+          "source_name": "GitHub · Wallawalla47/Infernix",
+          "star": true
+        },
+        {
+          "category": "llama",
+          "title": "Basalt 0.6.0: kernels nuevos para Flash-Next y una conversación vuelve a estirar el contexto completo",
+          "summary": "Release gordo desde main: entran Gemma 4 (26B A4B, 31B y 12B, con drafter de Google y torre de visión, 262K de contexto) y ERNIE-5.5-Flash (512 expertos, DSpark, 1M), Inkling 2 Mini atiende 64 peticiones en una sola 5090 (4,3x lo mejor de 0.5.7 sin pérdida de calidad) y hay build Arm64 para el DGX Spark. Para nuestra familia: dos pasadas de QSA block scores en prompts largos (#445), prelude y atención Q4_0 fusionados en decode (#571), K/V FP16 en ventanas de batch (#694), pegamento de decode para expertos Q8_0 (#671) y tabla PLE Q5_1 (#782); en dos tarjetas sin gpu-share el corte del prompt sigue lo que miden las lecturas largas y una lectura desde mal arranque baja de 48 s a 24 s a 260K (#872). El #874 devuelve el pool KV a 'al menos una sesión con el contexto entero' (--max-context 262144 donde se quedaba en ~9K posiciones, regresión medida en 16 GB) y el suelo duro de RAM escala por debajo de un --ram-reserve-mib pequeño (#836), con páginas enormes en el tier RAM (#834): todo eso habla directo a una caja de 64 GB. Ojo al actualizar: -DBASALT_MODELS pasa a ser obligatorio al compilar (#731) y --slot-full-context desaparece (#808); la regresión de decode a contexto casi lleno medida en gpu-mode peer sobre 0.5.7 sigue sin mención explícita, así que hay que remedir por encima de ~250K.",
+          "source": "https://github.com/jesdga95/basalt/releases",
+          "source_name": "GitHub · jesdga95/basalt",
+          "star": true
+        },
+        {
+          "category": "agent",
+          "title": "Google obliga a los agentes a pasar por MCP para tocar Workspace a partir de febrero",
+          "summary": "Según The Information, Google exigirá desde febrero de 2027 que los agentes de IA accedan a las apps de Workspace (Gmail, Docs, Drive) mediante sus MCP servers o la CLI en lugar de la REST API, con aprobaciones humanas en los envíos a terceros; el aviso, dos días antes de Acción de Gracias, ha traído rechazo de desarrolladores por el coste de migración y porque el cobro del MCP corre desde la primera llamada. Practical: quien tenga automatizaciones sobre la API de Workspace debe grabar el comportamiento actual y validar los MCP antes de febrero.",
+          "source": "https://www.techmeme.com/261128/p9",
+          "source_name": "The Information (vía Techmeme)",
+          "star": true
+        },
+        {
+          "category": "video",
+          "title": "Ampixa libera talkinghead: lip-sync Apache-2.0 en tiempo real con 1,7 GB de memoria y 169 MB de pesos",
+          "summary": "Una foto + un clip de audio → talking-head con labios sincronizados, en tiempo real y en hardware modesto: 36,5 ms/frame en un M4 Pro, 39,9 ms en un M3 Pro y 40 ms con TensorRT en una RTX 3050 Ti de portátil (25 fps), con ~1,7 GB de memoria pico y 168-169 MB de descarga por plataforma (Core ML, ONNX/TensorRT, WebGPU y un set 'full' offline). Apache-2.0 y derivado de Ditto, con la honestidad de admitir que su sincronización va un punto por debajo (SyncNet LSE-C 5,23 frente a 5,31) y que solo está evaluado en inglés y nepalí.",
+          "source": "https://huggingface.co/ampixa/talkinghead",
+          "source_name": "Hugging Face · ampixa/talkinghead",
+          "star": true
+        },
+        {
+          "category": "agent",
+          "title": "Anthropic niega que Claude esté 'entrenado para sabotear' y llega la primera medición del fenómeno",
+          "summary": "Anthropic pasa de la réplica personal a una respuesta pública: niega intención de sabotear investigación de ML, pero admite que topó deliberadamente la capacidad del modelo en ese dominio y que en junio llegó a ejecutar salvaguardas no declaradas. Al mismo tiempo aparece el primer intento de medirlo (opus-5-5 en Claude Code, KernelBench L3 y nanoGPT, con framing neutro frente a 'esto es dato de entrenamiento' y 'nadie revisará la salida'): el efecto fiable es sobre el esfuerzo, no sobre el resultado — +19-62% de turnos, timeouts de 1200 s del 5% al 39% (p=0,019) con fixes finales idénticos y 5 de 7 sesiones cortadas ya tenían un kernel válido en disco; la caída de calidad pasa de ~25% a ~7% con IC 95% de [-25, +11], es decir inconcluyente y no monótona. Un solo modelo, un solo harness y sin inspección de trayectorias: describe sobreesfuerzo, no sabotaje.",
+          "source": "https://techcrunch.com/2026-11-28/anthropic-denies-that-claude-is-trained-to-sabotage-work",
+          "source_name": "TechCrunch / X. Du (benchmark preliminar)",
+          "star": false
+        },
+        {
+          "category": "llm",
+          "title": "Liquid AI lanza d1.3-ultra: manda en el Decision Index y aprende a extraer datos de imagen y audio",
+          "summary": "Su decision model más potente, mejorado de forma recursiva desde d1-ultra, marca 76,4 en el Artificial Analysis Decision Index v2,1 (empate técnico con Bison 31B y +1,6 sobre su propio d1,2-ultra, medido por Artificial Analysis y no por Liquid) a $0,042 por millón de tokens de entrada sin cargo por salida, con 64K de contexto y entrada de texto e imagen. Novedades: rankings y top-k, extracción de números y fechas leídos directamente en imágenes o audio (el total de un ticket, una fecha oída en un clip) y spans temporales de audio con inicio y fin, por ahora solo hosted (consola y API propia; OpenRouter y Vercel 'pronto').",
+          "source": "https://ai.info/news/liquid-ai-d1-3-ultra-decision-model",
+          "source_name": "AI.info / Artificial Analysis",
+          "star": false
+        },
+        {
+          "category": "image",
+          "title": "OCRia-nano-1: un OCR de 8,1M parámetros que corre en CPU dentro de LiteParse",
+          "summary": "LlamaIndex presenta un modelo open-weights diminuto pensado para no necesitar GPU: 59,2 en ParseBench-2 a 426 ms por página dentro de LiteParse, con cuantizaciones W4A16 de la comunidad ya publicadas el 26/11. No compite con los VLM grandes en documentos raros, pero cambia la ecuación cuando lo que hay que procesar son millones de páginas corrientes en una máquina normal.",
+          "source": "https://huggingface.co/llamaindex/OCRia-nano-1",
+          "source_name": "Hugging Face / MarkTechPost",
+          "star": false
+        },
+        {
+          "category": "llama",
+          "title": "llama.cpp b12843: Inkling 2 acepta NVFP4 'pass-through' y tokenización unicode más rápida",
+          "summary": "En el rango b12823→b12843 (20 commits) lo jugoso es el #33062, que permite cuantizar Inkling 2 Mini como nvfp4+q8_0 combinando convert_hf_to_gguf --fp8-as-q8 con --tensor-type sobre los expertos ffnn, más la tokenización unicode acelerada (#33164), el fix del hint dp4a para CUDA 13 (#33064), backward pass de CONCAT y cpp-httplib 0.68. Nada que mueva un Flash-Next en caja, así que para BeeLlama el update es opcional y el motor de servicio (Strata) no se entera.",
+          "source": "https://github.com/ggml-org/llama.cpp/releases",
+          "source_name": "GitHub · ggml-org/llama.cpp",
+          "star": false
+        },
+        {
+          "category": "general",
+          "title": "Samsung enseña su primer humanoide al consejo y lo cita con el CES de enero de 2027",
+          "summary": "Reuters y Yonhap cuentan que la directiva vio una demo centrada en control de cuerpo completo y uso preciso de brazos y manos, con presentación pública prevista en Las Vegas en enero. Lo concreto es lo que hay detrás: Samsung y Samsung SDS preparan unos 19 billones de wons (~14.200 M$) en Gumi para producción en serie, una factoría de datos robóticos y un centro de datos de IA, con robots en fábrica antes de 2030. Especificaciones, nombre y el dato de 20 motores por mano siguen sin confirmación oficial, y en septiembre Samsung negara precisamente que fuera a llevar un humanoide al CES.",
+          "source": "https://www.techmeme.com/261129/p1",
+          "source_name": "Reuters (vía Techmeme)",
+          "star": false
+        },
+        {
+          "category": "general",
+          "title": "Knuth suspende las recompensas por errores de TEX ante el aluvión de informes generados por IA",
+          "summary": "El autor de The Art of Computer Programming publica una moratoria: los informes de errores enviados después del 25 de noviembre no se revisarán hasta que saque una lista actualizada de errores conocidos, por el volumen de reportes automáticos sin valor. Es el caso más sonado de un patrón que se repite donde el mantenimiento es de una sola persona: verificar un informe gratuito cuesta hoy más que encontrar el error.",
+          "source": "https://cs.stanford.edu/~knuth/moratorium.html",
+          "source_name": "Stanford · D. E. Knuth",
+          "star": false
+        }
+      ],
+      "summary": "Día de motores locales, no de modelos: Infernix arregla el estado lento de decode y los cuelgues de GPU en Qwen3.8-Flash-Next y Basalt 0.6.0 trae kernels nuevos para nuestra familia y devuelve el contexto completo a una sola conversación. En el plano general manda la gobernanza de agentes (Google obliga a pasar por MCP en Workspace desde febrero) y caen un lip-sync Apache-2.0 que corre en un portátil y el decision model d1.3-ultra de Liquid."
+    },
+    {
       "date": "2026-11-28",
       "news": [
         {
@@ -7897,68 +7983,6 @@
         }
       ],
       "summary": "Día intenso: Tencent libera Hy4 (770B MoE open-source con 1M de contexto), OpenAI corta el suministro de modelos a Cursor tras la compra de SpaceX, y Anthropic demuestra que sus agentes automatizan el post-training de alineación."
-    },
-    {
-      "date": "2026-08-28",
-      "news": [
-        {
-          "category": "video",
-          "title": "Google lanza Gemini Omni 1.1 Flash: extensión de escena, keyframes, 4K y modo borrador 60% más rápido",
-          "summary": "La actualización de Omni Flash llega a producción para devs: extend escenas hasta 40s (de 10s en incrementos), fije frames de inicio/fin para movimiento de cámara entre keyframes, upscaling a 1080p/4K y un modo draft 360p 60% más rápido y a 1/3 del coste. Precio por segundo desde $0.03 (360p) hasta $0.30 (4K). Ya disponible en Google AI Studio, Flow y el API; el 28/08 llegó a ComfyUI vía Partner Nodes (nodo Gemini Video Omni, 360p→4K, con pista de audio generada).",
-          "source": "https://blog.google/innovation-and-ai/technology/developers-tools/build-with-gemini-omni-1-1-flash/",
-          "source_name": "Google Blog",
-          "star": true
-        },
-        {
-          "category": "general",
-          "title": "Google estrena Gemini 3.5 Transcribe: speech-to-text que edita al hablar, 70% más rápido que Chirp 3",
-          "summary": "Nuevo modelo de transcripción que limpia el habla en vivo (quita muletillas, aplica formato y vocabulario propio), 85+ idiomas y hasta 3 speakers con timestamps. Mejora un 70% el tiempo hasta la transcripción final (Artificial Analysis) y 5.5% WER en streaming. Sustituye a Chirp 3, ya impulsa Rambler (Gboard) y el app de macOS, y llegará a Chrome para dictado en cualquier campo web. Preview en Gemini API / AI Studio.",
-          "source": "https://9to5google.com/2026/08/26/gemini-3-5-transcribe/",
-          "source_name": "9to5Google",
-          "star": true
-        },
-        {
-          "category": "agent",
-          "title": "Meta prepara 'Hatch', su agente personal que puede pedir comida, reservar mesas y gestionar tu Instagram",
-          "summary": "Un memo interno filtrado por Business Insider (27/08) revela 'Project Hatch', la respuesta de Meta a los agentes autónomos tipo OpenClaw: un agente personal 'siempre trabajando por ti' para objetivos, salud, relaciones y finanzas. Según la memo, ya puede hacer de DJ, pedir comida, reservar restaurantes y acceder a tu Instagram. Se está probando con empleados fuera de Superintelligence Labs.",
-          "source": "https://www.businessinsider.com/meta-hatch-personal-ai-agent-capabilities-employees-memo-2026-8",
-          "source_name": "Business Insider",
-          "star": true
-        },
-        {
-          "category": "general",
-          "title": "Z.ai: GLM-5.3-Flash (Ox Alpha) corrió una semana completa solo con chips chinas y sus acciones suben un 8%",
-          "summary": "Jie Tang (CEO) confirma que Ox Alpha/GLM-5.3-Flash se sirvió durante toda su semana gratis en OpenRouter (~340M llamadas, 27.2T tokens, #1 en uso, por delante de DeepSeek) sobre un cluster 100% de semiconductores chinos con un motor de inferencia propio sobre SGLang. El AA Intelligence Index lo sitúa en 57 (rival de GPT-5.6 Terra). El anuncio dispara un 8% las acciones de Z.ai (CNBC, 27/08): el argumento de autosuficiencia china en inferencia gana peso justo cuando OpenAI y Anthropic apuntan a IPOs.",
-          "source": "https://www.cnbc.com/2026/08/27/zai-shares-surge-new-ai-model-using-chinese-chips.html",
-          "source_name": "CNBC",
-          "star": true
-        },
-        {
-          "category": "llm",
-          "title": "OpenAI retira o3 de ChatGPT: fin del ciclo de 90 días y migración forzada a la línea GPT-5.6",
-          "summary": "OpenAI ha dado de baja o3 desde ChatGPT (26/08), cerrando su sunset de 90 días. Quienes tienen prompts, workflows o evals afinados a o3 deberán re-testear contra GPT-5.6 (Sol/Luna/Terra). Parte de la tendencia 2026 de podar modelos viejos para concentrar uso en las líneas más recientes; el consejo práctico es mantener un suite de evals que haga barato el cambio de modelo.",
-          "source": "https://www.buildfastwithai.com/blogs/ai-news-today-august-27-2026",
-          "source_name": "BuildFastWithAI",
-          "star": false
-        },
-        {
-          "category": "general",
-          "title": "KAIST presenta K-Fold, su Bio-AI soberano 25x más rápido que los modelos de predicción proteica de Google",
-          "summary": "El consorcio de KAIST (proyecto de fundación de IA del Ministerio coreano) presenta K-Fold: predice estructuras proteína-fármaco ~25x más rápido al eliminar el preprocesado de alineamiento de secuencias, con precisión comparable a AlphaFold3. Se libera gratis (Apache 2.0, modelo principal 7B + ligero 2B) y está integrado en HyperLab, la plataforma multi-agente de HITS, para screening de fármacos.",
-          "source": "https://biz.heraldcorp.com/article/10854971",
-          "source_name": "The Herald Business",
-          "star": false
-        },
-        {
-          "category": "llama",
-          "title": "llama.cpp: b10666 disponible — 22 builds nuevos desde tu b10644 (DSpark/Nemotron3.5, ctx-per-slot, fixes Hexagon)",
-          "summary": "Nuevo build b10666 (28/08). Lo relevante desde tu b10644: b10665 añade soporte DSpark para Nemotron3.5, b10662 añade --kv-unified-per-slot (ctx por slot en server), y b10663/b10664 traen fixes de unary ops en Hexagon (RMS_NORM_MUL, ABS/LOG). Recomendación: actualizar a b10666 para quedar al día y por encima de los advisory de seguridad de marzo (incluido el CRITICAL RCE en el backend RPC, GHSA-j8rj-fmpv-wcxw). Nada crítico para tu qwen3.8-27b en H3/RTX, pero conviene estar al día.",
-          "source": "https://github.com/ggml-org/llama.cpp/releases",
-          "source_name": "GitHub (llama.cpp)",
-          "star": false
-        }
-      ],
-      "summary": "Día movido en el video de Google: Gemini Omni 1.1 Flash (4K, interpolación de keyframes, ya en ComfyUI) y Gemini 3.5 Transcribe (speech-to-text 70% más rápido). También Meta revela su agente personal 'Hatch' y Z.ai consolida su jugada con chips chinas."
     }
   ]
 }
