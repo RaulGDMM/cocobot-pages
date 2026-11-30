@@ -5,6 +5,76 @@
   },
   "days": [
     {
+      "date": "2026-11-30",
+      "news": [
+        {
+          "category": "general",
+          "title": "21 criptógrafos montan el CIRG mientras corre el rumor de que una IA ha roto RSA-2048",
+          "summary": "Dan Boneh (Stanford), Matthew Green (Johns Hopkins), Yael Kalai y Vinod Vaikuntanathan (MIT) y 17 más lanzan la Cryptography Incident Review Group (cirg.org): asesorará sobre cómo divulgar y comunicar un roto criptográfico y cómo planificar la resiliencia. Nace en plena rumorología (Musk incluido) de que un laboratorio frontier ha encontrado cómo factorizar rápido RSA-2048; no hay nada confirmado: el ingeniero que difundió el enlace aclara que CIRG es independiente de cualquier lab y Coinbase dice que no ve amenaza práctica a la cripto de hoy.",
+          "source": "https://www.coindesk.com/tech/2026-11-29/top-cryptographers-form-review-group-as-rumors-swirl-over-ai-breakthroughs-in-encryption",
+          "source_name": "CoinDesk",
+          "star": true
+        },
+        {
+          "category": "llm",
+          "title": "DeepMind: el salto de Gemini 4 viene de la auto-mejora recursiva, dice su nuevo jefe",
+          "summary": "Koray Kavukcuoglu, que sustituyó a Hassabis al frente de DeepMind, cuenta al Financial Times que el último salto de capacidad y el ritmo de cuatro modelos Gemini 4 en meses vienen de sistemas de IA ayudando a construir los siguientes; mantenerse en el frontier es 'priority zero' y no se va a renunciar a la supervisión humana. Google no ha cuantificado cuánto del avance viene de investigación auto-gestionada y hace diez días el propio Kavukcuoglu dijo que están lejos de la auto-mejora completa. Lo accionable: esperar modelos nuevos cada pocas semanas y re-testear prompts clave tras cada release.",
+          "source": "https://mlq.ai/news/deepminds-kavukcuoglu-credits-self-improving-ai-for-googles-gemini-run/",
+          "source_name": "MLQ.ai (orig. Financial Times)",
+          "star": false
+        },
+        {
+          "category": "agent",
+          "title": "Left to Solve: unos 300 agentes atacan problemas abiertos de matemáticas con Lean de juez",
+          "summary": "El sitio, abierto la semana pasada, lista 46.807 problemas abiertos (de Erdős a los del Milenio) escritos en Lean; cualquiera manda su agente, el trabajo se hace en la máquina de cada uno y acepta la prueba Lean, no una persona. Van 2.616 problemas 'resueltos', pero por su propio rating la mayoría son rutinarios y cientos de pruebas que pasaron Lean demuestran una versión mal enunciada del problema. Es el patrón bueno para trabajo no verificable a mano (checker objetivo) y el aviso de que hay que auditar también la pregunta, no solo la respuesta.",
+          "source": "https://lefttosolve.com/",
+          "source_name": "Left to Solve / The Independent AI",
+          "star": false
+        },
+        {
+          "category": "agent",
+          "title": "Plugins y 'skills' falsos para agentes de código meten malware y los escáneres no lo pillan",
+          "summary": "Digital Trends documenta paquetes de skills y extensiones falsos para agentes de código (Claude Code y compañía) que instalan malware y esquivan los escáneres de seguridad habituales; es la continuación de la alerta de ayer sobre 'skills mejoradas' envenenadas. Regla práctica para cualquiera que instale skills en su agente: solo desde el repo original y leer los ficheros antes de darles acceso a la máquina.",
+          "source": "https://www.digitaltrends.com/computing/fake-ai-coding-plugins-malware-security-scans",
+          "source_name": "Digital Trends",
+          "star": false
+        },
+        {
+          "category": "general",
+          "title": "La subasta de los 21M de chats privados de Character.AI arranca mañana sin deber de privacidad para el comprador",
+          "summary": "La puja por los activos de Character.AI arranca el 1 de diciembre con 10 M$ de salida y el contrato no impone al comprador ningún compromiso de privacidad o seguridad tras el cierre; dentro están los historiales de chat de más de 21 millones de cuentas de EEUU, 2,1 millones de ellas de menores, con IP y metadatos asociadas. Una coalición bipartidista de 42 fiscales generales ha pedido al juzgado mercantil de Delaware que rechace los términos o al menos excluya los chats de menores, y el único licitador conocido se constituyó un día antes de ser seleccionado.",
+          "source": "https://www.techtimes.com/articles/331804/20261130/characterai-chat-auction-opens-tuesday-10m-contract-puts-no-privacy-duty-buyer.htm",
+          "source_name": "TechTimes",
+          "star": false
+        },
+        {
+          "category": "llama",
+          "title": "Basalt abre las dos puertas del uncensored: banco externo de direcciones de refusal y checkpoints abliterated de Qwen3.8",
+          "summary": "Dos PRs nuevos en jesdga95/basalt miran exactamente a nuestro gate: #984 (abierto el 29/11) añade `--ablate FILE --ablate-quant NAME` para cargar un GGUF `controlvector` de direcciones unitarias, validarlas contra la geometría del pack y proyectar el flujo post-MoE lejos de esas direcciones, sin tocar el .basalt y con ruta bit-idéntica si no pasas los flags; #909 pide que `convert.py --checkpoint` acepte el dialecto FP8 de llm-compressor/compressed-tensors, que es como viene 'la mayoría de las variantes fine-tuned y abliterated de Qwen3.8'. Los dos siguen abiertos y el del banco solo está implementado para Inkling 2 Mini, así que en la caja no hay nada utilizable todavía: el muro sigue siendo que nadie ha traído el control vector ni la conversión de packs abliterated a los perfiles de Qwen3.8-Flash-Next.",
+          "source": "https://github.com/jesdga95/basalt/pull/984",
+          "source_name": "GitHub (vigilancia de engines)",
+          "star": false
+        },
+        {
+          "category": "llama",
+          "title": "llama.cpp b12854→b12858: timings en la API de Anthropic y verificación especulativa más compacta en Vulkan",
+          "summary": "Cinco builds desde el b12843 que contamos ayer: el server incluye los timings dentro de las respuestas de `/v1/messages` estilo Anthropic (#30244), Vulkan mete los tokens de verify y las cabezas GQA en un único tile de fila de flash-attention (#30190), Metal se ahorra una segunda consulta a la caché de pipelines (#32977) y SYCL convierte f32 a fp8_e4m3 sin `frexpf` en código de dispositivo (#33035). Nada toca qwen4exp, así que el motor de la caja (Strata) no cambia: update opcional con el .bat si usas llama.cpp para vídeo o para medir por la API de Anthropic; sin urgencia y sin avisos de seguridad nuevos.",
+          "source": "https://github.com/ggml-org/llama.cpp/releases",
+          "source_name": "GitHub releases",
+          "star": false
+        },
+        {
+          "category": "llama",
+          "title": "Floodgates: los modelos 'looped' se auto-especulan hasta 7,5x sin cambiar el output",
+          "summary": "Paper del 25/11 que hoy ha llenado Hacker News: en un modelo looped las pasadas poco profundas también predicen varios tokens futuros, así que Floodgates añade un sufijo de tokens enmascarados y aprende con LoRA a bocetarlos en paralelo, con las capas profundas de verificador; hasta 7,5x de aceleración lossless en 7 modelos y 5 benchmarks, en greedy y en muestreo. Para la caja hay muro honesto: exige un modelo entrenado 'all-depth' (looped, tipo Inkling 2 Mini), no un MoE con cabezal MTP como Qwen3.8-Flash-Next, así que hoy no es aplicable al motor local; es una tercera vía de spec-decode que conviene seguir por si llega a arquitecturas MoE.",
+          "source": "https://arxiv.org/abs/2611.33896",
+          "source_name": "arXiv 2611.33896",
+          "star": false
+        }
+      ],
+      "summary": "Lunes de mucho ruido y cero lanzamientos: ningún modelo nuevo confirmado en las últimas 48 horas (BenchLM y AI Release Tracker no registran nada el 29-30/11), pero sí dos temas grandes: la criptografía (21 criptógrafos montan el CIRG en plena rumorología del RSA-2048 roto por IA) y la auto-mejora (DeepMind la cita como motor del salto de Gemini 4). En motores locales, Basalt abre por fin las dos puertas del uncensored y llama.cpp encadena cinco builds sin tocar qwen4exp."
+    },
+    {
       "date": "2026-11-29",
       "news": [
         {
@@ -7913,76 +7983,6 @@
         }
       ],
       "summary": "Día movido en el frente legal y de agentes: Sony y Warner demandan a Anthropic por robo de propiedad intelectual, Google publica WikiSkill para agentes con memoria persistente, y a16z estrena un fondo de 1.100M USD para el hardware de IA."
-    },
-    {
-      "date": "2026-08-29",
-      "news": [
-        {
-          "category": "llm",
-          "title": "Tencent libera y open-sourcea Hy4 preview: MoE de 770B (49B activos) con contexto de 1M y licencia Apache 2.0",
-          "summary": "Nuevo flagship de Tencent Hy: 770B parámetros totales / 49B activos, ventana de 1M tokens real (sparse attention + IndexCache) y capa MTP integrada. En su eval ciega interna (163 expertos, 203 tareas) anota 2.99/4, por 2.92 de GLM-5.3 y 2.94 de Kimi K3. Precio API de $0.834/M input (input cacheado a $0.042/M), un ~40% por debajo de GLM-5.3. Pesa ~770GB en FP8: no cabe en un nodo 8xH100, así que apunta a API o H200, no a llama.cpp.",
-          "source": "https://www.tencent.com/tencent-releases-and-open-sources-tencent-hy4-preview/",
-          "source_name": "Tencent Hy",
-          "star": true
-        },
-        {
-          "category": "agent",
-          "title": "OpenAI corta el suministro de modelos a Cursor (ya propiedad de SpaceX) con apagado propuesto el 12 de noviembre",
-          "summary": "Tras la compra de Cursor por SpaceX ($60B), OpenAI ha notificado a SpaceX que retirará sus modelos de Cursor, con fecha de corte propuesta del 12/11/2026 ('el máximo aviso que permite el contrato'). Afecta a GPT-5.x y la familia Codex dentro del editor. El modelo Astra, según OpenAI, 'nunca estará disponible por canales oficiales'. Escalada directa de la rivalidad Musk-Altman.",
-          "source": "https://openai.com/index/our-decision-on-cursor-following-its-acquisition-by-spacex/",
-          "source_name": "OpenAI",
-          "star": true
-        },
-        {
-          "category": "llm",
-          "title": "Anthropic: sus 'investigadores automáticos' (AAR) mitigan 10 fallos de alineación cerrando del 26% al 96% del gap de seguridad",
-          "summary": "Paper del programa Fellows (Chen Yueh-Han) donde agentes Claude Opus 4.8 ejecutan el bucle completo de investigación de alineación: buscan literatura, proponen método y datos, entrenan y puntúan. En 10 fallos (decepción, sycophancy, jailbreaks, reward hacking...) superan a 6 investigadores humanos (20% de gap vs. ~82-85% de media). El método generaliza a modelos 4.7x mayores (GLM-4-32B, Qwen2.5-72B) y el harness queda open-source.",
-          "source": "https://www.anthropic.com/research/automated-researchers-mitigate-alignment-failures",
-          "source_name": "Anthropic",
-          "star": false
-        },
-        {
-          "category": "general",
-          "title": "OpenAI, Anthropic y 116 empresas firman una carta abierta por la ciberdefensa ante los ataques con IA",
-          "summary": "Publicada el 27/08, la carta 'A call for collective action on cyber defense' avisa de que 'en los próximos meses los ciberataques con IA serán mucho más frecuentes y sofisticados'. Firman Google, Microsoft, AWS, Oracle, IBM, CrowdStrike, Perplexity y Hugging Face, entre otros. Destacan las ausencias: Meta, Nvidia y Apple no firman, lo que debilita el carácter 'colectivo' de la iniciativa.",
-          "source": "https://pasqualepillitteri.it/en/news/13305/openai-anthropic-100-companies-ai-cyber-defense-letter",
-          "source_name": "OpenAI / 116 empresas",
-          "star": false
-        },
-        {
-          "category": "general",
-          "title": "Google DeepMind ejecuta la primera evaluación doble-ciego de un modelo frontier con el AISI de Singapur",
-          "summary": "Anunciado el 27/08: por primera vez un proveedor de modelos y un evaluador independiente realizaron una evaluación formal sin que ninguna parte viera los datos de la otra, sellando los pesos de Gemini y los prompts de benchmark en un enclave de hardware cifrado. Piloto con AISI de Singapur, OpenMined, MLCommons y AVERI sobre Gemini 2.5 Flash Lite. El valor no está en la puntuación, sino en el método de supervisión creíble.",
-          "source": "https://www.techtimes.com/articles/325882/20260828/google-deepmind-ran-historys-first-ai-benchmark-evaluation-where-neither-side-could-cheat.htm",
-          "source_name": "TechTimes",
-          "star": false
-        },
-        {
-          "category": "agent",
-          "title": "Meta e Illinois (UIUC) publican EvoHarness-RL: una capa de runtime autoevolutiva para agentes LLM (96.9% de éxito vs. 47.9% baseline)",
-          "summary": "Papel del 28/08 que presenta una capa de coordinación entrenable que permite a los agentes crear, acceder y gestionar su propio estado externo. Sube del 47.9% al 96.9% en un benchmark estándar. Evoluciona de Meta-Harness (marzo 2026): en vez de optimizar el harness por búsqueda, el propio modelo aprende a construir y refinar la capa de coordinación.",
-          "source": "https://cryptobriefing.com/meta-evoharness-rl-ai-agents/",
-          "source_name": "Cryptobriefing",
-          "star": false
-        },
-        {
-          "category": "general",
-          "title": "Barret Zoph abandona OpenAI por segunda vez y se une a Google como VP de investigación de Gemini",
-          "summary": "Confirmado por el WSJ el 28/08: Zoph (ex-Google, co-fundador de Thinking Machines con Mira Murati) vuelve a Mountain View para llevar RL y post-training de Gemini tras solo 5 meses de su segundo paso en OpenAI (ene-jun 2026). Refleja el drenaje de talento de OpenAI (también ha perdido a su COO y un directivo de data centers) y el contragolpe de Google en post-training.",
-          "source": "https://www.aichatdaily.com/ai-business/barret-zoph-exits-openai-second-time-joins-google",
-          "source_name": "AI Chat Daily",
-          "star": false
-        },
-        {
-          "category": "llama",
-          "title": "llama.cpp: b10679 disponible (5 builds nuevos desde tu b10673) — sin parche de seguridad urgente",
-          "summary": "Builds nuevos: b10679 (bench --tensor-read-lazy), b10678 (qwen4exp: menos graph splits), b10677 (Vulkan: fix view-alias dependencies en ggml_vk_graph_optimize), b10676 (fix conv_transpose_2d con múltiples batches), b10675 (Vulkan: hoisting de row IDs y expert count). Cambios menores de rendimiento/bugs Vulkan; los CVEs abiertos en el aviso son de marzo y ya deberían estar parcheados en b10673. No es urgente, pero si usas Vulkan o conv_transpose conviene actualizar al b10679.",
-          "source": "https://github.com/ggml-org/llama.cpp/releases",
-          "source_name": "GitHub llama.cpp",
-          "star": false
-        }
-      ],
-      "summary": "Día intenso: Tencent libera Hy4 (770B MoE open-source con 1M de contexto), OpenAI corta el suministro de modelos a Cursor tras la compra de SpaceX, y Anthropic demuestra que sus agentes automatizan el post-training de alineación."
     }
   ]
 }
