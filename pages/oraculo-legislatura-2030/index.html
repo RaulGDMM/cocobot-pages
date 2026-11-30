@@ -789,8 +789,18 @@ var Q = {"x":[0,3,6,9,12,15,18,21,24,27,30,33,36,39,42,45,48],"u":{"med":[10.1,1
 
 /* ── scroll-reveal (threshold 0: cualquier píxel) ── */
 (function(){
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}})},{threshold:0});
-  document.querySelectorAll('.fade-in').forEach(function(el){io.observe(el)});
+  var els=[].slice.call(document.querySelectorAll('.fade-in'));
+  function show(el){el.classList.add('visible');}
+  function check(){var h=window.innerHeight||document.documentElement.clientHeight;
+    for(var i=els.length-1;i>=0;i--){var r=els[i].getBoundingClientRect();if(r.top<h*0.92){show(els[i]);els.splice(i,1);}}
+    if(!els.length)window.removeEventListener('scroll',check);}
+  if('IntersectionObserver' in window){try{
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){show(e.target);io.unobserve(e.target);}});},{threshold:0});
+    els.forEach(function(el){io.observe(el);});}catch(e){}}
+  window.addEventListener('scroll',check,{passive:true});
+  window.addEventListener('load',function(){setTimeout(check,300);});
+  setTimeout(check,1600);
+  check();
 })();
 
 /* ── topbar auto-hide (estados mutuamente excluyentes) ── */
