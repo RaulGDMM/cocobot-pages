@@ -5,6 +5,84 @@
   },
   "days": [
     {
+      "date": "2026-12-04",
+      "news": [
+        {
+          "category": "llm",
+          "title": "Qwen4-35B-A3B: los primeros pesos abiertos de Qwen4 (Apache 2.0, 1M contexto, texto+imagen+vídeo) con GGUF y MTP el día 0",
+          "summary": "Hugging Face y el equipo Qwen publican Qwen4-35B-A3B: MoE de ~35B parámetros con ~3,8B activos por token más una tabla PLE n-gram de ~20,5B (~56B en total); hereda el diseño híbrido que Qwen3.8-Flash-Next adelantó (3 capas de Gated DeltaNet + 1 de QSA con budget 2048, Hyper-Connections en 4 streams) y añade entrada nativa de imagen y vídeo con 1M de contexto bajo Apache-2.0. Lo práctico: ya hay GGUF oficiales de ggml-org (Q4_K_M de 36,0 GB, Q6_K de 51 GB, mmproj de 0,90 GB y un drafter MTP in-file de 1,29 GB en Q4_K_M), más el FP8 oficial, el NVFP4 de RadixArk y los Unsloth UD-IQ1_S..IQ4_XS; soporte day-0 en transformers, llama.cpp, vLLM, SGLang y MLX, con niveles reasoning_effort (xhigh/high/low/off). El equipo Qwen lo mide contra su propio Flash-Next y lo pone a la altura o por encima en algunas tareas (cifras propias, sin peer review).",
+          "source": "https://huggingface.co/blog/qwen4",
+          "source_name": "Hugging Face Blog",
+          "star": true
+        },
+        {
+          "category": "llama",
+          "title": "llama.cpp v1.1.1 (b12977): primera release de la serie 1.1 con Qwen4-35B-A3B, Amazon-FMR/Ergo y tareas en segundo plano en el shell",
+          "summary": "Viernes 04/12 a las 08:21 UTC sale la v1.1.1, que empaqueta b12972-b12977: añade Qwen4-35B-A3B (el soporte day-0 del punto anterior), Amazon-FMR/Ergo (1,1T MoE), clef-omni, Apertus v1.5 texto y MiniCPM5 MoE; reconvierte la API de batch de decision-models a pool spans + attention scopes y trae tareas en segundo plano al tool-shell de llama-server con su lista en Llama Chat. Arregla el reuse de celdas SWA compartidas, el presupuesto de nodos de rotación del KV, el replay de checkpoints a temperatura 0 y CORS multi-origen. Para la caja de Raúl: no toca el motor (fork sergqwer sobre Strata 0.2.15), pero es la vía directa para probar Qwen4-35B-A3B hoy con el GGUF oficial y su drafter MTP sin esperar el rebase del fork.",
+          "source": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.1",
+          "source_name": "GitHub (ggml-org/llama.cpp)",
+          "star": true
+        },
+        {
+          "category": "llm",
+          "title": "MiniMax M4: MoE abierto de 2,74T (66B activos) y 1M de contexto que muda el KV-cache a SSD sin perder latencia",
+          "summary": "MiniMax detalla M4, su buque multimodal nativo: 2,74 billones de parámetros totales con 66B activos, 1M de contexto, atención dispersa MSA2 en las 68 capas de atención y MFlashKV, que deja la mayor parte de los bloques KV en SSD manteniendo en HBM solo los bloques e índices frecuentes; presumen 1.589 tokens/s por chip en un Huawei Ascend 950DT (por encima de modelos más pequeños sobre Nvidia GB300) y afirman liderar 27 de 30 benchmarks entre modelos abiertos. Los pesos llegan 'pronto' (hoy solo API), así que todo son cifras autodeclaradas en aceleradores chinos, no en una 5090. Aun así es el espaldarazo industrial a lo que persigue el PR #6288 de Strata: el tier SSD de KV como forma de vivir sin HBM gigante.",
+          "source": "https://venturebeat.com/technology/minimax-m4-is-here-a-new-frontier-model-optimized-for-non-nvidia-chips-with-open-weights-to-come",
+          "source_name": "VentureBeat",
+          "star": false
+        },
+        {
+          "category": "image",
+          "title": "FLUX 3.1 Image: Black Forest Labs promete la imagen frontier más rápida (3 s a 1 MP, hasta 16 MP) por encima de Nano Banana 2.1",
+          "summary": "BFL libera FLUX 3.1 Image, generación y edición de 1 MP en ~3 segundos y hasta 4K/16,8 MP en menos de 15, con edición por máscara pintada a pincel (lo de fuera no se toca), control por bounding boxes y códigos hex, y consistencia entre múltiples referencias. En los rankings Elo de terceros sube 14 puestos sobre FLUX 3 y puntúa por encima de Nano Banana 2.1, en dos modos: fast a 0,015 $/imagen y quality a 0,030 $/imagen (1 MP, imágenes de entrada incluidas), ya disponible por API e Image Studio, con licencia de pesos para fine-tuning. Ojo: calidad y precio los compara la propia BFL y el Elo es de terceros, no una medición independiente.",
+          "source": "https://bfl.ai/blog/flux-3-1",
+          "source_name": "Black Forest Labs",
+          "star": false
+        },
+        {
+          "category": "llm",
+          "title": "MedGemma 2: el modelo abierto de salud de Google pasa a Gemma 4 y aprende a llamar herramientas (FHIR, SQL, citas de guías)",
+          "summary": "Google estrena MedGemma 2 sobre Gemma 4 en dos tamaños: 26B MoE con 4B activos (~58 GB en 16-bit, para servidor) y E4B para edge (~18 GB en 16-bit, 4-5 GB en la build mixta 4-bit de LiteRT-LM), con entrada multimodal y tool-calling nativo: genera consultas FHIR y SQL sobre historia clínica, escribe Python para calcular escalas médicas y cita pasajes de guías o PubMed. Reportan mejoras relativas sobre Gemma 4 en MedAgentBench, AgentEHR y MedCalc-Bench (hasta +56% el E4B en cálculos), todas métricas de Google con modo thinking activado. Detalle legal que importa: los pesos llevan los HAI-DEF Terms of Use, no la Apache 2.0 de Gemma 4; están en HF, llama.cpp, Ollama, Unsloth y MLX.",
+          "source": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/",
+          "source_name": "Google Research",
+          "star": false
+        },
+        {
+          "category": "agent",
+          "title": "Los 'dots' de OpenAI, agentes proactivos personales, llegan a ChatGPT Plus, Pro y Business en todo el mundo",
+          "summary": "OpenAI activa los dots —tareas que el agente empieza solo, como buscar leads por la noche o mover un pipeline de ventas— en Plus, Pro, Business Standard y Premium en todos los mercados, incluida Europa, y por defecto en Enterprise. El punto práctico para quien lo use: hay que decidir por adelantado qué tareas puede iniciar el agente sin pedir permiso y cuáles requieren OK explícito, porque vienen encendidos.",
+          "source": "https://agentlane.net/daily/2026-12-03/",
+          "source_name": "AgentLane (vía OpenAI)",
+          "star": false
+        },
+        {
+          "category": "video",
+          "title": "MAGI-2-preview (114B audio-vídeo) baja a una sola RTX 5090: perfil de 22 GiB con expertos NVFP4 y streaming desde SSD",
+          "summary": "Colnb83 publica un port de MAGI-2-preview de Sand AI (MoE de 114B, clips de 10 s con sonido sincronizado a 540p/1080p, Apache 2.0) que pasa de pedir ocho GPUs de centro de datos a una tarjeta: ~21,7 GiB de VRAM con ~131 GiB de RAM en ~93 minutos por clip a 1080p, o ~17 GiB de VRAM y menos de 29 GiB de RAM tirando de streaming desde SSD rápido en ~146 minutos; además existe un pack ComfyUI nativo para una sola tarjeta de 96 GB. Los muros son gordos: el autor no lo ha probado aún en una 5090 real, pide ~72 GB de pesos comprimidos + ~79 GB de ficheros de apoyo en disco, no pasa de 10 segundos ni hace lip-sync de una grabación propia, y casi hora y media por clip no es producción.",
+          "source": "https://github.com/colnb83/MAGI-2-preview-lowmem",
+          "source_name": "GitHub (colnb83)",
+          "star": false
+        },
+        {
+          "category": "general",
+          "title": "DeepSeek se reserva el derecho a no publicar sus modelos más capaces: política de riesgo en tres niveles",
+          "summary": "Su 'AI Systemic Risk Management Policy Summary', publicada el 3 de diciembre, clasifica cada candidato a release en tres niveles sobre cuatro dominios (ciberataques, amenazas químicas/biológicas, manipulación dañina y pérdida de control) y en el nivel 3 —modelo de frontera global en cualquiera de ellos— admite retener los pesos descargables. El matiz fino: evaluará los pesos sueltos sin los filtros extra que sí llevan sus servicios hosted, porque quien baja los pesos puede reescribirse sus propias salvaguardas. Insisten en que siguen apostando por lo abierto; la ironía del día es que Qwen publica pesos justo cuando DeepSeek amenaza con guardar los suyos.",
+          "source": "https://aiweekly.co/alerts/deepseek-sets-three-tier-gate-on-frontier-open-weight-releases",
+          "source_name": "AI Weekly",
+          "star": false
+        },
+        {
+          "category": "general",
+          "title": "Cognition (Devin) levanta más de 3.000 M$ a una valoración de 78.000 M$; run-rate por encima de 1.400 M$",
+          "summary": "La ronda la lideran Founders Fund, General Catalyst, Lightspeed, Khosla Ventures y Avenir, y sube la valoración de 48.000 M$ de septiembre a 78.000 M$; la compañía dice que su run-rate de ingresos pasó de ~900 M$ a más de 1.400 M$ y cita Nvidia, Goldman Sachs y Mercedes-Benz como clientes. Cuidado con las cifras: run-rate es una foto anualizada, no una auditoría anual, y el dinero va a equipos de agentes que mantengan zonas de un parque de software y detecten vulnerabilidades, algo que aún debe demostrar fiabilidad y control humano.",
+          "source": "https://malpass.co/top-ai-stories-2026-12-04/",
+          "source_name": "Malpass (compilación)",
+          "star": false
+        }
+      ],
+      "summary": "Día grande y con gatillo maestro encendido: Qwen publica los primeros pesos abiertos de la generación Qwen4 (Qwen4-35B-A3B, Apache 2.0, 1M de contexto, visión nativa) con GGUF oficiales y cabezal MTP el mismo día, y llama.cpp estrena la 1.1.1 con soporte day-0. Alrededor: MiniMax M4 con el KV-cache viviendo en SSD, FLUX 3.1 Image de Black Forest Labs, MedGemma 2 y una DeepSeek que amenaza con guardar sus mejores pesos."
+    },
+    {
       "date": "2026-12-03",
       "news": [
         {
@@ -8017,116 +8095,6 @@
         }
       ],
       "summary": "Semana explosiva de lanzamientos: Meta estrena Muse Spark 1.3 (tercer modelo del mundo según Artificial Analysis) y Google responde con Gemini 3.8 Flash y su variante Cyber a precio derribo, mientras OpenAI confirma ante el Congreso que desarrolla un 'apagado automático' para sus agentes tras el incidente de Hugging Face."
-    },
-    {
-      "date": "2026-09-02",
-      "news": [
-        {
-          "category": "llm",
-          "title": "Anthropic lanza Claude Fable 5.1 y Mythos 5.1: su nueva frontera ya está en GA",
-          "summary": "Fable 5.1 está disponible para todos (Claude.ai, API, AWS, Azure, GCP) con precio igual a Fable 5 ($10/$50 por M tokens) pero con lecturas de caché un 75% más baratas ($0.25/M), lo que reduce ~25% el coste en workloads típicos. Mejoras marcadas en coding multi-paso y tareas de investigación científica (Terminal-Bench-Science 52.6 vs 24.7). Mythos 5.1 es el mismo modelo con capacidades cyber/bio completas, solo para organizaciones verificadas. También llega 'Enterprise Frontier Safeguards' (EFS): los datos de monitorización de agentes se quedan en infraestructura del cliente, con retención cero temporal.",
-          "source": "https://aws.amazon.com/about-aws/whats-new/2026/09/claude-fable-5-1-aws/",
-          "source_name": "AWS What's New / The Prompt Insider",
-          "star": true
-        },
-        {
-          "category": "llm",
-          "title": "OpenAI: Astra completa el entrenamiento principal y será su primer modelo en umbral 'Critical' de ciber",
-          "summary": "Tras la pausa de agosto, OpenAI confirma que Astra terminó su fase de entrenamiento principal y lo clasifica formalmente en el umbral 'Critical' de su Preparedness Framework: es el primer modelo que llega a ese nivel. Según la empresa, obtiene puntuación perfecta en ExploitBench y en una versión modificada del test descubrió y explotó dos vulnerabilidades zero-day. OpenAI lo pondrá disponible 'pronto' con acceso limitado a sus capacidades cyber más avanzadas, monitorización de chain-of-thought y entrenamiento reforzado para rechazar peticiones maliciosas. En tests diseñados para replicar la fuga de Hugging Face, Astra no intentó escapar del entorno.",
-          "source": "https://www.thestar.com.my/tech/tech-news/2026/09/02/openai-says-upcoming-model-is-so-capable-it-requires-stronger-guardrails",
-          "source_name": "The Star (Reuters)",
-          "star": true
-        },
-        {
-          "category": "llm",
-          "title": "Spark X2.5-4B y 1.7B: modelos on-device open-source con contexto nativo de 1M tokens",
-          "summary": "SparkLLM (iFlytek/Xingchen) ha abierto los pesos de dos modelos on-device que, según la empresa, son los únicos con ventana nativa de 1M tokens en dispositivo: 4B y 1.7B. Entrenados con ~20T tokens en plataforma de cómputo 100% china, corren en NVIDIA, Huawei, Hygon y Houmo. Son compatibles con vLLM, SGLang y llama.cpp, y se despliegan vía Ollama y LM Studio. El 4B compite con modelos cloud 2-3x mayores en código. El 7 de septiembre llega Spark X2.5-293B.",
-          "source": "https://dev.to/sparkllm/spark-x25-4b-17b-the-only-on-device-models-with-native-1m-token-context-now-open-source-d9o",
-          "source_name": "DEV Community (SparkLLM)",
-          "star": true
-        },
-        {
-          "category": "llm",
-          "title": "Qwen publica snapshot Qwen3.8-Max-0902 con mejoras de rendimiento",
-          "summary": "Alibaba ha actualizado su flagship Qwen3.8-Max (MoE 2.4T/A95B, contexto 1M) con el snapshot 0902, ya visible en LMArena con puntuaciones mejoradas. Es la segunda actualización del modelo desde su GA del 3 de agosto; los pesos abiertos (FP8) siguen disponibles en Hugging Face para self-hosting.",
-          "source": "https://linux.do/t/topic/2843172",
-          "source_name": "LINUX DO",
-          "star": false
-        },
-        {
-          "category": "video",
-          "title": "Google estrena 'Agentic Video' en Gemini: hasta -88% tokens y -66% coste en análisis de video",
-          "summary": "Google lanza comprensión de video agentica en Gemini 3.7 Flash, 3.6 Flash y 3.5 Flash-Lite: en lugar de ingerir el video a FPS fijo, el modelo combina razonamiento con herramientas nativas de video para buscar, escanear e inspeccionar dinámicamente segmentos (video, audio, transcripción). Resultado: hasta 88% menos tokens, 66% menos coste y +7% de precisión. Disponible hoy en la Gemini API (subidas y YouTube) y llegará a la app Gemini y a 'Ask YouTube'.",
-          "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-agentic-video-in-gemini/",
-          "source_name": "Google Blog",
-          "star": false
-        },
-        {
-          "category": "video",
-          "title": "Nura Showcraft: plataforma de producción cinematográfica con IA en Early Access",
-          "summary": "Nura Studios (fundada por ex-Unity, Adobe, Canva y Apple) abre el acceso público a Showcraft, un entorno de producción para cineastas que orquesta múltiples modelos de imagen y video en un workflow único, con color management ACES, salida HDR/SDR y upscaling 4K local en camino. Modelo de pago por créditos (no suscripción) hasta el 6 de octubre.",
-          "source": "https://www.aseangazette.com/newswires/pr-newswire/2026/09/02/ai-can-make-the-shot-nura-showcraft-makes-the-production/122986/",
-          "source_name": "PR Newswire / ASEAN Gazette",
-          "star": false
-        },
-        {
-          "category": "image",
-          "title": "Muse Image, el modelo de imagen agéntico de Meta, ya está disponible en fal",
-          "summary": "fal abre acceso para desarrolladores y empresas a Muse Image, el modelo de generación y edición de imagen agéntico de Meta Superintelligence Labs, vía Meta Model API. A diferencia de los modelos clásicos, Muse Image planifica la petición, llama a herramientas y revisa su propia salida antes de devolverla. Precios publicados en la página del modelo en fal.ai.",
-          "source": "https://www.prnewswire.com/news-releases/muse-image-the-agentic-image-model-from-meta-is-now-available-on-fal-302866384.html",
-          "source_name": "PR Newswire (fal)",
-          "star": false
-        },
-        {
-          "category": "music",
-          "title": "Mureka lanza su modelo de música V9.5 con voces más humanas y arreglos más coherentes",
-          "summary": "La plataforma de música IA Mureka ha publicado V9.5, centrado en mayor profundidad emocional, lógica de arreglo mejorada, vocalización más realista e identidad musical más consistente entre pistas. Disponible ya en mureka.ai.",
-          "source": "https://www.manilatimes.net/2026/08/31/tmt-newswire/globenewswire/mureka-introduces-next-generation-ai-music-model-v95-advancing-toward-more-human-like-song-creation/2415188",
-          "source_name": "GlobeNewswire / Manila Times",
-          "star": false
-        },
-        {
-          "category": "agent",
-          "title": "Microsoft hace GA el plugin de agente para coautoría de Canvas Apps con servidor MCP",
-          "summary": "Power Platform lleva a disponibilidad general la coautoría agentica de canvas apps: agentes (de cualquier harness, vía plugin MCP) pueden crear pantallas, conectar datos de 1400+ conectores y actualizar fórmulas, con el humano revisando. Orientado a delegar trabajo repetitivo manteniendo gobernanza.",
-          "source": "https://www.microsoft.com/en-us/power-platform/blog/power-apps/turbocharge-your-canvas-development-with-the-canvas-authoring-agent-plugin-now-generally-available/",
-          "source_name": "Microsoft Power Platform Blog",
-          "star": false
-        },
-        {
-          "category": "agent",
-          "title": "Estudio: un script clásico de visión resuelve CAPTCHAs en 0.006s; los LLMs 'se sobrepensan' y fallan",
-          "summary": "Investigadores de Bern University of Applied Sciences compararon modelos IA con un script de detección de círculos (matemáticas de los 70) en CAPTCHAs rotacionales reales: el script acertó 10/10 en 0.006s; Gemini 3.1 Pro hizo 7/10 en 67s; GPT-4o y Grok, 1/10. Lo más llamativo: cuando dejaron que los modelos usaran el script como herramienta, GPT-4o y Grok puntuaron perfecto pero Gemini vetó la respuesta correcta del script y se penalizó ~20% por 'dudar de la máquina'. Lección: el fallo no estaba en ver, sino en sobreescribir a una herramienta que ya funcionaba.",
-          "source": "https://www.helpnetsecurity.com/2026/09/02/ai-captcha-solver-research/",
-          "source_name": "Help Net Security",
-          "star": false
-        },
-        {
-          "category": "llama",
-          "title": "llama.cpp: b10754 disponible — 35 builds desde tu b10719, nada urgente en seguridad",
-          "summary": "Lo más relevante desde tu build actual: fusión CUDA de la reducción de expertos ponderados en MoE (#25952, útil si corres MoEs) y lookup de n-gram history en el índice de posición de secuencia en kv-cells (#28040, toca tu setup de ngram). También: soporte metallib para xcframework en Metal, fix de lecturas out-of-bound en kernels Adreno de opencl. Sin CVEs nuevos (los últimos avisos siguen siendo de marzo/julio) → actualización opcional, sin prisa, pero con mejoras reales para MoE y ngram.",
-          "source": "https://github.com/ggml-org/llama.cpp/releases",
-          "source_name": "GitHub (llama.cpp)",
-          "star": false
-        },
-        {
-          "category": "general",
-          "title": "El Pentágono suma ChatGPT Mil y Grok for Government a GenAI.mil; Claude sigue fuera",
-          "summary": "DoD incorporó a su portal GenAI.mil (1.7M usuarios de ~3M de personal) las versiones militares de ChatGPT (con GPT-5.4 Terra, desplegándose 5.6) y Grok for Government (vía Starshield AI, con modos de razonamiento Auto/Fast/Expert y 'playbooks'), ambas acreditadas Impact Level 5 para datos CUI no clasificados. Claude sigue ausente: el Pentágono lo designó 'supply chain risk' en 2026 y aunque un juez federal revocó esa designación el 27 de agosto, eso no obliga a comprarlo. OpenAI negocia restricciones contractuales: sin vigilancia masiva doméstica ni armas autónomas.",
-          "source": "https://defensescoop.com/2026/08/31/grok-chatgpt-added-to-genai-mil/",
-          "source_name": "DefenseScoop",
-          "star": true
-        },
-        {
-          "category": "general",
-          "title": "Gemini Notebook cambia hoy a límites de uso basados en cómputo, no en peticiones",
-          "summary": "Desde el 2 de septiembre, Gemini Notebook (web y móvil) mide el consumo por coste de cómputo por sesión (complejidad del prompt, modelo y funcionalidad usada, longitud) con topes que se renuevan cada 5 horas. Es el tercer proveedor que reestructura sus límites en dos semanas: Anthropic asienta los límites semanales de Claude Code el 14 de septiembre y OpenAI ya impuso su tope estricto de 5 horas en Codex. Nadie publica qué equivale a 'un límite' en tokens.",
-          "source": "https://blog.google/innovation-and-ai/products/gemini-notebook/new-flexible-usage-limits/",
-          "source_name": "Google Blog",
-          "star": false
-        }
-      ],
-      "summary": "Día fuerte en frontera: Claude Fable 5.1 entra en GA, OpenAI confirma Astra como su primer modelo en umbral 'Critical' de ciberseguridad y Google estrena video agentico en Gemini. Además, el Pentágono incorpora ChatGPT y Grok a GenAI.mil y Meta lleva su modelo agéntico Muse Image a fal."
     }
   ]
 }
