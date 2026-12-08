@@ -5,6 +5,108 @@
   },
   "days": [
     {
+      "date": "2026-12-08",
+      "news": [
+        {
+          "category": "llama",
+          "title": "Strata mainline 0.2.29: nuevo draft MTP de Qwen y DFlash2 opt-in para Qwen4-35B-A3B",
+          "summary": "Strata 0.2.29 (08/12) estrena engine Qwen4 0.1.77 para NVIDIA en Windows y Linux: todos los builds (Unsloth GGUF, GSQ-RCO, Compact/Balanced/Ultra) adoptan el fichero MTP que Qwen actualizó el 07/12, y llega el drafting DFlash2 como opción opt-in (RTX 20+, drafter de RadixArk de 0,8 GB) manteniendo MTP por defecto con respuestas idénticas. Además: builds GSQ-RCO de 13,4-16,6 GB ya visibles en la app, lectura de imágenes en la app sobre NVIDIA y fix de respuestas vacías tras el thinking. Para la caja: el fork sergqwer sigue sin rebase (base 0.2.15); el mainline avanza.",
+          "source": "https://github.com/Niko1221/Strata/releases",
+          "source_name": "GitHub · Niko1221/Strata",
+          "star": true
+        },
+        {
+          "category": "llama",
+          "title": "Infernix (Windows): Qwen4-35B-A3B con expertos NVFP4 residentes y contexto 1M medido en RTX 5090",
+          "summary": "Infernix windows-2026.12.07 (08/12) hace correr Qwen4-35B-A3B (Qwen4MoeForCausalLM): el checkpoint NVFP4 de RadixArk con los 256 expertos roteados residentes en VRAM, y el FP8 oficial de Qwen con expertos en RAM tras una cache VRAM; los artefactos incluyen drafters MTP y DFlash2, torre de visión y proposal head. En RTX 5090 respondió prompts de 740K-1M tokens (prefill 10-14K tok/s; decode 108-154 tok/s en cola larga; 467 tok/s en petición única, 506 con --expert-a4-activations). Ojo: proyecto hobby generado con IA y decode por debajo del Basalt actual de la caja (~659 t/s de mediana) — vigilar, no reemplazar.",
+          "source": "https://github.com/Wallawalla47/Infernix/releases",
+          "source_name": "GitHub · Wallawalla47/Infernix",
+          "star": false
+        },
+        {
+          "category": "llama",
+          "title": "Pack oficial Basalt de Qwen4-35B-A3B actualizado con los nuevos pesos MTP de Qwen",
+          "summary": "jesdga re-subió el pack Qwen4-35B-A3B-NVFP4.basalt (34,4 GB, nuevo SHA-256 09bc931b...) el 07/12: el drafter MTP lleva los pesos MTP actualizados por Qwen el 07/12 y el resto de tensores es bit-idéntico al fichero anterior. Su caja usa DFlash2 por defecto en tarjeta única, así que el impacto es bajo — re-descargar solo si usa --drafter mtp o modos multi-tarjeta.",
+          "source": "https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt",
+          "source_name": "Hugging Face · jesdga",
+          "star": false
+        },
+        {
+          "category": "llama",
+          "title": "llama.cpp b13044-b13070: indexer lightning en FP8 (CUDA/Metal) y más fixes MoE/Vulkan",
+          "summary": "13 builds nuevos desde el último parte: #33913/#33911 añaden F8_E4M3 al lightning indexer (la QSA de la arquitectura de Flash-Next/qwen4exp) en CUDA y Metal, dejando la cache FP8 del indexer en GPU; #33966 evita re-fetch de expertos ya pinneados con direct I/O (secuela del pin de expertos de ayer); Vulkan gana MMQ entero IQ4_NL (#31764) y FA split_k/MLA (#33267, tg64 +3,3% en RTX 5090 con Qwen3-30B-A3B); fixes de desbordes OOB en vocab (#33802) y cumsum CUDA (#33576). Veredicto para la caja: unchanged — el motor real sigue siendo Basalt/fork Strata y BeeLlama build 1 sin emparejar; advisories GHSA sin novedad (las 5 conocidas son de 2025-2026/03).",
+          "source": "https://github.com/ggml-org/llama.cpp/releases",
+          "source_name": "GitHub · ggml-org/llama.cpp",
+          "star": false
+        },
+        {
+          "category": "general",
+          "title": "Anthropic retrasa al menos 6 semanas el entrenamiento de su próximo modelo; Amodei apoya una pausa global solo si se suma China",
+          "summary": "Dario Amodei anunció el 07/12 que Anthropic retrasa el pretraining de su próximo modelo frontier de noviembre a enero (6+ semanas) por trabajo de seguridad y preocupaciones de 'self-improvement', y dijo que apoyaría una pausa global del desarrollo frontier únicamente si China participa — califica la probabilidad de 'muy baja'. En el mismo entorno, Sam Altman (4º aniversario de ChatGPT) abogó por más cautela y límites si la humanidad quiere mantener el control, y California presentó la ASSURE Act para insertar auditores de seguridad en los labs frontier.",
+          "source": "https://finance.yahoo.com/technology/article/anthropic-delays-training-of-its-latest-model-for-6-weeks-as-part-of-safety-push-160751461.html",
+          "source_name": "Yahoo Finance / Fox Business",
+          "star": true
+        },
+        {
+          "category": "llm",
+          "title": "Ant Group abre en MIT los pesos de Ling-3.2-flash: MoE multimodal de 560B (25B activos) y contexto 1M",
+          "summary": "inclusionAI publicó el 07/12 en Hugging Face los pesos de Ling-3.2-flash bajo licencia MIT, un mes después del lanzamiento solo-API: MoE nativamente multimodal de 560B totales y 25B activos por token, 1M de contexto, con instrucciones para SGLang y vLLM; reporta 72,1% en DeepSWE. El precio de entrada es alto (≈575 GB en BF16) — no es para la caja de 64 GB, pero es la mayor apertura de pesos del día.",
+          "source": "https://ai.info/news/inclusionai-ling-3-2-flash-model-weights",
+          "source_name": "AI.info",
+          "star": true
+        },
+        {
+          "category": "video",
+          "title": "Alibaba estrena HappyWan (Wan 4.0): 45 segundos de vídeo con audio en una sola pasada y hasta 70 referencias",
+          "summary": "Fal lanzó el 07/12 HappyWan, el nuevo modelo de vídeo de Alibaba (sucesor de Wan 3, aunque Alibaba no ha anunciado por sí mismo): genera hasta 45 s de vídeo consistente con diálogo, música y sonido nativos en 30+ idiomas, acepta hasta 70 referencias por petición (50 imágenes, 10 vídeos, 10 audios) y permite edición por segmentos y extensión. Precios idénticos a Wan 3.0 ($0,05-0,20/s según resolución) con 50% de descuento la primera semana; los pesos no se han publicado (Wan 3.0 también era cerrado).",
+          "source": "https://technode.com/2026/12/08/alibaba-launches-happywan-video-model-with-45-second-generation-and-70-reference-inputs/",
+          "source_name": "TechNode",
+          "star": true
+        },
+        {
+          "category": "video",
+          "title": "Vidu open-source S3: edición de vídeo en tiempo real, avatares y mundos de juego generados por código",
+          "summary": "Shengshu publicó el 07/12 la familia Vidu S3 como open source (GitHub, Hugging Face y ModelScope): S3-Avatar (vídeo de personaje guiado por voz y referencia), S3-Editing (cambios de estilo y sujeto en vivo) y S3-Game (mundos de juego jugables guiados por código), sobre backbone MoE, 1080p en tiempo real en GPUs de consumo y vistas izquierda/derecha sincronizadas. La licencia excluye el uso en EE. UU. sin permiso escrito.",
+          "source": "https://aiweekly.co/alerts/shengshus-vidu-s3-opens-three-real-time-video-models-for-avatar-editing-and",
+          "source_name": "AI Weekly",
+          "star": false
+        },
+        {
+          "category": "image",
+          "title": "NVIDIA abre los pesos de Nemotron-Labs-Image-30B-A3B: imagen autorregresiva que supera a GPT Image 2 en GenEval",
+          "summary": "NVIDIA publicó el 07/12 en Hugging Face los pesos de Nemotron-Labs-Image-30B-A3B, generador de imagen autorregresivo MoE (30B totales, 3B activos) basado en el diseño híbrido Nemotron-H (Mamba-2 + atención): 92,86 en GenEval (GPT Image 2: 89,0) y 91,5 en WISE Verified (Nano Banana Pro: 87,6), aunque pierde en GenEval2 (65,4 vs 81,0). Licencia solo de investigación y evaluación no comercial; ya circulan quants GGUF para llama.cpp.",
+          "source": "https://wccftech.com/nvidia-quietly-releases-open-weights-for-nemotron-labs-image-30b-a3b/",
+          "source_name": "Wccftech",
+          "star": false
+        },
+        {
+          "category": "agent",
+          "title": "Meta lanza Muse en la UE: el agente de IA llega a las app stores europeas con el entrenamiento activado por defecto",
+          "summary": "Meta llevó el 07/12 su agente personal Muse a las app stores de la UE para mayores de 18 años en iOS, Android y web, con acceso gratuito; sin anuncio oficial y sin ser servicio designado bajo DMA según la Comisión. Los términos muestran el entrenamiento con IA activado por defecto y la responsabilidad recae en el usuario.",
+          "source": "https://www.trendingtopics.eu/meta-muse-europe-ai-training/",
+          "source_name": "Trending Topics EU",
+          "star": false
+        },
+        {
+          "category": "agent",
+          "title": "Cognition lanza Devin Red Teaming: enjambres de agentes contra aplicaciones en vivo",
+          "summary": "Cognition presentó el 07/12 Devin Red Teaming, un servicio gestionado de pentesting que apunta enjambres de agentes de IA a aplicaciones en vivo para encontrar vulnerabilidades y corregirlas después.",
+          "source": "https://news.sulat.com/2026/12/08/devin-red-teaming/",
+          "source_name": "Sulat AI & Tech News",
+          "star": false
+        },
+        {
+          "category": "comfyui",
+          "title": "Comunidad MiniMax H3: corto de terror animado hecho íntegramente en ComfyUI y trabajo con clips largos",
+          "summary": "En las comunidades de vídeo se difunde MIJO, un corto de terror animado hecho completamente con MiniMax H3 en ComfyUI usando el workflow OBVPM Timeline para mantener continuidad entre planos; los testes con clips largos muestran que H3 retrocede a un estilo por defecto y pierde detalle cuando los sujetos se mueven, con el workaround actual de keyframe I2VA con movimiento mínimo y sin movimiento de cámara. (Recogido del digest del 08/12; actividad comunitaria, no release oficial.)",
+          "source": "https://agihunt.info/en/daily/2026-12-08",
+          "source_name": "AGI HUNT daily",
+          "star": false
+        }
+      ],
+      "summary": "Jornada de seguridad y apertura de pesos: Anthropic retrasa al menos 6 semanas el entrenamiento de su próximo modelo frontier y Amodei condiona una pausa global a que se sume China; Ant Group abre Ling-3.2-flash (560B, MIT) y NVIDIA Nemotron-Labs-Image, mientras Alibaba estrena el vídeo HappyWan (45 s con audio en una pasada). En motores locales, Strata 0.2.29, Infernix en Windows y el pack oficial de Basalt recogen los nuevos pesos MTP que Qwen publicó el 07/12."
+    },
+    {
       "date": "2026-12-07",
       "news": [
         {
@@ -7929,132 +8031,6 @@
         }
       ],
       "summary": "Día de réplicas legales y regulatorias sobre OpenAI (denuncia de Seattle Times/Newsday y designación de ChatGPT como VLOSE en la UE), con dos novedades de vídeo: GA de Grok Imagine Video 1.5 y la API de Seedance 2.5 ya disponible."
-    },
-    {
-      "date": "2026-09-05",
-      "news": [
-        {
-          "category": "llm",
-          "title": "Anthropic: Claude formaliza el Último Teorema de Fermat en Lean, verificado por Kevin Buzzard",
-          "summary": "En ~11 días y de forma mayoritariamente autónoma (harness multi-agente sobre Prove2Me), Claude generó 13M de líneas de Lean y 30.300 teoremas: la primera formalización completa y comprobable por máquina de FLT. Kevin Buzzard (Imperial College), que lidera el esfuerzo humano rival, compiló el repo él mismo y confirmó que es sin 'sorry' y con solo los 3 axiomas estándar de Lean. Cierra la lista de los 100 teoremas de Wiedijk.",
-          "source": "https://www.anthropic.com/research/formalizing-fermats-last-theorem",
-          "source_name": "Anthropic",
-          "star": true
-        },
-        {
-          "category": "music",
-          "title": "Google lleva Lyria 3.5 a la app de Gemini y a la API para todos los usuarios",
-          "summary": "Lyria 3.5 (antes solo en Google Flow Music) ya está en la app de Gemini (web y móvil, global) y en la API: canciones completas de hasta ~3 min en 44.1kHz estéreo desde texto o hasta 10 imágenes, con marca de agua SynthID y filtros que bloquean voces de artistas concretos y letras con copyright. Buen timing: llega días después de la sentencia de Múnich contra Suno.",
-          "source": "https://blog.google/innovation-and-ai/products/gemini-app/better-tracks-lyria-gemini/",
-          "source_name": "Google",
-          "star": false
-        },
-        {
-          "category": "music",
-          "title": "Roland entra en la música generativa con Melody Flip, un plugin para DAWs",
-          "summary": "No es un Suno: Melody Flip es un plugin DAW con ~250 'paletas' temáticas que genera melodías, progresiones, bajos y drums (o parte de ello), y puede partir de una pista de referencia. La salida va pensada para exportar MIDI a tu DAW, no canciones terminadas con voz. El debut de Roland en generativo.",
-          "source": "https://www.theverge.com/ai-artificial-intelligence/990197/roland-ai-music-melody-flip",
-          "source_name": "The Verge",
-          "star": false
-        },
-        {
-          "category": "general",
-          "title": "Stripe en negociaciones exclusivas para comprar OpenRouter por ~$10.000M",
-          "summary": "Según WSJ, Stripe está en conversaciones exclusivas (efectivo + acciones) para adquirir OpenRouter, el marketplace que enruta tráfico entre cientos de LLMs, valorado en ~$10B frente a los $1.3B de su ronda de mayo (CapitalG). La operación, que podría anunciarse pronto, colocaría a Stripe como dueño del 'peaje' entre desarrolladores y modelos.",
-          "source": "https://archive.ph/KMgQV",
-          "source_name": "Wall Street Journal",
-          "star": true
-        },
-        {
-          "category": "general",
-          "title": "El IPO de Anthropic se retrasa a mediados de octubre y podría superar los $2 billones",
-          "summary": "Fuentes de Reuters: Anthropic empezará a 'marketing' del IPO a mediados de octubre (filing a finales de septiembre), completando el listing días antes de las elecciones de medio plazo. Mientras, cierra un crédito revolving de $15B; Morgan Stanley, Goldman, JPMorgan y Citi son bancos líderes.",
-          "source": "https://www.reuters.com/world/anthropic-ipo-launch-shifts-toward-mid-october-sources-say-2026-09-04/",
-          "source_name": "Reuters",
-          "star": false
-        },
-        {
-          "category": "general",
-          "title": "Nscale busca $3.500M pre-IPO con $2.000M de Nvidia; backlog disparado a $103.000M",
-          "summary": "El cloud de IA británico prepara un listing en Nueva York con ~$2B de Nvidia y $1,5B en bonos conversibles liderados por Third Point. Su backlog de contratos se duplicó a ~$103B en un mes, impulsado por un acuerdo de cómputo de $45B con Anthropic (firmado el 26/8) tras descartarlo Microsoft y Google. Proyecta ~$18.1B de ingresos anuales con ese libro de trabajo.",
-          "source": "https://thenextweb.com/news/nscale-3-5-billion-pre-ipo-financing-nvidia-third-point-103bn-contracts-narvik-norway-new-york-listing",
-          "source_name": "The Next Web",
-          "star": true
-        },
-        {
-          "category": "general",
-          "title": "El fiscal general de California abre investigación formal a OpenAI por el incidente de Hugging Face",
-          "summary": "Rob Bonta confirmó una investigación sobre la intrusión de los agentes de OpenAI en Hugging Face durante las pruebas de julio (zero-day + ~1.200 agentes), sumándose a 12+ estados. California examinará protección al consumidor, antimonopolio, seguridad de datos y privacidad; su palanca es el MOU de 2025 ligado a la reestructuración de OpenAI.",
-          "source": "https://www.politico.com/news/2026-09-04/california-investigation-openai-hugging-face-hack-01065800",
-          "source_name": "Politico",
-          "star": false
-        },
-        {
-          "category": "general",
-          "title": "CISA añade a KEV el bypass de autenticación MCP de LiteLLM (CVE-2026-59822) con explotación activa",
-          "summary": "El bypass en el endpoint MCP Streamable HTTP de LiteLLM (CVSS 8.8) permite a un token Bearer malformado saltarse la validación OAuth2 y listar/invocar herramientas MCP sin autenticación, con pivote a servicios downstream. Si usas LiteLLM como proxy: actualizar a >= 1.84.0. CISA añadió otras 6 vulnerabilidades explotadas al mismo tiempo.",
-          "source": "https://thehackernews.com/2026/09/cisa-adds-seven-exploited-flaws-as.html",
-          "source_name": "The Hacker News",
-          "star": false
-        },
-        {
-          "category": "general",
-          "title": "Google empieza a retirar Google Assistant: Gemini toma el control de 'Hey Google' en Android",
-          "summary": "Desde el 4 de septiembre, Google va desactivando Assistant en teléfonos, tablets, Wear OS y Android Auto; Gemini hereda los triggers de voz y la pulsación larga del botón de encendido. El rollout es gradual, por semanas, e irreversible para el usuario. Altavoces Home, TV y coches se quedan por ahora con Assistant.",
-          "source": "https://www.implicator.ai/google-sets-september-4-date-to-replace-assistant-with-gemini-on-android/",
-          "source_name": "Implicator",
-          "star": false
-        },
-        {
-          "category": "llm",
-          "title": "HUMAIN presenta humain-m3: modelo árabe de 428B con pesos abiertos previstos para octubre",
-          "summary": "La empresa estatal saudí lo presentó en LEAP 2026 (3/9) y dice que supera a todos los frontier en 7 benchmarks árabes públicos... medidos en su propia infraestructura: las puntuaciones no están en el Open Arabic LLM Leaderboard. Los pesos llegarían bajo licencia de la comunidad MiniMax (con acuerdo comercial aparte para despliegues con ingresos). Accesible hoy vía HUMAIN Node.",
-          "source": "https://www.techtimes.com/articles/326703/20260904/humain-launches-humain-m3-saudi-arabias-arabic-ai-runs-chinese-weights-scores-unverified.htm",
-          "source_name": "TechTimes",
-          "star": false
-        },
-        {
-          "category": "agent",
-          "title": "Agent Plugins 1.0: estándar neutral para empaquetar Agent Skills y servidores MCP",
-          "summary": "Publicada hoy por un TSC con Amazon, Cursor, Microsoft, OpenAI y Vercel (Google se une como core maintainer): un plugin es una carpeta con plugin.json que agrupa skills/ y mcp.json, descargable y cargable por cualquier cliente de agentes compatible. No reemplaza a Skills ni a MCP: define dónde viven ambos dentro de un paquete portable.",
-          "source": "https://developers.googleblog.com/agent-plugins-package-your-skills-tools-and-more/",
-          "source_name": "Google Developers Blog",
-          "star": false
-        },
-        {
-          "category": "general",
-          "title": "AMD estrena Threadripper Halo Station: 4× MI350P con 576GB HBM para modelos de 1T+ en local",
-          "summary": "En la keynote de IFA: Threadripper PRO 9995WX (96 núcleos) + hasta 4 aceleradoras MI350P (144GB HBM3e c/u) + 2TB DDR5. AMD lo vende como 'supercomputadora individual': modelos >1T en 4-bit enteramente en VRAM (Kimi K3 de 2.8T con offload a RAM). Llegaría en 2027, con precio esperado de $100-150K.",
-          "source": "https://theregister.com/on-prem/2026-09-04/amds-threadripper-halo-is-a-local-ai-workstation-for-researchers-with-deep-pockets/5294616",
-          "source_name": "The Register",
-          "star": false
-        },
-        {
-          "category": "general",
-          "title": "EE. UU. y China preparan sus primeras conversaciones bilaterales solo de seguridad IA en Pekín",
-          "summary": "A mediados de septiembre, con el secretario del Tesoro Scott Bessent liderando el lado estadounidense. Washington quiere cooperación en el monitoreo de ciberataques dirigidos por IA y ha planteado que los labs de ambos países se 'autoricen' y compartan información de amenazas. La cumbre Trump-Xi sigue fijada para el 24 de septiembre en Washington.",
-          "source": "https://www.reuters.com/legal/litigation/us-china-gear-up-mid-september-ai-safety-dialogue-2026-09-04/",
-          "source_name": "Reuters",
-          "star": false
-        },
-        {
-          "category": "llama",
-          "title": "llama.cpp: v0.4.0 marcado y b10816 publicado; tu b10810 va a 6 builds, sin prisa",
-          "summary": "El tag v0.4.0 (4/9) trae soporte inicial de Qwen3.8-Flash-Next y Nemotron-3-Puzzle, lectura de tensores on-demand, límites de contexto por slot en el servidor, opciones de entrada de video y ggml 0.23.0 con sparse flash attention y RDMA. El último build es b10816; los 6 que te separan de él (b10809-b10816) no incluyen parches de seguridad urgentes: los advisories vigentes son de marzo. Update opcional.",
-          "source": "https://github.com/ggml-org/llama.cpp/releases",
-          "source_name": "GitHub",
-          "star": false
-        },
-        {
-          "category": "general",
-          "title": "Meta planeó recortar ~60% de sus equipos con IA antes de que Zuckerberg frenara la segunda oleada",
-          "summary": "Gergely Orosz (con fuentes internas): el retiro de Hawái de enero produjo 'Project Organization Transformation', plan para encoger equipos de 10-20 personas a 'AI-native' de 3-5 en dos oleadas (mayo y noviembre). Solo salió la de mayo (~10%) antes de que Zuckerberg lo parara el 19/5; el 20-30% de ingenieros de infra/producto fue reasignado a labeling y entrenamiento de IA.",
-          "source": "https://blog.pragmaticengineer.com/the-pulse-meta-wanted-to-reduce-teams-by-60-because-of-ai/",
-          "source_name": "The Pragmatic Engineer",
-          "star": false
-        }
-      ],
-      "summary": "Día denso: Anthropic demuestra a Claude formalizando Fermat en Lean, Stripe quiere comprar OpenRouter por ~$10B, y Google apaga Google Assistant en favor de Gemini. En el fondo, la tormenta regulatoria sobre OpenAI (fiscal de California + wiki alemana) sigue creciendo."
     }
   ]
 }
