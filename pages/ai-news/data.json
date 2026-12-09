@@ -5,6 +5,76 @@
   },
   "days": [
     {
+      "date": "2026-12-09",
+      "news": [
+        {
+          "category": "llama",
+          "title": "Basalt 0.7.2: pack MXFP8 de 8 bits para Qwen4-35B-A3B, decode +16-31% a contexto largo y conversaciones a disco sin parar slots",
+          "summary": "Patch del 08/12 tomada de main, con .basalt y config sigue en versión 2. Lo gordo para tu caja: el decode top-k de Qwen4-35B-A3B pasa al cluster kernel en todo --max-context (+16% a 200K, +31% a 500K, +30% a 800K tok/s en RTX 5090; tu ctx es 524288), una petición sola con expertos en RAM decodifica más rápido (#1248), y las conversaciones aparcadas van a disco sin detener los otros slots (#1546/#1635). Nuevo pack Qwen4-35B-A3B-MXFP8.basalt (61,9 GB: expertos MXFP8 E4M3 + proyecciones Q8_0) junto al NVFP4 en HF — calidad suite v2 KLD 0,0390 / top-1 95,37% vs 0,0711 / 93,67% del NVFP4, pero más lento (decode 432/863/346 vs 555/1187/431 t/s en 5090) y la 5090 solo retiene ~86% de los expertos. Además: drafter DMTP (--drafter dmtp), spec sampling exacto por rejection sampling con DFlash 2, KV elástica y expert swaps adaptativos en layer split, más formatos K/V en batch windows, Windows Arm64 y packs STQ para DeepSeek-V4.1-Flash. OJOS al actualizar: --max-running pasa a default 1 en todos los modelos (revisa tu config/.bat) y hay reportes Windows nuevos: #2023 (hang de arranque en prompt-path en 5090 D con 128 GB, también en 0.7.1), #2029 (conexiones no-streaming caídas en 0.7.2), #2030 (deadlock con lectura larga concurrente cancelada, 0.7.1 y 0.7.2), #2007 (IMA 'verify batch: layer N never rang' solo en split 2×16 GB — tarjeta sola limpia). Update vía actualizar-basalt.bat del Desktop + A/B posterior (sonda corta vs baseline actual); el pack MXFP8 es palanca de calidad, no de velocidad.",
+          "source": "https://github.com/jesdga95/basalt/releases/tag/v0.7.2",
+          "source_name": "GitHub jesdga95/basalt",
+          "star": true
+        },
+        {
+          "category": "llama",
+          "title": "Shockem: el pack Basalt uncensored NVFP4 de Qwen4-35B-A3B recompilado ya carga en 0.7.1",
+          "summary": "Community pack de 41,8 GiB (expertos NVFP4 + tabla n-gram Q8_0 + DFlash2 de RadixArk por defecto en tarjeta única + MTP oficial de Qwen, no el viejo del checkpoint) reconstruido el 08/12: la subida anterior (47,1 GB) se colgaba al cargar por hyper-connections duplicadas en hc_fp8 y dense pool; ahora carga en Basalt 0.7.1 y el issue #1855 ('deberíamos tener un abliterated en Basalt') se cerró ayer enlazándolo (395K descargas, 52 likes). Base: kitaniai/Qwen4-35B-A3B-Uncensored (Heretic 2.1.0, 34 proyecciones, abliteration que preserva magnitud y mantiene visión); existe variante abliterated hermana. Para tu caja es la ruta uncensored por PESOS (sin cvec), alternativa a tu perfil basalt-uncensored actual (pack oficial + vector lilcheaty): 41,8 GiB vs 34,4 del oficial → cabe en 32+64 pero con menos margen de RAM (la tabla n-gram Q8_0 pesa más). A/B opcional, no push.",
+          "source": "https://huggingface.co/Shockem/Qwen4-35B-A3B-Uncensored-NVFP4-Basalt",
+          "source_name": "Hugging Face Shockem",
+          "star": false
+        },
+        {
+          "category": "llama",
+          "title": "llama.cpp b13071-b13098: fusión GDN para Qwen4/qwen4exp en CUDA y decode sparse con KV q8_0",
+          "summary": "Racha de builds del 08-09/12 (el rango reportado ayer paraba en b13070). Lo nuestro: #33868 (b13088) fusiona el estado conv GDN y las cadenas de prologue en un solo kernel para los modelos recurrentes (Qwen3.5/3.6, Qwen4, qwen4exp) en CUDA; #33682 (b13077) attention sparse en decode para cache K/V q8_0 — qwen4exp atiende solo las celdas seleccionadas por QSA como filas K/V en vez del cache entero, y el decode deja de frenarse con profundidad. Compañeros: server conserva un stop pedido durante la carga del modelo (#33901), fix RPC con mmproj en dispositivo remoto (#34054), progreso de descarga para router con draft-mtp (#33835), Metal optimiza dequant F8_E4M3 y FA sparse con KV FP8, Vulkan estrena PowerVR (#32400), SYCL XMX 2/4 (#32730), hexagon evita miscompile qf32 (#34016), jinja escribe floats como str() de Python (#33820). MTP mainline sigue sin merger (#30592/#30966/#28243 abiertos). Advisories GHSA: nada nuevo (las 5 conocidas son de 2025-2026/03). Veredicto: tu motor de caja es Basalt/Strata fork; BeeLlama build 1 (ac4cdde) sin emparejar con upstream → update rutinario opcional, sin cambio de veredicto.",
+          "source": "https://github.com/ggml-org/llama.cpp/releases",
+          "source_name": "GitHub ggml-org/llama.cpp",
+          "star": false
+        },
+        {
+          "category": "image",
+          "title": "Google lanza Nano Banana 3: edición por objetos, capas y fondos transparentes",
+          "summary": "El nuevo modelo de imagen de Google (08/12) ya está en la app Gemini, Search y Workspace para suscriptores AI Pro/Ultra, y en la API: edición a nivel de objeto (tocar un elemento para cambiar su color o fuente sin regenerar la imagen entera), diseños en capas con texto editable, fondos transparentes y consistencia multi-turno. Apuntan a trabajo de diseño real y profesional (TechCrunch/Ars/Bloomberg lo destacan como el lanzamiento de imagen del día). Relevante para tu flujo: ya usas Nano Banana vía API para image-to-image con detalles específicos; la v3 es la actualización natural.",
+          "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+          "source_name": "Google Blog",
+          "star": true
+        },
+        {
+          "category": "llm",
+          "title": "Meta actualiza Muse Ember 1.1: +12% en coding y ~43% menos coste por tarea, pero más alucinaciones",
+          "summary": "Modelo de entrada de Meta (12/09): Intelligence Index 41 en Artificial Analysis (+5 sobre su antecesor) con ~43% menos coste por tarea de benchmark, y mejora en tests de coding (+12% en pasos asignados por un modelo frontier mientras este planifica). Contrapartida honesta: su tasa de alucinación sube de 17,4% a 24,2% en una eval de conocimiento — mejor nota global no equivale a mejora en todo. (Ayer se reportó la llegada del agente Muse a las app stores de la UE; esto es la actualización del modelo, no lo mismo.)",
+          "source": "https://artificialanalysis.ai/articles/muse-ember-1-1",
+          "source_name": "Artificial Analysis (vía The Neuron)",
+          "star": false
+        },
+        {
+          "category": "agent",
+          "title": "Canva lanza Cora, agente que construye proyectos enteros editables dentro de su editor",
+          "summary": "Cora (08-09/12) interpreta un brief (p. ej. una campaña de marketing) y crea presentaciones, posts sociales, documentos, hojas, webs y vídeos que siguen siendo editables dentro de Visual Suite; usa tus brand guidelines y la información de apps conectadas, y sugiere plantillas en tiempo real mientras escribes. Canva dice que un solo agente sustituye a más de una docena de agentes especializados. Rollout global para usuarios Free y Pro.",
+          "source": "https://www.canva.com/newsroom/news/cora-ai-creative-partner/",
+          "source_name": "Canva Newsroom (vía The Neuron / dailyai.report)",
+          "star": false
+        },
+        {
+          "category": "general",
+          "title": "Estudio aleatorizado de Anthropic: Claude Code acelera empezar investigación, no terminarla",
+          "summary": "RCT con 400 científicos sociales (2 meses de Claude Code gratis) frente a 560 de control: a los 6 meses el grupo asistido había empezado +14% más proyectos empíricos (estudios con datos reales), pero sin aumento estadísticamente significativo de papers enviados o publicados. Los participantes señalan el acceso a datos y la escritura —no el código— como los obstáculos reales para completar investigación. Relevante para tu uso diario de agentes: codificar más rápido no equivale a ciencia (ni a entregar) más rápida.",
+          "source": "https://www.anthropic.com/research/social-science-rct",
+          "source_name": "Anthropic Research (vía The Neuron)",
+          "star": false
+        },
+        {
+          "category": "general",
+          "title": "Microsoft pide límites legalmente vinculantes a la IA frontier: «la humanidad ha perdido el control»",
+          "summary": "El presidente de Microsoft, Brad Smith, afirmó en Washington que la humanidad «ha perdido el control» de la IA y pidió al Congreso aprobar una ley de seguridad de IA en el primer semestre de 2027, con límites legalmente vinculantes a los modelos frontier; Mustafa Suleyman secundó la llamada. En la misma semana regulatoria: California presenta el ASSURE Act (AB 1), que obligaría a los grandes desarrolladores a alojar evaluadores independientes asignados por el estado con poderes de emergencia sobre modelos avanzados, y la Comisión Europea designó a Amazon (AWS) y Microsoft (Azure) como primeros gatekeepers de cloud computing bajo el DMA, con seis meses para cumplir.",
+          "source": "https://ai.info/daily/2026-12-09",
+          "source_name": "AI.info / WorldAttention / European Commission",
+          "star": false
+        }
+      ],
+      "summary": "Día de motores locales: Basalt 0.7.2 (el motor de la caja) llega con un pack MXFP8 de 8 bits para Qwen4-35B-A3B, decode +16-31% a contexto largo y conversaciones a disco sin parar slots — update vía .bat del Desktop + A/B recomendado; la ruta uncensored de Qwen4 en Basalt da un paso con el pack Shockem recompilado, ya cargable en 0.7.1. Fuera de la caja: Google estrena Nano Banana 3 con edición por objetos y capas, Meta actualiza Muse Ember 1.1 y Microsoft pide límites legalmente vinculantes a la IA frontier."
+    },
+    {
       "date": "2026-12-08",
       "news": [
         {
@@ -7985,52 +8055,6 @@
         }
       ],
       "summary": "Día centrado en seguridad y agentes: Pachocki (OpenAI) pide frenos voluntarios y estándares obligatorios, Microsoft open-sourcea Argus (1.548 h de investigación autónoma) y Meta AIRA₃ gana oro en Kaggle por delante de 4.000 equipos humanos."
-    },
-    {
-      "date": "2026-09-06",
-      "news": [
-        {
-          "category": "general",
-          "title": "Seattle Times y Newsday demandan a OpenAI y Microsoft por entrenar con periodismo tras paywall",
-          "summary": "Los dos editores presentaron en el Distrito Sur de Nueva York una denuncia alegando que OpenAI y Microsoft scraparon cientos de miles de artículos esquivando paywalls, y piden daños y la destrucción de datasets y modelos que incorporen su contenido. Es la demanda que más peso da al mecanismo de obtención (el paywall) dentro de la ola de litigios contra la industria.",
-          "source": "https://techcrunch.com/2026/09/05/seattle-times-and-newsday-are-the-latest-publications-to-sue-openai-and-microsoft/",
-          "source_name": "TechCrunch",
-          "star": true
-        },
-        {
-          "category": "general",
-          "title": "La UE designa ChatGPT como 'motor de búsqueda muy grande' (VLOSE) bajo la DSA",
-          "summary": "La Comisión Europea hace de ChatGPT el primer servicio de IA generativa bajo el régimen más exigente del DSA (45M+ usuarios/mes en la UE); OpenAI tiene hasta enero de 2027 para cumplir con la evaluación de riesgos sistémicos y transparencia. Al clasificarlo como buscador y no plataforma, Bruselas evita darle el safe harbour de contenido alojado.",
-          "source": "https://digital-strategy.ec.europa.eu/en/news/commission-designates-chatgpt-reddit-roblox-under-digital-services-act",
-          "source_name": "Comisión Europea",
-          "star": true
-        },
-        {
-          "category": "video",
-          "title": "xAI generaliza Grok Imagine Video 1.5 en todos los canales, construido sobre Image 2.0",
-          "summary": "El modelo image-to-video de xAI sale de preview y es GA en la API (grok-imagine-video-1.5) y en web/iOS/Android, usando el nuevo modelo de imagen Image 2.0 como motor. Mejoras en movimiento y física, mejor continuidad narrativa entre múltiples tomas y velocidad más alta.",
-          "source": "https://x.ai/news/grok-imagine-video-1-5",
-          "source_name": "xAI",
-          "star": true
-        },
-        {
-          "category": "video",
-          "title": "La API de Seedance 2.5 de ByteDance queda totalmente disponible",
-          "summary": "Volcano Engine y BytePlus ModelArk abren la API completa de Seedance 2.5: vídeo nativo de hasta 30 segundos con audio sincronizado, hasta 30 referencias de imagen, 10 de vídeo y 10 de audio por request, y mejor instruction following para narrativa larga. El precio se factura por tokens (duración × resolución × fps) con mínimos cuando hay vídeo de entrada.",
-          "source": "https://www.byteplus.com/en/product/seedance",
-          "source_name": "BytePlus",
-          "star": false
-        },
-        {
-          "category": "llama",
-          "title": "llama.cpp: b10819 publicado; llevas 9 builds por detrás en b10810 pero sin motivo para actualizar",
-          "summary": "Los tres builds nuevos desde el último reporte (b10817-b10819) son de mantenimiento: fix de memory leak en Metal (Apple Silicon) y arreglos de CI/trace para oneAPI/SYCL (Intel). Nada toca el stack CUDA, no hay CVEs nuevos ni cambios de rendimiento relevantes: tu b10810 sigue siendo válido.",
-          "source": "https://github.com/ggml-org/llama.cpp/releases/tag/b10819",
-          "source_name": "GitHub (llama.cpp)",
-          "star": false
-        }
-      ],
-      "summary": "Día de réplicas legales y regulatorias sobre OpenAI (denuncia de Seattle Times/Newsday y designación de ChatGPT como VLOSE en la UE), con dos novedades de vídeo: GA de Grok Imagine Video 1.5 y la API de Seedance 2.5 ya disponible."
     }
   ]
 }
