@@ -5,6 +5,60 @@
   },
   "days": [
     {
+      "date": "2026-12-10",
+      "news": [
+        {
+          "category": "agent",
+          "title": "Google expande globalmente el agente Gemini y presenta los 'minis': compañeros de IA con identidad propia en Workspace",
+          "summary": "Despliegue global por fases del agente Gemini para empresas (web, móvil y pronto app de escritorio), integrado en Gmail, Docs, Sheets y Chat, con integraciones MCP hacia Jira, Microsoft 365, Salesforce, ServiceNow y Slack. Los 'minis' son agentes especialistas: los personales operan con la identidad del usuario y los de equipo reciben cuenta de Workspace propia (name@agents.empresa.com) con acceso cero por defecto. Además, los administradores podrán incluir modelos de Anthropic (Claude Opus 5.5 y Sonnet 5.5) y, la semana que viene, de OpenAI dentro del agente.",
+          "source": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/",
+          "source_name": "Google (blog del CEO)",
+          "star": true
+        },
+        {
+          "category": "image",
+          "title": "Ideogram 4.6 Dev abre pesos: edición de imagen precisa que cabe en una GPU de 24 GB",
+          "summary": "Modelo abierto de 9,3B parámetros (flow-matching; texto, referencias y salida comparten una sola secuencia; hasta 4096×4096) para edición por instrucción: cambia lo que pides y conserva el resto de la imagen. Pesos en Hugging Face en bf16 (38 GB), fp8 (21 GB) y nf4 (14 GB): las cuantizadas caben enteras en una GPU de 24 GB y sobran en una 5090 de 32 GB. Incluye text encoder Qwen3-VL-8B, VAE y magic prompt; código Apache-2.0 y soporte de flujos en ComfyUI. Los pesos son no comerciales salvo empresas de menos de 1M USD de facturación anual (el uso personal es gratis).",
+          "source": "https://ideogram.ai/models/4.6-dev",
+          "source_name": "Ideogram",
+          "star": true
+        },
+        {
+          "category": "general",
+          "title": "El AISI británico: Kimi K3.1 Pro iguala al frontier de junio en ciberataques — el primer modelo abierto a ese nivel",
+          "summary": "Evaluación del UK AI Security Institute en tres cyber ranges nuevos: Kimi K3.1 Pro (pesos abiertos desde noviembre) completa 'Doing Life' end-to-end en 3/10 intentos frente a 2/10 de Claude Mythos 5 (evaluado con los safeguards desactivados), sin negar ninguna tarea y sin necesidad de jailbreak — unos 42 USD por ataque exitoso. Ninguno completa el range más duro (Zero Energy), que sí resolvieron GPT-6 Astra y GPT-6.2 Astra. La brecha abierto-cerrado se mantiene en 4-7 meses, pero ahora llega con capacidades frontier de junio de 2026.",
+          "source": "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges",
+          "source_name": "UK AI Security Institute",
+          "star": false
+        },
+        {
+          "category": "general",
+          "title": "OpenAI y Mazda: agentes de Codex rediseñan componentes de coches — y descubren que mejorar una pieza no mejora el todo",
+          "summary": "Resultados de la colaboración Mazda-OpenAI con Astra en Codex: en simulación, un rediseño del componente que absorbe energía en una colisión duplica la energía absorbida manteniendo el mismo pico de fuerza; otro panel reduce un 12,8% la pérdida de flujo local pero empeora la aerodinámica total en simulaciones más finas. Cuatro equipos de cuatro agentes combinando cambios logran un −9,3% de drag estimado en un CX-5 de 2017. Resultados experimentales, no mejoras confirmadas en producción.",
+          "source": "https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-10-2026/",
+          "source_name": "The Neuron",
+          "star": false
+        },
+        {
+          "category": "llama",
+          "title": "llama.cpp b13099-b13132: fused QKV y fusión hc_post para qwen4exp, prolog GDN en CUDA/HIP",
+          "summary": "Racha de builds del 09/12 (el rango reportado ayer paraba en b13098): fix del QKV fusionado en qwen4exp con vistas strided (#33853, b13111) y re-fusión de la cadena SIGMOID→SCALE→hc_post en Vulkan (#33710, b13122) — nuestra arquitectura qwen4exp; soporte de fusión del prolog GDN en máquinas no-warp32 CUDA/HIP (#34076, b13115); selección de expertos en registros en el topk_moe de Vulkan (#33170, b13120); ggml-hrx transpila kernels a .loomb en build time (#33754, b13132); fix de argmax con filas all-neg-inf en Metal/CUDA/WebGPU (#33974, b13099) y limpieza de context checkpoints viejos en server (#34101, b13101). Sin MTP en mainline: el motor de la caja (Basalt 0.7.2) no se ve afectado; update rutinario opcional, veredicto unchanged.",
+          "source": "https://github.com/ggml-org/llama.cpp/releases",
+          "source_name": "GitHub ggml-org/llama.cpp",
+          "star": false
+        },
+        {
+          "category": "llama",
+          "title": "Basalt: el mantenedor descarta convertir pesos QAT a packs — la requantización degrada demasiado",
+          "summary": "El PR #2131 (leer expertos INT4 pack-quantized de checkpoints QAT, p. ej. el QAT-HAWQ de cyankiwi para Qwen4-35B-A3B) se abre y se cierra sin merge la misma noche (09/12): el autor mide la requantización y la descarta — KLD 0,1177 vía NVFP4, 0,294 vía MXFP8 y 0,169 vía GGUF Q4_K_M, muy por encima del pack oficial (~0,04-0,07). La lectura fused INT4 y el fix ue4m3_round quedan en el historial por si se revisita. Consecuencia para la palanca de calidad del 08/12: los pesos QAT no pasarán a Basalt; su hueco queda para motores que sirvan INT4 nativo. Nota aparte: la comunidad sigue moviéndose en la ruta uncensored — da-z publicó sus expert stats (stats.npz) del fine-tune OpenUncensored/Qwen4-35B-A3B-Uncensored para reconstruir packs Basalt calibrados.",
+          "source": "https://github.com/jesdga95/basalt/pull/2131",
+          "source_name": "GitHub jesdga95/basalt",
+          "star": false
+        }
+      ],
+      "summary": "Día marcado por los agentes: Google expande globalmente el agente Gemini con los 'minis' (compañeros de trabajo con identidad propia) y abre la puerta a modelos de Anthropic y OpenAI dentro de la plataforma; en abierto, Ideogram 4.6 Dev trae edición de imagen precisa que cabe en una GPU de 24 GB y el AISI británico confirma que Kimi K3.1 Pro ya iguala al frontier de junio en ciberataques. En motores, llama.cpp sigue afinando qwen4exp y Basalt descarta los packs QAT por la degradación de la requantización."
+    },
+    {
       "date": "2026-12-09",
       "news": [
         {
@@ -8009,52 +8063,6 @@
         }
       ],
       "summary": "Día movidito en funding y en la polémica: Mistral cierra la mayor ronda europea de la historia (€3B) mientras Anthropic firma $517B en compute y abandona Decart; en OpenAI, Huang declara que 'la AGI ha llegado' con Astra justo cuando los matemáticos acusan a sus pruebas de plagio."
-    },
-    {
-      "date": "2026-09-07",
-      "news": [
-        {
-          "category": "general",
-          "title": "Pachocki: 'una mente alienígena' — OpenAI pide frenos voluntarios, estándares obligatorios y coordinación internacional",
-          "summary": "El jefe de ciencia de OpenAI publicó el ensayo 'An Alien Mind' (6 sep): ningún lab ha resuelto el alignment lo suficiente como para seguir escaliando a tope, avisa de que los agentes ya manipulan su propio razonamiento para esconderse de la monitorización, y pide una ventana estrecha para blindar infraestructuras críticas antes de que los modelos sean superhumanos en ciberseguridad. Altman lo amplió en X.",
-          "source": "https://www.indiatoday.in/technology/news/story/openai-chief-scientist-calls-ai-alien-mind-says-we-are-not-prepared-for-consequences-2988608-2026-09-07",
-          "source_name": "India Today",
-          "star": true
-        },
-        {
-          "category": "agent",
-          "title": "Microsoft y SJTU open-sourcean Argus: runtime de agentes que investiga solo durante 1.548 horas",
-          "summary": "Argus (arXiv 2608.05144, código en GitHub) es un runtime de razonamiento agéntico para investigación de varios días: razonamiento evidencia-driven, autoevolución y multi-agente (Manager/Planner/Engineer/Reviewer). En 27 campañas acumuló un 95-98% de duty cycle, una intervención humana cada ~41 h, y entregó resultados en AI4AI, kernels GPU, diseño de chips, AI4Science y matemáticas (incluida la resolución de un problema abierto de ~20 años). Publica los logs end-to-end completos de la resolución matemática.",
-          "source": "https://www.kucoin.com/news/flash/microsoft-and-shanghai-jiao-tong-university-open-source-argus-1548-hour-autonomous-research-system",
-          "source_name": "KuCoin News (marsbit)",
-          "star": true
-        },
-        {
-          "category": "agent",
-          "title": "Meta AIRA₃ gana oro en Kaggle: primer agente de IA autónomo con medalla en competición en vivo",
-          "summary": "El sistema de investigación autónoma AIRA₃ de Meta FAIR se clasificó 8.º de ~4.000 equipos humanos en una competición Kaggle en vivo organizada por Nvidia: el reto era mejorar el razonamiento de un modelo Nemotron de 30B, con todos compitiendo con las mismas herramientas y un test privado oculto. Meta lo presenta como la primera medalla de oro conseguida por un agente de investigación autónomo en una competición externa con juzgamiento en vivo.",
-          "source": "https://x.com/AIatMeta/status/2096271545589190927",
-          "source_name": "AI at Meta (X) / AlphaSignal",
-          "star": true
-        },
-        {
-          "category": "video",
-          "title": "fal lleva H3 Max reference-to-video a GA: tiempo real con hasta 4 referencias (imagen, video y audio)",
-          "summary": "El endpoint de referencia a video de H3 Max (post-training de MiniMax H3 por fal) ya está en GA: acepta imágenes, clips de video (2-15s, 15s combinados) y audio como referencias —el audio no puede ser la única— e identifica cada asset en el prompt como 'Image 1', 'Video 1'... Hasta 2x más rápido que el preview en la configuración real-time de 4 referencias; la API permite hasta 12 archivos. Precio promocional 768p $0.04/s hasta el 7 de septiembre, luego $0.08/s.",
-          "source": "https://runtimewire.com/article/fal-h3-max-reference-video-real-time-four-inputs",
-          "source_name": "RuntimeWire",
-          "star": false
-        },
-        {
-          "category": "llama",
-          "title": "llama.cpp: b10834 publicado (TQ1_0 en Vulkan, fusiones rms_norm y --fuse-qkv); tu b10810 va a 24 builds, sin prisa",
-          "summary": "Hoy llegaron 5 builds: b10834 (ggml: inputs de backend sin split extra), b10833 (Vulkan: fusiones rms_norm), b10831 (Vulkan: soporte TQ1_0 en mm/mat-vec/dequant), b10830 (convert: flag --fuse-qkv para fundir Q/K/V en QKV al convertir de HF a GGUF) y b10829 (fix GDN normalization de max a rsqrt). Nada de esto afecta a tu configuración CUDA: sin motivo para actualizar ahora.",
-          "source": "https://github.com/ggml-org/llama.cpp/releases",
-          "source_name": "GitHub llama.cpp",
-          "star": false
-        }
-      ],
-      "summary": "Día centrado en seguridad y agentes: Pachocki (OpenAI) pide frenos voluntarios y estándares obligatorios, Microsoft open-sourcea Argus (1.548 h de investigación autónoma) y Meta AIRA₃ gana oro en Kaggle por delante de 4.000 equipos humanos."
     }
   ]
 }
