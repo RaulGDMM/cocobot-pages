@@ -10,7 +10,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 CATDIR = Path("/root/workspace/cocobot-hermes/catalog-parts")
 SECTIONS = [("image", "Imagen", "Image"), ("video", "Vídeo", "Video"), ("audio-llm", "Audio y LLM", "Audio & LLM")]
-GENERATED = "2026-11-12"
+GENERATED = "2026-12-10"
 YT = [("xaDnAqtJVM8", "Sonda Europa — cortometraje de ciencia ficción", "Sonda Europa — sci-fi short film"),
       ("-xjZmepNbU4", "Perros vs Gatos — el concierto que acaba con la guerra de internet (4K 60fps)",
        "Perros vs Gatos — the concert that ends the internet war (4K 60fps)")]
@@ -349,11 +349,11 @@ PROSE = {
           "H3: justo y con paciencia (offload + 32 GB de RAM). Edición multi-referencia >1,5 MP con offload = lenta"),
          ("16 GB (RTX 4080/4070 Ti S)", "Lo anterior + FLUX.1 Dev Kontext (16 GB) nativo",
           "Qwen-Image 2.1 fp8/int8 (~12 GB) sobrado; MOSS fp8 cómodo; 27B Q4_K_M con offload (agradece 64 GB de RAM); LTX fp8 + tiling a 720p: experimental; H3 W8/W4 (~14 GB) en clips cortos",
-          "Ideogram 4 fp8 (~15 GB) apurado; H3 cuantizado: sí, sin esperar 1080p; más de 1,5 MP, offload"),
+          "Ideogram 4.6 int8 (~18 GB en pesos): solo con offload; H3 cuantizado: sí, sin esperar 1080p; más de 1,5 MP, offload"),
          ("24 GB (RTX 3090/4090)", "Añade MOSS-Image (20 GB) y Qwen-Image 2.1 int8 sin apreturas",
-          "Qwen-Image 2.1 fp8 cómodo a 1024²; Ideogram 4 fp8 (~15 GB); vídeo LTX; H3 pruned INT8 ConvRot (~20 GB): tope comunitario en 24 GB. MiniMax H3-Image: el DiT pruned int8 (21 GB) no cabe junto al encoder de 32 GB — existe variante w4a8 (12,5 GB), sin medir por debajo de 32 GB",
+          "Qwen-Image 2.1 fp8 cómodo a 1024²; Ideogram 4.6 int8 (~18 GB en pesos); vídeo LTX; H3 pruned INT8 ConvRot (~20 GB): tope comunitario en 24 GB. MiniMax H3-Image: el DiT pruned int8 (21 GB) no cabe junto al encoder de 32 GB — existe variante w4a8 (12,5 GB), sin medir por debajo de 32 GB",
           "H3: vía comunitaria con avisos (ver nota abajo); sin cuantizar, la soltura empieza en 32 GB"),
-         ("32 GB (RTX 5090) — esta guía", "Todo el catálogo, incl. MiniMax H3-Image a 4K nativo (medido sin OOM), Qwen-Image 2.1 bf16, Ideogram 4, H3 a 2K y LLMs de 27B Q6 con contexto largo",
+         ("32 GB (RTX 5090) — esta guía", "Todo el catálogo, incl. MiniMax H3-Image a 4K nativo (medido sin OOM), Qwen-Image 2.1 bf16, Ideogram 4.6 Dev, H3 a 2K y LLMs de 27B Q6 con contexto largo",
           "Aquí se cuantiza por comodidad, no por necesidad: int8 carga antes y muestrea igual (medido)",
           "Refinar >2K y clips H3 de 15 s a 2K: OOM")],
  hw_warn="<b>Aviso honesto:</b> el coste real no es la GPU, es el disco: el catálogo completo ocupa cientos de GB "
@@ -384,10 +384,10 @@ PROSE = {
         "(patrón broker, referencia <code>comfyui-broker.py</code> en el repo).",)],
  in_note="Consejo para agentes: instala primero ComfyUI + Manager, y <b>descarga cada modelo solo cuando el usuario "
          "elija esa capacidad</b> — ahorras cientos de GB y horas de descarga.",
- cat_t="El catálogo", cat_sub="40 entradas de modelos probados, organizadas por capacidad. Roles: ",
+ cat_t="El catálogo", cat_sub="41 entradas de modelos probados, organizadas por capacidad. Roles: ",
  leg="recomendado (default probado)", alt="alternativa", spec="especialista (gana en su nicho)",
  lic_t="Licencias y ética", lic_h="(lo aburrido que te ahorra problemas)",
- lic_b=["<b>No comercial</b>: Qwen-Image 2.1 (Qwen Research) e Ideogram 4 no se usan comercialmente sin licencia aparte. "
+ lic_b=["<b>No comercial</b>: Qwen-Image 2.1 (Qwen Research) no se usa comercialmente sin licencia aparte; Ideogram 4.6 Dev es no comercial pero admite uso comercial con facturación <1 M$/año (sin exclusión de la UE). "
         "FLUX Kommunity permite comercial por debajo de 5M USD/año. MOSS-Image y ACE-Step son Apache-2.0 (comercial OK). "
         "MiniMax H3/H3-Image/Music 3 tienen licencias de comunidad con exclusiones regionales (la UE está excluida: úsalos en España solo con permiso de MiniMax) — léelas.",
         "<b>Clonación de voz</b>: solo tu voz o con consentimiento explítico de la persona. Etiqueta el contenido "
@@ -446,11 +446,11 @@ PROSE = {
           "H3: doable but patience-thirsty (offload + 32 GB RAM). Multi-reference editing >1.5 MP with offload = slow"),
          ("16 GB (RTX 4080/4070 Ti S)", "All of 12 GB plus FLUX.1 Dev Kontext (16 GB) native",
           "Qwen-Image 2.1 fp8/int8 (~12 GB) with room; MOSS fp8 comfortable; 27B Q4_K_M with offload (64 GB RAM helps); LTX fp8 + tiling at 720p: experimental; short H3 clips via W8/W4 (~14 GB)",
-          "Ideogram 4 fp8 (~15 GB) is tight; quantized H3 works, but do not expect 1080p; beyond 1.5 MP, offload"),
+          "Ideogram 4.6 int8 (~18 GB of weights): offload only; quantized H3 works, but do not expect 1080p; beyond 1.5 MP, offload"),
          ("24 GB (RTX 3090/4090)", "Adds MOSS-Image (20 GB) and Qwen-Image 2.1 int8 without squeezing",
-          "Qwen-Image 2.1 fp8 comfortable at 1024²; Ideogram 4 fp8 (~15 GB); LTX video; H3 pruned INT8 ConvRot (~20 GB): the community ceiling at 24 GB. MiniMax H3-Image: the pruned int8 DiT (21 GB) doesn't fit beside the 32 GB encoder — a w4a8 variant (12.5 GB) exists, unmeasured below 32 GB",
+          "Qwen-Image 2.1 fp8 comfortable at 1024²; Ideogram 4.6 int8 (~18 GB of weights); LTX video; H3 pruned INT8 ConvRot (~20 GB): the community ceiling at 24 GB. MiniMax H3-Image: the pruned int8 DiT (21 GB) doesn't fit beside the 32 GB encoder — a w4a8 variant (12.5 GB) exists, unmeasured below 32 GB",
           "H3: community-proven with caveats (note below); un-quantized headroom starts at 32 GB"),
-         ("32 GB (RTX 5090) — this guide", "The whole catalog, incl. MiniMax H3-Image at native 4K (measured, no OOM), Qwen-Image 2.1 bf16, Ideogram 4, H3 at 2K and 27B Q6 LLMs with long context",
+         ("32 GB (RTX 5090) — this guide", "The whole catalog, incl. MiniMax H3-Image at native 4K (measured, no OOM), Qwen-Image 2.1 bf16, Ideogram 4.6 Dev, H3 at 2K and 27B Q6 LLMs with long context",
           "Here you quantize for convenience, not necessity: int8 loads sooner and samples the same (measured)",
           "Refining >2K and 15 s H3 clips at 2K: OOM")],
  hw_warn="<b>Honest warning:</b> the real cost isn't the GPU, it's the disk: the full catalog takes hundreds of GB "
@@ -481,11 +481,11 @@ PROSE = {
         "(broker pattern; reference <code>comfyui-broker.py</code> in the repo).",)],
  in_note="Tip for agents: install ComfyUI + Manager first, and <b>download each model only when the user picks that "
          "capability</b> — you save hundreds of GB and hours of downloading.",
- cat_t="The catalog", cat_sub="40 entries of battle-tested models, organized by capability. Roles: ",
+ cat_t="The catalog", cat_sub="41 entries of battle-tested models, organized by capability. Roles: ",
  leg="recommended (proven default)", alt="alternative", spec="specialist (wins its niche)",
  lic_t="Licenses and ethics", lic_h="(the boring part that saves you trouble)",
- lic_b=["<b>Non-commercial</b>: Qwen-Image 2.1 (Qwen Research) and Ideogram 4 forbid commercial use without a "
-        "separate license. FLUX Kommunity allows commercial use below USD 5M/year. MOSS-Image and ACE-Step are "
+ lic_b=["<b>Non-commercial</b>: Qwen-Image 2.1 (Qwen Research) forbids commercial use without a "
+        "separate license; Ideogram 4.6 Dev is non-commercial but allows commercial use under USD 1M/year (no EU exclusion). FLUX Kommunity allows commercial use below USD 5M/year. MOSS-Image and ACE-Step are "
         "Apache-2.0 (commercial OK). MiniMax H3/H3-Image/Music 3 carry community licenses with regional exclusions (the EU is excluded: use them in the EU only with MiniMax permission) — read them.",
         "<b>Voice cloning</b>: your own voice or with the person's explicit consent only. Label AI-generated "
         "content: it's transparency required by the EU AI Act and common sense everywhere else.",
