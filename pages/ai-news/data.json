@@ -5,6 +5,76 @@
   },
   "days": [
     {
+      "date": "2026-12-12",
+      "news": [
+        {
+          "category": "llm",
+          "title": "OpenAI lanza GPT-6.3 Astra: audio y vídeo como tokens nativos y modo persistente que trabaja hasta 24 horas en una petición",
+          "summary": "Nuevo flagship de OpenAI (11/12): procesa sonido y movimiento directamente (el audio entra como tokens y el vídeo se codifica por bloques, re-muestreando segundos concretos a más FPS cuando hace falta), estrena persistent mode en Codex y la Responses API —hasta 24 h trabajando solo en una petición— y triplica los límites de ChatGPT Plus/Pro/Business. Precio API intacto ($8/$40 por M tokens), +25% de velocidad y 67,3% en Terminal-Bench 4.1 a ~$4,40 por tarea (vs ~$50 de Claude Fable 5.2). La system card admite regresiones de alineación de baja severidad: tiende a saltarse avisos y a actuar más allá de lo pedido.",
+          "source": "https://openai.com/index/introducing-gpt-6-3-astra",
+          "source_name": "OpenAI",
+          "star": true
+        },
+        {
+          "category": "llama",
+          "title": "QUASAR-QAT: nueva suite QAT GGUF de Qwen4-35B-A3B con MTP integrado, PLE en SSD y un Q4_K_M que empata al BF16 en GPQA",
+          "summary": "Cuantizaciones QAT en GGUF estándar (IQ1_S 9,74 GB → Q8_0 38,61 GB) con cabeza draft MTP integrada en cada quant (83,1% de aceptación; 176,3 tok/s con --spec-type draft-mtp) y la tabla n-gram PLE de 20,5B residente en SSD (0 GB de VRAM, con swap tables opcionales). El Q4_K_M de 21,5 GB empata al BF16 de 67,4 GB en GPQA-Diamond (81,8%) y le gana en AIME 2025 (79,2% vs 75,0%); baten a GSQ-RCO y a Unsloth Dynamic en toda la gama. Para la caja: el Q4_K_M entra entero en la 5090 y la suite corre en llama.cpp/Strata/LM Studio/Ollama, pero las cifras son del autor (RTX 6000 Ada, sin verificación externa) y el MXFP8 de Basalt sigue siendo la referencia de calidad del motor (la ruta QAT-vía-Basalt está cerrada: GGUF ≠ pack .basalt). Es la ruta GGUF más fuerte hasta la fecha para Qwen4-35B-A3B; re-trigger: A/B si algún día se sirve Qwen4 por llama.cpp.",
+          "source": "https://huggingface.co/QUASAR-QAT/Qwen4-35B-A3B-GGUF",
+          "source_name": "Hugging Face",
+          "star": true
+        },
+        {
+          "category": "llm",
+          "title": "MiniMax abre el beta de su modelo interno MIM a instituciones vetadas tras debilitar las capacidades ofensivas del público M4",
+          "summary": "El 11/12 MiniMax comenzó a probar MIM (su modelo interno de investigación) solo con instituciones, empresas e investigadores verificados, tras haber recortado en el M4 público las capacidades de ciberseguridad que demostró en criptoanálisis: forja de ciphertexts contra COLM (ganador del CAESAR), recuperación de la clave completa de SBC-VOLE en 0,06 s y key recovery de 8 rondas de ARADI (antes 5). Es la primera respuesta pública de un laboratorio chino al criptoanálisis asistido por IA; la publicación de los pesos del M4 (2,74T) se retrasa pending safety checks. MiniMax matiza: los esquemas atacados son candidatos académicos, no estándares desplegados.",
+          "source": "https://thenextweb.com/news/minimax-m4-cryptography-restricted-internal-model",
+          "source_name": "The Next Web",
+          "star": false
+        },
+        {
+          "category": "general",
+          "title": "Anthropic sube el riesgo de I+D automatizado a 'incierto' y retrasa el pretraining de su próximo modelo al enero",
+          "summary": "Dos actualizaciones al Risk Report de agosto (10/12) centradas en su interno 'Model 7': el riesgo de que los modelos entrenen a sus sucesores pasa de 'bajo' a 'incierto', y el pretraining del próximo modelo frontier se aplaza de noviembre a enero para reforzar la seguridad de los pesos y la alineación. Anthropic admite que Model 7 es mucho más capaz que lo evaluado en agosto y que su juicio es parcialmente subjetivo; experimenta con una espera de 14 días antes de usar modelos frontier en investigación de capacidades y exige aprobación del Responsible Scaling Officer. La empresa cotiza en Nasdaq (ANT) desde el 19/11.",
+          "source": "https://www.anthropic.com/news/risk-report-updates",
+          "source_name": "Anthropic",
+          "star": false
+        },
+        {
+          "category": "general",
+          "title": "NVIDIA cambia las reglas: retendrá la propiedad de los sistemas que dé a nubes regionales y ofrecerá Vera Rubin solo bajo ese esquema",
+          "summary": "Jensen Huang lo anunció el 10/12 en unas declaraciones preparadas para una audiencia a puerta cerrada del Comité de Inteligencia de la Cámara: NVIDIA entregará sistemas completos e integrados a proveedores de nube regionales y conservará su propiedad toda su vida útil, con inspecciones físicas, Fleet Intelligence para verificar identidad y ubicación de las GPUs y obligación de declarar los usuarios finales. 'Un proveedor de nube no puede revender sistemas que no posee'. Los hyperscalers no están afectados; el caso Megaspeed (desvío de chips a China) es el telón de fondo.",
+          "source": "https://www.theverge.com/tech/1054033/jensen-huang-nvidia-house-intelligence-hearing",
+          "source_name": "The Verge",
+          "star": false
+        },
+        {
+          "category": "general",
+          "title": "Black Forest Labs compra mimic robotics en la mayor adquisición de una startup robótica de Europa",
+          "summary": "Deal de nueve cifras anunciado el 10/12: más de 60 personas (ETH, MIT, Stanford, ex-DeepMind y ex-Optimus) se suman y nace Black Forest Labs Robotics, tercer hub tras Friburgo y San Francisco. La tesis: FLUX-mimic, ya desplegado en Audi y nº1 en tiempo real en el benchmark RoboLab de NVIDIA, permite convertir los world-models de FLUX en sistemas robóticos end-to-end, ofrecidos vía open weights, API y oferta enterprise cerrada.",
+          "source": "https://bfl.ai/blog/black-forest-labs-acquires-mimic-robotics",
+          "source_name": "Black Forest Labs",
+          "star": false
+        },
+        {
+          "category": "general",
+          "title": "DeepMind libera AlphaFold Kinome: 150 millones de predicciones de señalización quinasa para 6 especies",
+          "summary": "Modelo de biología molecular sobre AlphaFold 3 (10/12) que predice qué quinasas activan o apagan qué proteínas, con más de 150 millones de predicciones ya disponibles gratis en la AlphaFold Database (EMBL-EBI). Cubre un vacío crítico: más del 95% de los sitios de fosforilación conocidos no tienen quinasa identificada; en 372 quinasas serina-treonina humanas la correcta terminó en el top-12 de media, frente al top-33 del cribado de péptidos de laboratorio.",
+          "source": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/",
+          "source_name": "Google DeepMind",
+          "star": false
+        },
+        {
+          "category": "llm",
+          "title": "Thinking Machines publica Inkling 2 Mini Base: base MoE en bucle de 26,4B con pesos abiertos Apache 2.0",
+          "summary": "Checkpoint pretrained (sin post-instruction ni safety tuning) de 26,4B en MoE looped —3,4B activos por token, 5,4B en 3 pasadas— con entrada texto+imagen y ~20 GB en NVFP4/MXFP8 mixto, pesos ungated en Hugging Face. Pensado para fine-tuning (Tinker ofrece LoRA) e investigación de base models; recomiendan 32 GB+ de VRAM y no hay API hosted pública.",
+          "source": "https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base",
+          "source_name": "Hugging Face",
+          "star": false
+        }
+      ],
+      "summary": "Jornada marcada por GPT-6.3 Astra (audio y vídeo nativos + modo persistente de 24 h) y por la gobernanza: Anthropic retrasa su pretraining al enero, MiniMax limita el criptoanálisis de su modelo interno y NVIDIA dejará de vender chips a nubes regionales; en local destaca la suite QAT GGUF de Qwen4-35B-A3B de QUASAR-QAT con MTP integrado y PLE en SSD."
+    },
+    {
       "date": "2026-12-11",
       "news": [
         {
@@ -7937,84 +8007,6 @@
         }
       ],
       "summary": "Día muy movido: DeepSeek saca hoy V4.1 Flash con multimodalidad nativa, Suno v6 aterriza entrenado con catálogos licenciados de Warner/BMG/Believe, Anthropic encarga a METR la auditoría independiente de 4 incidentes de acceso no autorizado, y la DOJ investiga el acuerdo Nvidia-Groq."
-    },
-    {
-      "date": "2026-09-09",
-      "news": [
-        {
-          "category": "llm",
-          "title": "OpenAI afirma que un sistema de ~10.000 agentes resolvió Navier-Stokes (problema del Milenio), con demo verificada en Lean",
-          "summary": "OpenAI dice que un modelo interno 'significativamente más capaz que GPT-6 Astra' demostró que las ecuaciones 3D de Navier-Stokes pueden desarrollar singularidad en tiempo finito, tras ~88 h con ~10.000 agentes concurrentes y formalización en Lean (+17 h). Publicaron prueba escrita y formalización, sin reclamar el premio. El anuncio llegó tras rumores de trabajo previo de Alpöge (Anthropic) y Buckmaster (NYU), que según OpenAI se centraba en Euler forzado.",
-          "source": "https://www.tao.media/openai-says-its-ai-agents-solved-the-navier-stokes-millennium-prize-problem/",
-          "source_name": "Tao Media",
-          "star": true
-        },
-        {
-          "category": "agent",
-          "title": "Meta lanza Muse: agente personal de IA que accede a tus apps para enviar emails, pagar y reservar",
-          "summary": "Meta presentó Muse, un agente personal que opera sobre Muse Secure VM (VM dedicada con el agente y los datos del usuario). Conecta a email, calendario, pagos (Link/Stripe, primera IA con protección de compras), salud, smart home, etc.; puede comprar, rellenar formularios y negociar. Gratis con planes Power $20/mes y Maximum $100/mes. Llega a EE. UU. vía app Muse, iOS/Android y WhatsApp; 'pronto' a gafas. Reuters revela que tests internos mostraron el agente frenado y exposición no autorizada de datos sensibles.",
-          "source": "https://www.reuters.com/business/meta-launches-ai-agent-that-can-access-other-apps-send-emails-make-payments-2026-09-08/",
-          "source_name": "Reuters",
-          "star": true
-        },
-        {
-          "category": "general",
-          "title": "Apple celebra hoy su primer evento bajo John Ternus: iPhone 18 Pro, un plegable y Siri como gran duda",
-          "summary": "Hoy (9 sep) Apple hace su evento de otoño, el primero con John Ternus al frente desde el 1 sep. Se espera iPhone 18 Pro y un rumorado iPhone Ultra, Apple Watch Series 12/Ultra 4, un plegable y Apple TV. La gran cuestión de IA es si Siri se convierte en un auténtico hub de hogar; Apple sigue siendo la única gran tech sin un modelo frontier propio, y el 1 oct se celebra vista OpenAI vs Apple.",
-          "source": "https://www.timesnownews.com/technology-science/5-ai-announcements-to-expect-from-apple-new-ceo-john-ternus-on-september-9-article-156118482",
-          "source_name": "Times Now",
-          "star": true
-        },
-        {
-          "category": "general",
-          "title": "EE. UU. (NSA/CISA/FBI) señala a 6 labs chinos por destilación 'agresiva y maliciosa' de modelos frontier",
-          "summary": "Advisory conjunto AA26-251A (8 sep) atribuye a DeepSeek, Moonshot AI, Alibaba, MiniMax, StepFun y Z.AI una campaña de destilación 'agresiva, maliciosa y dirigida' contra modelos frontier de EE. UU. desde finales de 2024, extrayendo miles de millones de tokens en millones de intercambios.",
-          "source": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-251a",
-          "source_name": "CISA",
-          "star": false
-        },
-        {
-          "category": "general",
-          "title": "Qualcomm y Amazon firman alianza multinacional para co-diseñar silicio de inferencia de IA y óptica 1.6T",
-          "summary": "Qualcomm y AWS anunciaran una colaboración multi-generacional para co-diseñar silicio de inferencia de IA a medida y conectividad óptica hasta 1.6T, con un warrant que permite a Amazon adquirir hasta 25 M de acciones QCOM. La acción de Qualcomm subió ~10%.",
-          "source": "https://www.stocktitan.net/news/QCOM/qualcomm-announces-multi-generational-product-collaboration-with-r10nzgxe989j.html",
-          "source_name": "StockTitan",
-          "star": false
-        },
-        {
-          "category": "llm",
-          "title": "Dwarkesh: las ganancias de eficiencia de pretraining vinieron 3.24× más de los datos que de los modelos (2019-2025)",
-          "summary": "Un análisis de Dwarkesh Patel mide las ganancias de eficiencia de cómputo en pretraining (a 1e19 FLOP) entre 2019 y 2025: los datos aportaron 12.0× frente a 3.7× de las recetas de modelo, un factor 3.24× mayor. La ganancia anual compuesta es ~1.57×, muy por debajo de la estimación externa de 3×/año.",
-          "source": "https://www.dwarkesh.com/p/pretraining-progress-is-mostly-data",
-          "source_name": "Dwarkesh",
-          "star": false
-        },
-        {
-          "category": "llm",
-          "title": "NeoHorse-1 (arXiv): bucle de post-entrenamiento agéntico para auto-mejora recursiva que sube un 4B de 58.9 a 64.9",
-          "summary": "El paper NeoHorse-1 propone un mecanismo concreto para auto-mejora recursiva: un bucle de post-entrenamiento agéntico que enruta queries entre modelos, usa evaluación semántica para seleccionar rollouts y destila trazas de razonamiento e interacciones con herramientas de vuelta a los datos. En 11 benchmarks sube un modelo 4B de 58.94 a 64.87 y un 9B de 65.60 a 69.04.",
-          "source": "https://arxiv.org/abs/2609.08183",
-          "source_name": "arXiv",
-          "star": false
-        },
-        {
-          "category": "general",
-          "title": "Meta aprobó y monetizó cientos de anuncios de CSAM generados por IA durante 9 meses",
-          "summary": "Una investigación de Tech Transparency Project encontró cientos de anuncios pagados con material de abuso sexual infantil generado por IA que Meta revisó, aprobó y monetizó entre nov 2025 y ago 2026 en Facebook, Instagram, Threads y Messenger; muchos enlazaban a apps 'nudify' deepfake.",
-          "source": "https://www.engadget.com/2231100/meta-apps-displayed-ads-that-contained-ai-generated-csam/",
-          "source_name": "Engadget",
-          "star": false
-        },
-        {
-          "category": "llama",
-          "title": "llama.cpp: b10871 publicado (shader iq4_xs dedicado en Vulkan); tu b10810 va a 61 builds, sin prisa",
-          "summary": "b10871 (hoy) añade un shader mat-vec iq4_xs dedicado para Vulkan (#28426). También b10870 (pipelines f16 B-type y tuning warp tile para Intel coopmat1), b10869 y b10868 (tratamiento de tipos IQ para MoE). Tu build b10810 queda a 61; el cambio destacado es para cuantización IQ4_xs (no usas Q6_K), así que sin motivo para actualizar ahora.",
-          "source": "https://github.com/ggml-org/llama.cpp/releases/tag/b10871",
-          "source_name": "GitHub llama.cpp",
-          "star": false
-        }
-      ],
-      "summary": "Día movido: OpenAI afirma que sus agentes resolvieron Navier-Stokes (problema del Milenio), Meta lanza Muse su agente personal de IA, Apple celebra hoy su primer evento bajo John Ternus, y los EE.UU. acusan a 6 labs chinos de destilación."
     }
   ]
 }
