@@ -10,7 +10,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 CATDIR = Path("/root/workspace/cocobot-hermes/catalog-parts")
 SECTIONS = [("image", "Imagen", "Image"), ("video", "Vídeo", "Video"), ("audio-llm", "Audio y LLM", "Audio & LLM")]
-GENERATED = "2026-12-10"
+GENERATED = "2026-12-13"
 YT = [("xaDnAqtJVM8", "Sonda Europa — cortometraje de ciencia ficción", "Sonda Europa — sci-fi short film"),
       ("-xjZmepNbU4", "Perros vs Gatos — el concierto que acaba con la guerra de internet (4K 60fps)",
        "Perros vs Gatos — the concert that ends the internet war (4K 60fps)")]
@@ -322,7 +322,7 @@ PROSE = {
       "ordenador. Sin nubes, sin suscripciones, sin límites de contenido ajeno. Esta guía documenta el stack tal "
       "como está montado y <b>medido</b> en una RTX 5090 32 GB (y en hardware menor), con tiempos reales, "
       "licencias y las lecciones de cada A/B. Está escrita para que la lean personas <i>y agentes</i>.",
- st1="<b>40</b> entradas de catálogo", st2="<b>23</b> capacidades", st3="<b>0</b> llamadas a la nube",
+ st1="<b>42</b> entradas de catálogo", st2="<b>24</b> capacidades", st3="<b>0</b> llamadas a la nube",
  st4="tiempos <b>medidos</b>, no teóricos", vcap="Los dos vídeos están generados íntegramente con este stack "
       "(canal <a href=\"https://www.youtube.com/@sintinohayamor\" target=\"_blank\" rel=\"noopener noreferrer\">Gatos Rebeldas</a>).",
  doors_t="Dos puertas: humano y agente",
@@ -384,7 +384,7 @@ PROSE = {
         "(patrón broker, referencia <code>comfyui-broker.py</code> en el repo).",)],
  in_note="Consejo para agentes: instala primero ComfyUI + Manager, y <b>descarga cada modelo solo cuando el usuario "
          "elija esa capacidad</b> — ahorras cientos de GB y horas de descarga.",
- cat_t="El catálogo", cat_sub="41 entradas de modelos probados, organizadas por capacidad. Roles: ",
+ cat_t="El catálogo", cat_sub="42 entradas de modelos probados, organizadas por capacidad. Roles: ",
  leg="recomendado (default probado)", alt="alternativa", spec="especialista (gana en su nicho)",
  lic_t="Licencias y ética", lic_h="(lo aburrido que te ahorra problemas)",
  lic_b=["<b>No comercial</b>: Qwen-Image 2.1 (Qwen Research) no se usa comercialmente sin licencia aparte; Ideogram 4.6 Dev es no comercial pero admite uso comercial con facturación <1 M$/año (sin exclusión de la UE). "
@@ -419,7 +419,7 @@ PROSE = {
       "No clouds, no subscriptions, no someone-else's content policies. This guide documents the stack as it is "
       "actually set up and <b>measured</b> on an RTX 5090 32 GB (and lesser hardware), with real timings, licenses "
       "and the lessons from every A/B. Written so both humans <i>and agents</i> can read it.",
- st1="<b>40</b> catalog entries", st2="<b>23</b> capabilities", st3="<b>0</b> cloud calls",
+ st1="<b>42</b> catalog entries", st2="<b>24</b> capabilities", st3="<b>0</b> cloud calls",
  st4="<b>measured</b> timings, not theory", vcap="Both videos are generated end-to-end with this stack "
       "(channel <a href=\"https://www.youtube.com/@sintinohayamor\" target=\"_blank\" rel=\"noopener noreferrer\">Gatos Rebeldas</a>).",
  doors_t="Two doors: human and agent",
@@ -481,7 +481,7 @@ PROSE = {
         "(broker pattern; reference <code>comfyui-broker.py</code> in the repo).",)],
  in_note="Tip for agents: install ComfyUI + Manager first, and <b>download each model only when the user picks that "
          "capability</b> — you save hundreds of GB and hours of downloading.",
- cat_t="The catalog", cat_sub="41 entries of battle-tested models, organized by capability. Roles: ",
+ cat_t="The catalog", cat_sub="42 entries of battle-tested models, organized by capability. Roles: ",
  leg="recommended (proven default)", alt="alternative", spec="specialist (wins its niche)",
  lic_t="Licenses and ethics", lic_h="(the boring part that saves you trouble)",
  lic_b=["<b>Non-commercial</b>: Qwen-Image 2.1 (Qwen Research) forbids commercial use without a "
