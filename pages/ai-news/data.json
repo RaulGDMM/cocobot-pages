@@ -5,6 +5,84 @@
   },
   "days": [
     {
+      "date": "2026-12-16",
+      "news": [
+        {
+          "category": "llama",
+          "title": "Basalt 0.8.0: KV floors, --gpu-plan, multi-modelo y más velocidad en Qwen4 — y según el registro tu caja ya la lleva",
+          "summary": "Release grande publicada el 15/12 a las 18:17 CET (después del daily de ayer); la memoria registra que tu caja corre el motor 0.8.0 desde el 15/12 (perfil basalt-mxfp8 restaurado tras la demo en Strata), así que el ítem es cobertura de la release y matices, no llamada a actualizar. Toca tu config: prefill --kv nvfp4 +3,8% a 16K y +2,1% a 64K en 5090, verify DFlash2 en lote +2,1% en MXFP8 a 16-32 peticiones, #2730 restaura el decode con expertos en RAM (697 vs 399 tok/s a 32K en 5090) y prompt lookup pasa de 1.099 a 1.376 tok/s en tráfico copy-heavy (5090). Novedades: --kv-pool full|N (suelo de KV por modelo, útil con ctx 1M), --gpu-plan (informe dry-run de memoria que diagnostica el RAM guard #261/#277), --max-loaded-models (varios modelos cargados a la vez), basalt doctor/config check, CUDA estático (en Windows solo hacen falta las DLL de cuBLAS) y métricas Prometheus/OpenAPI. Compatibilidad: packs .basalt de un fichero siguen en formato v2 y la config en v2, sin ruptura. Matices: (a) #2481 (ACCESS_VIOLATION al arrancar en Windows tras #2395, incluido en 0.8.0) SIGUE abierta — tu config funciona según el registro, pero si algún día hay crash en el warm-up de prompts, es la sospechosa; (b) #2875: Qwen3.8-Flash-Next no arranca en 0.8.0 en peer/split con 4×5060 Ti (funciona en 0.7.2) — FN está aparcado y tu caja es single-GPU Qwen4, sin impacto, pero importa si reactívas FN en Basalt; (c) se eliminó --kv q4_0 en Qwen4/FN (#2451, era un alias no documentado de nvfp4): revisa cualquier .bat que lo use. El veredicto 'no actualizar' del 13/12 queda sin efecto: ya estás en 0.8.0.",
+          "source": "https://github.com/jesdga95/basalt/releases/tag/v0.8.0",
+          "source_name": "GitHub (jesdga95/basalt)",
+          "star": true
+        },
+        {
+          "category": "llama",
+          "title": "llama.cpp: 22 builds nuevas (b13327→b13361, 15-16/12) — sin update para la caja",
+          "summary": "Racha de 22 releases en 20 horas (15/12 12:29 → 16/12 08:00 CET). Lo destacable: #34202 comparte los compute buffers entre el contexto draft y el target (ahorro de memoria para MTP/speculative decoding), #34669 arregla la caché de gráficos RPC que abortaba la segunda petición con Qwen4+MTP -sm tensor sobre dos servidores RPC, #34805 mantiene contiguos los tiles MUL_MAT_ID por experto en CUDA (MoE), #33381 fusiona el residuo BF16 en MMVQ/MMVF y #33830 añade matmul FP8 nativo en Vulkan. Advisories de seguridad: las 5 GHSA conocidas (2025-07 a 2026-03), nada nuevo. Veredicto: sin update para la caja — el motor es Basalt 0.8.0 y BeeLlama (build 1) sigue sin emparejar con upstream.",
+          "source": "https://github.com/ggml-org/llama.cpp/releases",
+          "source_name": "GitHub (ggml-org/llama.cpp)",
+          "star": false
+        },
+        {
+          "category": "music",
+          "title": "Google DeepMind lanza Lyria 4: planifica la canción entera, edita por stems y acepta tus grabaciones",
+          "summary": "Modelo de música construido como 'colaborador de estudio': antes de generar (pistas de 45 s a 5 min a 48 kHz) redacta un plan con marca de tiempo (intro/verso/estribillo/puente/outro, BPM, instrumentación y letra); permite reescribir una sección concreta, extraer/cambiar/reordenar stems, cambiar de género manteniendo la melodía y usar tus propias grabaciones (bucles de batería, riffs, melodías tarareadas, clips de estilo de 5-20 s) como anclas. Traduce la letra a EN/ES/FR/IT/PT/JA preservando timbre y métrica, y marca todo con SynthID. Rollout en Flow Music (con exportación a DAW), Gemini API (0,10 $/canción), AI Studio, YouTube Dream Track para Shorts y preview en el app de Gemini para suscriptores AI Ultra; mejora a Lyria 3.5 en fidelidad y cohesión con menos alucinaciones vocales.",
+          "source": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+          "source_name": "Google Blog (DeepMind)",
+          "star": true
+        },
+        {
+          "category": "llm",
+          "title": "Google lanza Gemini Decision 2: empata el puesto 1 del Decision Index (79) con 120-170 ms de latencia",
+          "summary": "Modelo de decisión (no generativo): recibe una entrada multimodal (texto, imagen, audio, vídeo o PDF, 256K de contexto) junto a preguntas fijas y devuelve puntuaciones de probabilidad por opción en una sola pasada — cientos de preguntas sí/no, opción múltiple o de rúbrica sobre la misma entrada. Suma 13 puntos sobre Decision 1 y empata el #1 del Artificial Analysis Decision Index; precio 0,10 $ por millón de tokens de entrada y 0 $ de salida (la entrada se factura una vez por petición, sean las preguntas que sean). Más de 30.000 millones de decisiones procesadas desde el lanzamiento de la API el mes pasado; disponible en AI Studio, Gemini for business (preview pública), OpenRouter, LangChain, Vercel, LiteLLM y Pydantic AI. Mayores ganancias en razonamiento multi-paso, contexto largo 256K y reranking RAG.",
+          "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+          "source_name": "Google Blog",
+          "star": false
+        },
+        {
+          "category": "llm",
+          "title": "NVIDIA abre Nemotron 3.5 Decision: su primer modelo de decisión open-weight (8B) con pesos NVFP4",
+          "summary": "8,49B de parámetros que toman un estado + una lista acotada de opciones y devuelven probabilidades calibradas sin generar prosa; modo Fast (codifica el estado una vez y responde muchas preguntas) y Accurate (empareja cada pregunta con el estado en entradas largas). ~18 ms de latencia mediana en una RTX PRO 6000 y frontera velocidad-precisión en el benchmark local.ai de DGX Spark. Pesos en Hugging Face en BF16 y NVFP4 (licencia OpenMDW-1.1), desplegable en NIM, vLLM, SGLang y llama.cpp; post-entrenable con NeMo AutoModel (ya lo prueban DocuSign, Plurai y WRITER). Trials empresariales: SAP 98,7% de acierto en decisiones invoice-to-pay (4.062 casos), CrowdStrike +15% en triaje de seguridad con ~1/5 del cómputo. Apunta a TypeSafe Jev en un segmento que ya supera el 20% del tráfico de OpenRouter.",
+          "source": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/",
+          "source_name": "NVIDIA Technical Blog",
+          "star": false
+        },
+        {
+          "category": "video",
+          "title": "PixVerse V7: primero en text-to-video en Artificial Analysis y hasta 60 s continuos con audio nativo",
+          "summary": "El nuevo buque insignia de PixVerse se proclama #1 en text-to-video y empate #1 en image-to-video en Artificial Analysis (votos de preferencia humana). Modo beta de hasta 60 segundos de vídeo continuo con audio nativo en una sola pasada (hasta 40 planos y 2K, manteniendo personajes, escena, iluminación y lógica de cámara); control de timing con marca [0.5s] para colocar cortes, acciones, diálogos y efectos en una línea de tiempo; multi-referencia de hasta 50 imágenes + 5 clips de vídeo + 5 de audio por brief para versión localize sin rescenarios. Generación ~5x más rápida que la mayoría de insignia (mediana ~70 s para un vídeo de 15 s a 480p) y ~75% más barato; disponible en web, móvil y API.",
+          "source": "https://pixverse.ai/en/blog/pixverse-unveils-v7",
+          "source_name": "PixVerse (blog oficial)",
+          "star": false
+        },
+        {
+          "category": "video",
+          "title": "ByteDance anuncia Seedance 2.6 (flagship y Flash) en su conference FORCE: edición y extensión de vídeo",
+          "summary": "Volcano Engine (la nube de ByteDance) presentó el 16/12 en su conference FORCE de Shanghái el modelo de vídeo Seedance 2.6 en versiones flagship y Flash: mejora frente a 2.5 en generación base, expresión creativa y uso de referencias (texto/imagen/vídeo), y destaca en tareas multimodales de edición y extensión —modificar footage existente o continuarlo manteniendo personajes, estilo y trama— en vez de generar en una sola pasada. API 'próximamente', sin precios ni benchmarks publicados; la misma conference trajo Seed3D 3.0 (generación 3D), Seed 2.2 turbo y el preview del world model Seed-World 1.0, y adelantó que Seedance 3.0 llega 'soon'.",
+          "source": "https://www.techinasia.com/news/bytedance-debuts-seedance-26-ai-models",
+          "source_name": "Tech in Asia",
+          "star": false
+        },
+        {
+          "category": "general",
+          "title": "Apple Intelligence se activa en China continental con Qwen de Alibaba (iOS 27.3)",
+          "summary": "Apple encendió Apple Intelligence en China continental con iOS 27.3 (14/12): el modelo Qwen de Alibaba impulsa las funciones asistidas por nube en la región (escritura, Siri, inteligencia visual…), con 18 funciones listadas pero la Siri AI rediseñada todavía retenida. Es la activación más grande de Apple Intelligence en un mercado regulado y coloca a Qwen como modelo de producción para la base de dispositivos Apple en China.",
+          "source": "https://theinference.org/article/apple-intelligence-goes-live-in-china-with-alibaba-s-qwen-behind-siri",
+          "source_name": "The Inference",
+          "star": false
+        },
+        {
+          "category": "general",
+          "title": "Anthropic, OpenAI y Meta destapan coordinadamente una red de reclutamiento falso con IA para el ejército ruso",
+          "summary": "Primer informe de amenazas conjunto de las tres labs (15/12): una empresa de software registrada en Moscú (Skala Technologies, ≥52 personas) usó anuncios en Facebook/Instagram/Threads/WhatsApp y Claude/Codex para captar buscadores de empleo de ~20 países (Zimbabue, R.D. Congo, Ecuador…) con falsos trabajos de conductor, fontanero o técnico (~15.000 $ de bono + 2.500 $/mes, nunca pagados íntegramente) y terminarlos como soldados en la guerra de Rusia contra Ucrania. Claude hizo de back-office (sistema de seguimiento de reclutas, guiones, rutas y nóminas, rechazando peticiones como falsificar extractos bancarios); la operación cruzó +60 plataformas y ~10 herramientas de IA (también Grok, Gemma, Qwen y Cursor). Cifras: ~70.000 leads prometidos frente a ~70 reclutas firmados desde 2025, ~190 en el pipeline desde septiembre, 15 ya en Rusia y 1 enrolado; las tres empresas banearon las cuentas.",
+          "source": "https://aiexplorershub.com/2026-12-15/",
+          "source_name": "AI Explorers Hub (brief 15/12)",
+          "star": false
+        }
+      ],
+      "summary": "Día de los modelos de decisión: Google Gemini Decision 2 empata el puesto 1 del Decision Index de Artificial Analysis y NVIDIA responde con Nemotron 3.5 Decision, open-weight en NVFP4; Google DeepMind estrena Lyria 4 para música, PixVerse V7 lidera el text-to-video y ByteDance anuncia Seedance 2.6. En local, Basalt 0.8.0 (publicado ayer por la tarde, después del daily) trae KV floors, --gpu-plan y speedups para Qwen4/MXFP8 — según el registro tu caja ya lo lleva — y llama.cpp suma 22 builds sin motivo de update."
+    },
+    {
       "date": "2026-12-15",
       "news": [
         {
@@ -7865,68 +7943,6 @@
         }
       ],
       "summary": "Día movido en IA: DeepSeek reenvía hoy todo el tráfico de la API de V4-Pro a V4.1-Flash, los límites semanales de Claude Code bajan un 17% neto, llama.cpp publica b10951 y Microsoft entra en la conversación del 'pacing' con un código de conducta para sus modelos MAI."
-    },
-    {
-      "date": "2026-09-13",
-      "news": [
-        {
-          "category": "general",
-          "title": "Amodei pide frenar el avance de la IA frontera; Altman, Musk y Hassabis le respaldan",
-          "summary": "El ensayo 'We Must Pace the Frontier' de Anthropic propone tres pasos: evaluadores independientes embebidos con acceso de nivel de empleado (Anthropic se compromete unilateralmente), coordinación de estándares de seguridad entre labs con exenciones antimonopio puntuales, y cooperación global. Altman anunció que OpenAI hará lo mismo; Musk ('Dario is right') y Hassabis apoyan la dirección. Contexto: dimisiones públicas de investigadores de safety y el incidente de los agentes de OpenAI en Hugging Face.",
-          "source": "https://www.aa.com.tr/en/science-technology/musk-altman-hassabis-back-amodei-s-call-to-slow-pace-of-ai-development/4055591",
-          "source_name": "Anadolu Agency",
-          "star": true
-        },
-        {
-          "category": "llama",
-          "title": "llama.cpp: b10938 publicado (workaround bug de driver NV en vkQueueSubmit de Vulkan); tu b10927 va a 11 builds, sin prisa",
-          "summary": "b10938 aplica un workaround para un bug del driver de NVIDIA en la submit de colas de Vulkan. También salieron b10937 (regla noshuffle de row-alignment para q4_K, q5_K y q8_0 en OpenCL, no solo q6_K) y b10936 (parsing mejorado de tipos complejos en qwen3-coder). Sin CVEs nuevos; los advisories activos siguen siendo los de marzo.",
-          "source": "https://github.com/ggml-org/llama.cpp/releases/tag/b10938",
-          "source_name": "GitHub",
-          "star": false
-        },
-        {
-          "category": "agent",
-          "title": "GitHub Copilot estrena Project HydraFusion: orquestación multi-modelo de nivel frontera",
-          "summary": "Vista previa de investigación que trata la ejecución de workflows de coding como problema de optimización: construye planes de ejecución completos combinando modelos de múltiples proveedores. Ya disponible en todos los tiers de Copilot vía /experimental en el CLI, con facturación según los tokens de los modelos subyacentes.",
-          "source": "https://www.infoq.com/news/2026/09/github-hydrafusion/",
-          "source_name": "InfoQ",
-          "star": false
-        },
-        {
-          "category": "llm",
-          "title": "NVIDIA Nemotron 3 Ultra alcanza oro en la IMO 2026 con pruebas solo en lenguaje natural",
-          "summary": "Pipeline abierto que hace post-training de Nemotron 3 Ultra en agentes de razonamiento matemático: 30/42 puntos en la IMO 2026 (umbral de oro) sin asistente de pruebas formales, herramientas externas ni internet. NVIDIA publica el stack completo: checkpoints, datos, código, soluciones y Nemotron-IMO-Bench con 200 problemas (arXiv:2609.10712).",
-          "source": "https://theagenttimes.com/articles/nvidia-nemotron-scores-imo-gold-with-open-natural-language-p-61716fdf",
-          "source_name": "The Agent Times",
-          "star": false
-        },
-        {
-          "category": "agent",
-          "title": "SpaceXAI retransmitirá 'Grok Bot Galaxy': 72 horas para montar una startup con agentes",
-          "summary": "Del 15 al 17 de septiembre, tres empleados intentarán construir una empresa desde cero con Grok Bot: día 1 ingeniería/product, día 2 ventas y soporte, día 3 marketing y post-sales. Primera demostración pública de Grok Bot en funciones empresariales más allá del desarrollo de software.",
-          "source": "https://www.hokanews.com/2026/09/spacexai-to-livestream-three-day.html",
-          "source_name": "Hokanews",
-          "star": false
-        },
-        {
-          "category": "agent",
-          "title": "Sapien cierra ronda con valoración de $180M para agentes de análisis financiero",
-          "summary": "La startup (~20 empleados, fundada en 2024) construye agentes que se conectan directamente a ERPs, data warehouses y CRMs para comprimir análisis financieros de días en minutos. Ronda liderada por Neo (Ali Partovi); pasó de un seed de $8,7M de General Catalyst a esta valoración en menos de dos años.",
-          "source": "https://ai-newspaper.com/articles/sapien-secures-180m-valuation-to/",
-          "source_name": "AI Newspaper",
-          "star": false
-        },
-        {
-          "category": "image",
-          "title": "Krea 2 Turbo Distill 2-step LoRA: previews de imagen en 2 pasos (alpha)",
-          "summary": "Nueva LoRA experimental para Krea 2 Turbo que reduce los pasos de difusión de 4 a 2, dando previews mucho más rápidos a costa de algo de calidad. Siguiente iteración del proyecto de 4-step; versión alpha publicada en r/StableDiffusion.",
-          "source": "https://pulseaugur.com/cluster/250351-krea-2-turbo-distill-2-step-lora-offers-faster-image-generation-previews",
-          "source_name": "PulseAugur / r/StableDiffusion",
-          "star": false
-        }
-      ],
-      "summary": "Día marcado por la seguridad: Amodei publica 'We Must Pace the Frontier' y Altman, Musk y Hassabis respaldan un ralentizado coordinado con evaluadores independientes embebidos. En el plano técnico, llama.cpp publica b10938, Copilot estrena HydraFusion (orquestación multi-modelo) y Nemotron 3 Ultra llega a oro en la IMO."
     }
   ]
 }
