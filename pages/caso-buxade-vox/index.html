@@ -931,19 +931,16 @@ function setLang(lang, force){
   if(saved==='en')setLang('en',false);
 })();
 
-/* ══ INTRO: apertura del expediente ══ */
+/* ══ INTRO: apertura del expediente (siempre en cada carga; se puede saltar con click/Esc) ══ */
 (function(){
   var intro=document.getElementById('intro');
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var seen=false;
-  try{seen=!!sessionStorage.getItem('buxade-intro');}catch(e){}
   function finish(){
     if(intro)intro.classList.add('done');
     document.body.classList.remove('locked');
     document.body.classList.add('entered');
-    try{sessionStorage.setItem('buxade-intro','1');}catch(e){}
   }
-  if(!intro||reduce||seen){finish();return;}
+  if(!intro||reduce){finish();return;}
   /* línea temporal: sello 0.75s → sacudida 0.95s → etiqueta 1.25s → apertura 2.0s → fin 3.1s */
   setTimeout(function(){document.body.classList.add('entered');document.body.classList.remove('locked');},2000);
   setTimeout(function(){intro.classList.add('open');},2000);
