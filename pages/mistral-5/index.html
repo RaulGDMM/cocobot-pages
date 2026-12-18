@@ -18,9 +18,10 @@ main>section{scroll-margin-top:70px}
 a{color:var(--m2)}a:hover{color:var(--m3)}
 .mono{font-family:'JetBrains Mono',monospace}
 /* PROGRESS */
-.progress{position:fixed;top:58px;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--m1),var(--m3));z-index:1002}
+.progress{position:fixed;top:58px;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--m1),var(--m3));z-index:1002;transition:opacity .3s}
 /* NAV */
-nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(13,12,11,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:0 1.5rem;height:58px;display:flex;align-items:center;gap:1rem}
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(13,12,11,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:0 1.5rem;height:58px;display:flex;align-items:center;gap:1rem;transition:transform .38s cubic-bezier(.4,0,.2,1)}
+nav.up{transform:translateY(-110%)}
 .back-btn{color:var(--m2);font-size:1.4rem;text-decoration:none;flex-shrink:0;line-height:1;transition:all .2s}
 .back-btn:hover{color:var(--m3);transform:translateX(-2px)}
 .brand{display:flex;align-items:center;gap:.55rem;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:.95rem;letter-spacing:.06em;white-space:nowrap;color:var(--tx);text-decoration:none;flex-shrink:0}
@@ -251,7 +252,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:.86rem;min-width:640px}
     <div class="card rv d3"><h4><span class="ico">💶</span>Un ecosistema que ya sostiene la apuesta</h4><p>Mistral vale hoy más de <strong>21.000 M€</strong> tras la inyección de ASML (1.300 M€, el líder europeo de litografía) y la operación estratégica con Samsung. Con sede en París y nuevo hub en Múnich, es la prueba de que Europa puede retener a su campeón de IA sin venderlo a Silicon Valley.</p></div>
     <div class="card rv d4"><h4><span class="ico">🛡️</span>Ciberdefensa al alcance de cualquiera</h4><p>Nano iguala en tareas defensivas de ciberseguridad a un modelo 28 veces más grande, en una sola GPU. Para administraciones, sanidad o industria europea con equipos de cómputo limitados, tener "defensa de frontera" en casa —auditable, sin depender de APIs estadounidenses— es un argumento de seguridad nacional, no de marketing.</p></div>
   </div>
-  <div class="quote rv">«Tres años ago, Mistral 7B demostró que un modelo pequeño podía golpear muy por encima de su peso; Nano es su heredero. […] Ponemos a Europa y EE. UU. por delante, o al menos a la par, de China en la frontera abierta.»<span class="who">— Mistral AI, blog oficial de anuncio, 17/12/2026 (traducido)</span></div>
+  <div class="quote rv">«Hace tres años, Mistral 7B demostró que un modelo pequeño podía golpear muy por encima de su peso; Nano es su heredero. […] Ponemos a Europa y EE. UU. por delante, o al menos a la par, de China en la frontera abierta.»<span class="who">— Mistral AI, blog oficial de anuncio, 17/12/2026 (traducido)</span></div>
   <p class="dim rv" style="font-size:.85rem">Traducción técnica del titular de la propia Mistral: en el índice de inteligencia de referencia (Artificial Analysis), Flash (40,4) empata con el mejor DeepSeek (40,6) siendo un 24 % menor, y lo logra con costes por tarea de los más bajos del mercado occidental. El salto de Mistral es de <strong>eficiencia</strong>, no de récord absoluto: el modelo abierto más inteligente sigue siendo el chino Kimi K3.1 Pro (47), y los modelos cerrados (Claude Opus 5.5, 59) van muy por delante. Lo revolucionario es <em>a qué coste y en qué tamaño</em> juegan los NemoChonks esa liga.</p>
 </section>
 
@@ -505,11 +506,20 @@ table.tbl{width:100%;border-collapse:collapse;font-size:.86rem;min-width:640px}
 </script>
 <script>
 (function(){
-  var burger=document.getElementById('burger'),sMenu=document.getElementById('sMenu'),overlay=document.getElementById('overlay');
+  var burger=document.getElementById('burger'),sMenu=document.getElementById('sMenu'),overlay=document.getElementById('overlay'),navbar=document.querySelector('nav'),pbar=document.getElementById('progress');
+  var lastY=window.scrollY,hidden=false;
+  function reveal(){if(hidden){navbar.classList.remove('up');pbar.style.opacity='';hidden=false;}}
   function closeMenu(){burger.classList.remove('active');sMenu.classList.remove('open');overlay.classList.remove('show');document.body.style.overflow='';}
-  burger.addEventListener('click',function(){sMenu.classList.contains('open')?closeMenu():(burger.classList.add('active'),sMenu.classList.add('open'),overlay.classList.add('show'),document.body.style.overflow='hidden');});
+  burger.addEventListener('click',function(){reveal();sMenu.classList.contains('open')?closeMenu():(burger.classList.add('active'),sMenu.classList.add('open'),overlay.classList.add('show'),document.body.style.overflow='hidden');});
   overlay.addEventListener('click',closeMenu);
   sMenu.querySelectorAll('a').forEach(function(l){l.addEventListener('click',closeMenu);});
+  window.addEventListener('scroll',function(){
+    var y=window.scrollY;
+    if(sMenu.classList.contains('open')){lastY=y;return;}
+    if(y>lastY&&y>220){if(!hidden){navbar.classList.add('up');pbar.style.opacity='0';hidden=true;}}
+    else if(y<lastY-6||y<=220){reveal();}
+    lastY=y;
+  },{passive:true});
 })();
 (function(){
   var bar=document.getElementById('progress');
