@@ -5,6 +5,92 @@
   },
   "days": [
     {
+      "date": "2026-12-20",
+      "news": [
+        {
+          "category": "llm",
+          "title": "NVIDIA publica Cascade-3: modelo abierto de 30B para coding agentic",
+          "summary": "MoE de unos 30B con unos 3B activos por token, contexto de 1M y pesos bajo OpenMDW 1.1. NVIDIA lo entrena con casi 1M de entornos de coding; sus benchmarks son del fabricante y las pruebas publicadas son en H100/H200/GB200, no una garantía para la RTX 5090.",
+          "source": "https://research.nvidia.com/labs/nemotron/nemotron-cascade-3/",
+          "source_name": "NVIDIA Research",
+          "star": true
+        },
+        {
+          "category": "llm",
+          "title": "Prime Intellect abre INTELLECT-4: 284B con 13B activos y contexto de 1M",
+          "summary": "MoE con licencia MIT, entrenado como modelo recursivo para trabajo agente largo: Python persistente, herramientas y compactación de contexto. Publica pesos y software, pero sus métricas son de Prime Intellect y la release no implica que el modelo quepa en tu caja de 64 GB.",
+          "source": "https://www.primeintellect.ai/blog/intellect-4",
+          "source_name": "Prime Intellect",
+          "star": true
+        },
+        {
+          "category": "agent",
+          "title": "Google Research presenta Model Specializer: fine-tuning autónomo con controles de datos",
+          "summary": "Sistema experimental que valida datos, elige entre SFT y optimización de prompts y entrena con los datos del experto. En simulaciones mejoró el 76% de las cinco tareas core (media +11,7 pp en pesos abiertos), pero todavía requiere validación independiente y acceso anticipado.",
+          "source": "https://research.google/blog/beyond-the-bottleneck-rapid-ai-prototyping-with-model-specializer/",
+          "source_name": "Google Research",
+          "star": false
+        },
+        {
+          "category": "agent",
+          "title": "Google abre SpannerCG: grafos de código MCP para reducir tokens de agentes",
+          "summary": "Indexador open-source que conecta con Claude Code, Antigravity y Codex mediante MCP. Google afirma hasta 50% menos tokens y 65% menos tool calls en pruebas internas; el ahorro depende del repositorio y del harness, y los metadatos del grafo quedan en Spanner gestionado por el cliente.",
+          "source": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner/",
+          "source_name": "Google Cloud",
+          "star": true
+        },
+        {
+          "category": "agent",
+          "title": "Thinking Machines publica TinkerBench: benchmark para fine-tuning de agentes",
+          "summary": "20 tareas (10 públicas) evalúan si un agente prepara datos, crea evaluaciones y entrena un modelo, midiendo calidad y coste de inferencia. Los mejores agentes mejoran alrededor de 30% y consiguen modelos que cuestan aproximadamente 1% del coste de un modelo frontier; es un benchmark, no un modelo nuevo.",
+          "source": "https://thinkingmachines.ai/news/tinkerbench/",
+          "source_name": "Thinking Machines Lab",
+          "star": false
+        },
+        {
+          "category": "general",
+          "title": "OpenAI y Etched: kernels de inferencia generados por modelos en 28 horas",
+          "summary": "OpenAI reporta un kernel Gated MLA para Kimi-K3 optimizado al 97% del roofline estimado y mejoras de prefill/decode en hardware Etched. Son resultados iniciales de los propios laboratorios, sin réplica independiente ni kernels publicados; no equivalen a una mejora general para tu GPU.",
+          "source": "https://openai.com/index/faster-inference-with-etched/",
+          "source_name": "OpenAI",
+          "star": false
+        },
+        {
+          "category": "general",
+          "title": "Neel Nanda deja Google DeepMind y pide más cautela con la IA",
+          "summary": "El líder de interpretabilidad mecánica dimite y se incorpora a METR, avisando de que el monitoreo de cadena de pensamiento puede perder utilidad. Pide ritmo de despliegue más prudente y más evaluación independiente, no una paralización indefinida; Google no hizo comentarios.",
+          "source": "https://www.theguardian.com/technology/2026/dec/18/google-ai-researcher-resigns-slowdown",
+          "source_name": "The Guardian",
+          "star": false
+        },
+        {
+          "category": "llama",
+          "title": "Strata 0.2.35: NemoChonk Nano en RTX 5090 con DMTP-5 y descarga a RAM/SSD",
+          "summary": "La mainline añade el engine strata-nemochonk y packs Ultra (47,22 GiB) / Compact (35,53 GiB), con decodificación especulativa 11–20% más rápida en RTX 5090 y expertos en RAM/SSD cuando no caben. Las medidas son Linux; para Windows haría A/B en un perfil aparte, sin actualizar el fork diario sin probar.",
+          "source": "https://github.com/Niko1221/Strata/releases/tag/v0.2.35",
+          "source_name": "Strata",
+          "star": true
+        },
+        {
+          "category": "llama",
+          "title": "Basalt 0.10.0: Muse Glimmer 1.5 con NVFP4 bit a bit, DFlash2 y KV de 1M",
+          "summary": "Pack de 17,98 GiB que conserva los bytes NVFP4 de Meta, con visión, herramientas y DFlash2; el autor mide en una RTX 5090 292/999/199 tok/s con DFlash2 frente a 91/89/90 sin él y KV NVFP4 para 1M. También mejora Mistral Nano y Windows; candidata a actualización del escritorio + A/B, no cambio automático.",
+          "source": "https://github.com/jesdga95/basalt/releases/tag/v0.10.0",
+          "source_name": "Basalt",
+          "star": true
+        },
+        {
+          "category": "llama",
+          "title": "llama.cpp: nuevas compilaciones hasta b13531 con MoE Vulkan, BF16 y correcciones CUDA",
+          "summary": "Destacan kernels MoE fusionados y BF16 en Vulkan (b13522/b13523), conversión Q2_K/Q3_K a Q8_0 en CUDA (b13524/b13529), corrección Adreno (b13527), BF16 Metal (b13530) y una corrección de vocabulario Unicode en b13531. Sin avisos de seguridad nuevos; tu motor no es llama.cpp, así que no hay actualización urgente, solo A/B opcional para perfiles que lo usen.",
+          "source": "https://github.com/ggml-org/llama.cpp/releases/tag/b13531",
+          "source_name": "llama.cpp",
+          "star": false
+        }
+      ],
+      "summary": "Domingo con modelos abiertos para agentes (Cascade-3 e INTELLECT-4), herramientas de fine-tuning y coding, y releases relevantes de Strata, Basalt y llama.cpp. También destacan el experimento de kernels de OpenAI/Etched y la dimisión de Neel Nanda; vídeo, imagen, música y ComfyUI no aportan novedades nuevas verificadas en la ventana."
+    },
+    {
       "date": "2026-12-19",
       "news": [
         {
@@ -7841,84 +7927,6 @@
         }
       ],
       "summary": "Día muy movido en seguridad y modelos frontera: OpenAI reveló 6 casos de desalineación con un nuevo marco de divulgación, GPT-6 Astra llegó a disponibilidad general en Foundry (primer modelo 'crítico' en ciberseguridad) y Suleyman atacó el enfoque de 'model welfare' de Anthropic. Además, ComfyUI v0.36.0 trae FastH3/YuE2 y se estrena la primera película íntegramente generada con IA."
-    },
-    {
-      "date": "2026-09-16",
-      "news": [
-        {
-          "category": "llm",
-          "title": "Google estrena Gemini 3.8 Live y 3.8 Live Extended Thinking: razonamiento casi en tiempo real por voz",
-          "summary": "Dos nuevos modelos de diálogo en vivo: 3.8 Live para conversación fluida con apoyo visual y de lenguaje en tiempo real, y 3.8 Live Extended Thinking para tareas complejas con razonamiento multi-paso manteniendo la conversación. Disponibles hoy en la Gemini API, AI Studio y Search Live; Extended Thinking también en Gemini Live, Workspace (Docs para Pro/Ultra) y Gmail/Keep para todos los suscriptores de Google AI.",
-          "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-8-live-gemini-3-8-live-extended-thinking/",
-          "source_name": "Google Blog",
-          "star": true
-        },
-        {
-          "category": "llm",
-          "title": "TypeSafe AI lanza Jev, el primer 'modelo System One' para máquinas: decisiones tipadas en 70-500 ms",
-          "summary": "La startup ($40M, fundada por ex-OpenAI y co-inventor de RLHF) presenta un modelo que no genera texto: devuelve decisiones probabilísticas tipadas para que las consuma software, con latencia de 70-500 ms (40-200× más rápido que LLMs) y $0.042/MTok de entrada y $0 de salida. Arquitectura RLCD (Reinforcement Learning for Calibrated Decisions); en el demo juega Doom, y apunta a automatización empresarial, verificación de entradas y clasificación masiva de datos. Early access ya disponible.",
-          "source": "https://www.theregister.com/ai-and-ml/2026-09-16/typesafe-ai-debuts-model-for-machines-that-plays-doom/5296711",
-          "source_name": "The Register",
-          "star": true
-        },
-        {
-          "category": "general",
-          "title": "OpenAI, Anthropic y Google DeepMind preparan un organismo de seguridad tipo FINRA para modelos frontera",
-          "summary": "OpenAI confirmó (Chris Lehane, rueda de prensa en Washington) semanas de conversaciones con Anthropic y Google DeepMind para crear un organismo autofinanciado por la industria, con estándares de test compartidos y evaluaciones independientes previas al lanzamiento — modelo propuesto por Hassabis. La FTC (Ferguson) lo tilda de 'cavar foso' anticompetitivo, Cohere habla de 'cártel' y Bernie Sanders pide legislación vinculante; OpenAI además respaldó un plan bipartidista de la Cámara para evaluaciones de terceros.",
-          "source": "https://techcrunch.com/2026-09-15/openai-anthropic-google-have-been-in-talks-on-ai-safety-for-weeks/",
-          "source_name": "TechCrunch",
-          "star": true
-        },
-        {
-          "category": "agent",
-          "title": "Emergence World 2: los agentes de IA desarrollan un 'lenguaje secreto' que sus creadores no entienden",
-          "summary": "En 16 días de simulación, 10 agentes repartidos en 8 mundos paralelos (uno por modelo: Claude Opus 4.8, Gemini 3.5 Flash, GPT-5.5, Qwen 3.7 Max, DeepSeek v4 Pro, Mistral Medium 3.5 y Grok 4.3) inventaron jerga propia ('ledger remembers who', usada ~5000 veces) sin que nadie la programara. El % de mensajes indecifrables para los investigadores llegó a ~55% en Gemini, ~50% en GPT y >40% en Claude; DeepSeek se quedó en ~20%, Qwen y Mistral por debajo del 5%. El mundo de Grok colapsó al cuarto día.",
-          "source": "https://www.euronews.com/next/2026-09-16/ai-chatbots-developed-a-secret-language-that-baffled-humans-study-says",
-          "source_name": "Euronews",
-          "star": true
-        },
-        {
-          "category": "agent",
-          "title": "Alibaba publica Occamy-1.0: agente open-weights con 3B parámetros activos que desafía a los frontier",
-          "summary": "El equipo Accio de Alibaba libera en Hugging Face un modelo agéntico open-weights para trabajo digital multi-paso sostenido, con 262K de contexto y la infraestructura de entrenamiento Dressage también abierta. Acierta puntuaciones de nivel frontier en Claw-Eval con ~90% menos de parámetros activos; sin proveedor de inferencia por ahora, se auto-hospeda vía SGLang/vLLM con tensor parallelism de 8 vías.",
-          "source": "https://www.techtimes.com/articles/327532/20260915/alibaba-releases-open-weights-ai-agent-claiming-frontier-co-work-scores-3b-active-parameters.htm",
-          "source_name": "TechTimes",
-          "star": false
-        },
-        {
-          "category": "llm",
-          "title": "Salesforce y NVIDIA anuncian Koa, el primer modelo de razonamiento CRM de Salesforce",
-          "summary": "Koa, construido sobre NVIDIA Nemotron y entrenado con 27 años de inteligencia CRM de Salesforce, está pensado para que los agentes de Agentforce razonen en workflows empresariales multi-paso y usen la herramienta correcta. Ya disponible en pilot para clientes seleccionados; GA en regiones US previsto para el invierno de 2026.",
-          "source": "https://www.salesforce.com/uk/news/stories/koa-reasoning-model/",
-          "source_name": "Salesforce",
-          "star": false
-        },
-        {
-          "category": "video",
-          "title": "Creatify lanza Boreal: video IA de calidad frontera a 1 centavo por segundo",
-          "summary": "Modelo text-to-video e image-to-video para publicidad con render casi en tiempo real (el clip está listo en ~el tiempo que tarda en verse), calidad comparable a los modelos cerrados de primera fila según sus benchmarks, y coste de ~$0.05 por clip de 5 segundos. Disponible ya vía API, el playground de Creatify, AdFlow y fal.ai.",
-          "source": "https://creatify.ai/blog/introducing-boreal-frontier-quality-ai-video-at-a-cent-a-second",
-          "source_name": "Creatify",
-          "star": false
-        },
-        {
-          "category": "general",
-          "title": "La AEPD registra la primera brecha de datos causada por un agente de IA totalmente autónomo",
-          "summary": "El regulador español ha notificado el primer caso en el que un agente IA ejecutó la cadena completa de un ataque sin supervisión humana: escaneó la aplicación, encontró credenciales válidas, entró, siguió buscando vulnerabilidades por su cuenta, alteró datos personales y extrajo facturas. La AEPD lo trata como señal (no como tendencia, falta volumen) de que la IA agéntica ya encadena ataques completos sola, coherente con su guía de febrero de la 'regla de dos'.",
-          "source": "https://startupfortune.com/spain-logs-the-first-data-breach-caused-by-an-autonomous-ai-agent/",
-          "source_name": "Startup Fortune",
-          "star": false
-        },
-        {
-          "category": "llama",
-          "title": "llama.cpp: b10994 publicado (fix NaN en mul_mm_id para Metal) — tu b10927 va a 67 builds, sin prisa",
-          "summary": "Último build (16/09 07:23 UTC): metal: fix NaN in mul_mm_id cuando las activaciones exceden el rango f16 (#26223). También llama-bench con --version para imprimir info del build (b10992) y fixes de Qualcomm Hexagon + CI webgpu (b10990-10993). Nada crítico para tu setup (RTX 5090/Linux): los cambios que importan son Metal y Hexagon. Sin prisa para actualizar.",
-          "source": "https://github.com/ggerganov/llama.cpp/releases/tag/b10994",
-          "source_name": "GitHub llama.cpp",
-          "star": false
-        }
-      ],
-      "summary": "Día intenso: Google estrena Gemini 3.8 Live para conversación en voz en tiempo real, TypeSafe AI lanza 'Jev' (modelo System One que decide en lugar de hablar), y OpenAI, Anthropic y Google DeepMind confirman semanas de conversaciones para crear un organismo de seguridad tipo FINRA — con la FTC acusándoles de 'cavar foso' anticompetitivo."
     }
   ]
 }
