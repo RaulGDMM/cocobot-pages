@@ -18,7 +18,7 @@
         {
           "category": "agent",
           "title": "Google DeepMind: supervisión de seguridad antes de cada acción de agente",
-          "summary": "Publicó una evaluación temprana de un sistema que combina reglas deterministas con revisión selectiva de IA para inspeccionar acciones antes de ejecutarlas. En pruebas Gray Swan redujo casi 3× las inyecciones de prompt junto a las protecciones existentes y dejó pasar cerca del 99% de acciones internas; son resultados del propio Google, no una garantía general.",
+          "summary": "Publicó una evaluación temprana de un sistema que combina reglas deterministas con revisión selectiva de IA para inspeccionar acciones antes de ejecutarlas. En pruebas Gray Swan redujo casi 3× las inyecciones de prompt junto a las protecciones existentes y dejó cerca del 99% de las acciones internas en revisión automática, sin escalarlas a humano; son resultados del propio Google, no una garantía general.",
           "source": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/security-oversight-ai-agents/",
           "source_name": "Google DeepMind",
           "star": true
@@ -50,7 +50,7 @@
         {
           "category": "image",
           "title": "Iris-360 Dev: panoramas 360° con pesos abiertos para GPU local",
-          "summary": "Speridlabs presentó el 21/12 un modelo de 9B que genera panoramas equirectangulares desde texto y hasta cuatro fotos. La variante INT8 pesa 9,2 GB y el autor indica unos 25 s en RTX 5090; la licencia es noncommercial y las métricas son del proveedor.",
+          "summary": "Speridlabs presentó el 21/12 una familia de 9B que genera panoramas equirectangulares desde texto y hasta cuatro fotos. La variante INT8 pesa 9,2 GB; según el autor, fast tarda unos 25 s en RTX 5090 y dev unos 58 s en H100. La licencia es noncommercial y las métricas son del proveedor.",
           "source": "https://huggingface.co/speridlabs/iris-360",
           "source_name": "Speridlabs / Hugging Face",
           "star": true
@@ -82,7 +82,7 @@
         {
           "category": "llama",
           "title": "Basalt 0.11.0: K/V en disco, más velocidad y splitting entre GPUs",
-          "summary": "La release del 23/12 añade `--kv-disk` para Qwen4-35B-A3B, `--spec 32`, mejoras de prefill/decode y splitting de capas entre dos GPUs. Las cifras de una tarjeta incluyen hasta ~40% más en Mistral 5 Nano y mejoras moderadas en Qwen4; para tu caja, la novedad útil es el K/V en disco, no el multi-GPU.",
+          "summary": "La release del 23/12 añade `--kv-disk` para Qwen4-35B-A3B, `--spec 32`, mejoras de prefill/decode y splitting de capas entre dos GPUs. Las cifras de una tarjeta incluyen hasta ~40% más en Mistral 5 Nano y mejoras moderadas en Qwen4; para tu caja, la novedad a evaluar es el K/V en disco, no el multi-GPU.",
           "source": "https://github.com/jesdga95/basalt/releases/tag/v0.11.0",
           "source_name": "Basalt",
           "star": true
@@ -98,7 +98,7 @@
         {
           "category": "llama",
           "title": "Flash-Next: pack calibrado W8A16 con MTP-3 de 4 bits",
-          "summary": "El repo walle2077/qwen38-flash-quant publicó el 22/12 un delta overlay para Qwen3.8-Flash-Next: calibración GPTQ W8A16 en atención híbrida y MTP-3 en 4 bits, con benchmarks emparejados. Está pensado para vLLM y GPUs de 80–96 GB (o 64–96 GB RAM + NVMe); no cabe en tu 5090 de 32 GB, así que es una referencia de calidad, no una actualización usable hoy.",
+          "summary": "El repo walle2077/qwen38-flash-quant publicó el 22/12 un delta overlay para Qwen3.8-Flash-Next: calibración GPTQ W8A16 en atención híbrida y MTP-3 en 4 bits, con benchmarks emparejados. Requiere unos 67,8 GiB de pesos en GPU (A100 80 GB en sus pruebas) y puede bajar a 40,9 GiB de RAM con offload NVMe; es para vLLM, no para tu RTX 5090 de 32 GB.",
           "source": "https://huggingface.co/nh567/Qwen3.8-Flash-Next-W4A16-GDN8Calib-FP32-MTPW4",
           "source_name": "Hugging Face / walle2077",
           "star": false
