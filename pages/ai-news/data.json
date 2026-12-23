@@ -97,6 +97,14 @@
         },
         {
           "category": "llama",
+          "title": "Basalt 0.11.0: `--kv-disk` puede colgar prompts largos en Windows (#4161)",
+          "summary": "Issue abierto del 23/12: en Windows 11 con RTX 5070 Ti, la release oficial v0.11.0 y `--kv-disk` fallan con `verify: timed out at layer 3` en prompts de unos 130K–260K tokens; otro reporte reproduce el fallo tras un cold read de ~190K y una petición corta. Sin `--kv-disk`, los prompts largos responden en la segunda reproducción; no es una prueba en tu 5090, así que mantén esa ruta desactivada hasta validar con A/B.",
+          "source": "https://github.com/jesdga95/basalt/issues/4161",
+          "source_name": "GitHub / Basalt #4161",
+          "star": true
+        },
+        {
+          "category": "llama",
           "title": "Flash-Next: pack calibrado W8A16 con MTP-3 de 4 bits",
           "summary": "El repo walle2077/qwen38-flash-quant publicó el 22/12 un delta overlay para Qwen3.8-Flash-Next: calibración GPTQ W8A16 en atención híbrida y MTP-3 en 4 bits, con benchmarks emparejados. Requiere unos 67,8 GiB de pesos en GPU (A100 80 GB en sus pruebas) y puede bajar a 40,9 GiB de RAM con offload NVMe; es para vLLM, no para tu RTX 5090 de 32 GB.",
           "source": "https://huggingface.co/nh567/Qwen3.8-Flash-Next-W4A16-GDN8Calib-FP32-MTPW4",
