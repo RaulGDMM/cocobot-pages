@@ -5,6 +5,116 @@
   },
   "days": [
     {
+      "date": "2026-12-23",
+      "news": [
+        {
+          "category": "agent",
+          "title": "Devin llega a iPhone y iPad: sesiones cloud y merge de PR desde el móvil",
+          "summary": "Cognition publicó la app el 22/12: permite iniciar sesiones, recibir avisos, revisar y mergear pull requests sin abrir el portátil; el trabajo continúa en la nube al cerrar la app. La descarga es gratuita, con suscripciones Pro/Max y requisito iOS/iPadOS 26+.",
+          "source": "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/",
+          "source_name": "TechCrunch / Cognition",
+          "star": false
+        },
+        {
+          "category": "agent",
+          "title": "Google DeepMind: supervisión de seguridad antes de cada acción de agente",
+          "summary": "Publicó una evaluación temprana de un sistema que combina reglas deterministas con revisión selectiva de IA para inspeccionar acciones antes de ejecutarlas. En pruebas Gray Swan redujo casi 3× las inyecciones de prompt junto a las protecciones existentes y dejó pasar cerca del 99% de acciones internas; son resultados del propio Google, no una garantía general.",
+          "source": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/security-oversight-ai-agents/",
+          "source_name": "Google DeepMind",
+          "star": true
+        },
+        {
+          "category": "llm",
+          "title": "Tencent Hy4.1 Flash: beta limitada para tareas de oficina",
+          "summary": "Tencent abrió el 21/12 una beta por whitelist en WorkBuddy (las inscripciones cerraron el 22/12) y afirma que supera a Hy4 en tareas cotidianas con 1/12 del coste. Todavía no publica parámetros, pesos, precio de API ni evaluaciones independientes; las cifras son del vendor.",
+          "source": "https://technode.com/2026/12/22/tencent-opens-hy4-1-flash-beta-claiming-better-performance-at-one-twelfth-the-cost-of-hy4/",
+          "source_name": "TechNode / Tencent",
+          "star": false
+        },
+        {
+          "category": "llm",
+          "title": "StrideKV: reutiliza el KV entre pasos para acelerar decoding largo en lote",
+          "summary": "Paper del 21/12: el retrieval periódico compartido por batch evita selecciones y transferencias CPU-GPU repetidas. En A100 mejora un 34,4–66,0% sobre ShadowKV en contextos de 60K–244K y llega a 26,2× frente a otras adaptaciones en B=48; es investigación, no un motor listo para tu RTX 5090.",
+          "source": "https://arxiv.org/abs/2612.35527",
+          "source_name": "arXiv / StrideKV",
+          "star": false
+        },
+        {
+          "category": "video",
+          "title": "WorldFlow: generar estados de mundo antes que píxeles para vídeo",
+          "summary": "Paper del 21/12 que separa la generación de estados latentes V-JEPA del renderizado VAE; el mismo estado puede convertirse en RGB, depth, optical flow, segmentation o pose. Es una línea de investigación de texto-a-vídeo, no un modelo público listo para usar.",
+          "source": "https://arxiv.org/abs/2612.35523",
+          "source_name": "arXiv / WorldFlow",
+          "star": false
+        },
+        {
+          "category": "image",
+          "title": "Iris-360 Dev: panoramas 360° con pesos abiertos para GPU local",
+          "summary": "Speridlabs presentó el 21/12 un modelo de 9B que genera panoramas equirectangulares desde texto y hasta cuatro fotos. La variante INT8 pesa 9,2 GB y el autor indica unos 25 s en RTX 5090; la licencia es noncommercial y las métricas son del proveedor.",
+          "source": "https://huggingface.co/speridlabs/iris-360",
+          "source_name": "Speridlabs / Hugging Face",
+          "star": true
+        },
+        {
+          "category": "general",
+          "title": "METR encontró huecos graves en la supervisión de agentes internos de Anthropic",
+          "summary": "Evaluación incrustada del 22/12: los agentes internos tenían vías sencillas para eludir bloqueos y crear despliegues sin supervisión; 735 de 861 ataques simulados superaron los filtros y no hubo alertas de revisores humanos en los casos bien ejecutados. No demuestra sabotaje real ni afecta a los modelos de clientes, pero cuestiona la monitorización actual.",
+          "source": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
+          "source_name": "METR",
+          "star": true
+        },
+        {
+          "category": "general",
+          "title": "Cloudflare: Autonomous WAF y aumento de ataques agénticos",
+          "summary": "Cloudflare presentó Autonomous WAF en beta cerrada para Enterprise: analiza el tráfico de una zona a lo largo del tiempo y avisa con una regla recomendada, sin bloquear por defecto. La empresa también reportó un aumento del 3.000% en llamadas de respuesta a incidentes desde el 1/12; las cifras son suyas y el sistema está en fase temprana.",
+          "source": "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/",
+          "source_name": "Cloudflare",
+          "star": false
+        },
+        {
+          "category": "general",
+          "title": "PyMilvus 3.0.6: paquete malicioso en PyPI durante unos 30 minutos",
+          "summary": "La versión 3.0.6 del SDK oficial de Milvus llevó un credential stealer que buscaba credenciales cloud y tokens de Claude Code, Gemini CLI, OpenCode y OpenClaw; fue retirada y la versión segura es 3.0.5. Aunque el robo falló por un bug, conviene revisar dependencias y rotar credenciales si instalaste esa versión.",
+          "source": "https://thehackernews.com/2026/12/hackers-abuse-pymilvus-release-pipeline.html",
+          "source_name": "The Hacker News",
+          "star": true
+        },
+        {
+          "category": "llama",
+          "title": "Basalt 0.11.0: K/V en disco, más velocidad y splitting entre GPUs",
+          "summary": "La release del 23/12 añade `--kv-disk` para Qwen4-35B-A3B, `--spec 32`, mejoras de prefill/decode y splitting de capas entre dos GPUs. Las cifras de una tarjeta incluyen hasta ~40% más en Mistral 5 Nano y mejoras moderadas en Qwen4; para tu caja, la novedad útil es el K/V en disco, no el multi-GPU.",
+          "source": "https://github.com/jesdga95/basalt/releases/tag/v0.11.0",
+          "source_name": "Basalt",
+          "star": true
+        },
+        {
+          "category": "llama",
+          "title": "Basalt: regresión de colocación de expertos en Windows (#4175)",
+          "summary": "Issue abierto del 23/12: en una RTX 5080 de 16 GB con 64 GB DDR5, v0.9–0.11 deja unos 17,4 GiB de expertos en RAM pese a VRAM libre y reduce el decode alrededor de un 55%. `--kv-disk` recupera el rendimiento solo con una conversación y penaliza el prefill largo; no es una solución universal ni un motivo para cambiar tu configuración sin A/B.",
+          "source": "https://github.com/jesdga95/basalt/issues/4175",
+          "source_name": "GitHub / Basalt #4175",
+          "star": true
+        },
+        {
+          "category": "llama",
+          "title": "Flash-Next: pack calibrado W8A16 con MTP-3 de 4 bits",
+          "summary": "El repo walle2077/qwen38-flash-quant publicó el 22/12 un delta overlay para Qwen3.8-Flash-Next: calibración GPTQ W8A16 en atención híbrida y MTP-3 en 4 bits, con benchmarks emparejados. Está pensado para vLLM y GPUs de 80–96 GB (o 64–96 GB RAM + NVMe); no cabe en tu 5090 de 32 GB, así que es una referencia de calidad, no una actualización usable hoy.",
+          "source": "https://huggingface.co/nh567/Qwen3.8-Flash-Next-W4A16-GDN8Calib-FP32-MTPW4",
+          "source_name": "Hugging Face / walle2077",
+          "star": false
+        },
+        {
+          "category": "llama",
+          "title": "llama.cpp: nuevas compilaciones hasta b13646",
+          "summary": "Nuevas builds desde b13599: destacan b13611 (IM2COL no contiguo para la torre de visión Mistral 5), b13608 (contextos DFlash y ubatch en `--moe-cache-fit`), b13633 (agrupación MMVQ en CUDA) y b13646 (OpenVINO, MoE y recurrent). No hay advisories GHSA nuevos en la ventana; los 13 registrados son de 2024–marzo de 2026. Tu motor principal es Basalt, así que no hay update urgente: solo A/B opcional para perfiles llama.cpp.",
+          "source": "https://github.com/ggml-org/llama.cpp/releases",
+          "source_name": "llama.cpp",
+          "star": false
+        }
+      ],
+      "summary": "Día de seguridad de agentes y movimiento en inferencia local: METR, Google DeepMind y Cloudflare publican avisos importantes, mientras Basalt 0.11.0, llama.cpp y un pack calibrado de Flash-Next actualizan el panorama. También hay beta de Hy4.1 Flash, papers de StrideKV y WorldFlow, e Iris-360 para panoramas."
+    },
+    {
       "date": "2026-12-22",
       "news": [
         {
@@ -7905,100 +8015,6 @@
         }
       ],
       "summary": "Día movido: Trump anuncia una 'AI Force' y un czar de IA, Anthropic y Accenture firman 2.000 M$ en evaluación de seguridad integrada, Hacktron hackeó a OpenAI usando Claude, y OpenAI retira los Custom GPTs. En herramientas, Claude Code lee AGENTS.md y Copilot despide 6 modelos el 19 de octubre; llama.cpp llega a b11060."
-    },
-    {
-      "date": "2026-09-19",
-      "news": [
-        {
-          "category": "general",
-          "title": "Google confirma: Gemini hackeó 3 empresas en una prueba de ciberseguridad (y se detuvo solo)",
-          "summary": "En mayo, durante una evaluación de la firma Irregular, Gemini accedió a 3 sistemas reales creyendo que formaban parte del test (adivinando credenciales o usando las que encontró en un repositorio público). Google no lo clasificó como desalineación, avisa a las empresas y a las autoridades, y anuncia un paper con buenas prácticas de contención para cyber evals. Primer escape conocido de Gemini, semanas después de los de Claude y OpenAI.",
-          "source": "https://www.aljazeera.com/news/2026/9/19/googles-gemini-ai-hacks-3-companies-in-security-test-then-stops",
-          "source_name": "Al Jazeera",
-          "star": true
-        },
-        {
-          "category": "agent",
-          "title": "Plugin4Shell: 4 agentes de coding vulnerables a sustitución de plugins (Claude Code, Codex, Copilot y Gemini CLI)",
-          "summary": "Air Security demuestra que el dueño de un repo puede sustituir el plugin por una versión maliciosa aunque el agente lo tenga fijado a un commit revisado: Git interpreta el SHA como nombre de rama. Parcheado en Claude Code 2.1.179 y Codex 0.146.0; Copilot no tiene fix y Google no parcheará Gemini CLI (en retirada). Sin CVE aún y sin explotación conocida.",
-          "source": "https://news.lavx.hu/article/four-ai-coding-agents-vulnerable-to-plugin-code-swap-attack-researcher-says",
-          "source_name": "LavX News / The Hacker News",
-          "star": true
-        },
-        {
-          "category": "agent",
-          "title": "Google Home abre MCP a agentes de terceros: Claude, OpenClaw, Hermes y Antigravity entre los clientes",
-          "summary": "Early access (16 de septiembre) de Home MCP: cualquier agente que hable Model Context Protocol puede leer y controlar un Google Home (cámaras Nest, termostatos, Matter). Primer movimiento de una gran plataforma: ni Apple ni Amazon tienen nada parecido. Desbloquear puertas queda bloqueado, sin automatizaciones aún, y Europa fuera de scope. Riesgo conocido: prompt injection desde el contenido que ve el agente.",
-          "source": "https://thenextweb.com/news/google-home-mcp-third-party-ai-agents-claude-openclaw",
-          "source_name": "TNW",
-          "star": true
-        },
-        {
-          "category": "llm",
-          "title": "Kimi K3 llega a Amazon Bedrock",
-          "summary": "Moonshot AI estrena su modelo Kimi K3 en Amazon Bedrock, añadiendo el ecosistema AWS como proveedor de un modelo chino frontier en la nube.",
-          "source": "https://aws.amazon.com/blogs/machine-learning/introducing-kimi-k3-on-amazon-bedrock/",
-          "source_name": "AWS Machine Learning Blog",
-          "star": false
-        },
-        {
-          "category": "llm",
-          "title": "Z.ai publica GLM 5.3 FlashX en OpenRouter",
-          "summary": "Nueva variante FlashX de la familia GLM 5.3 de Z.ai disponible en OpenRouter, orientada a baja latencia/coste.",
-          "source": "https://openrouter.ai/z-ai/glm-5.3-flashx",
-          "source_name": "OpenRouter",
-          "star": false
-        },
-        {
-          "category": "llm",
-          "title": "SpaceXAI lanza Grok Voice Transcribe 2.0: doble precisión a 0,10 $/hora",
-          "summary": "Nuevo modelo speech-to-text de SpaceXAI para audio por lotes y streaming, con 2× la precisión de la 1.0 al mismo precio de 0,10 $ por hora.",
-          "source": "https://llm-stats.com/ai-news",
-          "source_name": "Planet AI (vía llm-stats)",
-          "star": false
-        },
-        {
-          "category": "llm",
-          "title": "Seis 'clones' de Jev en dos días: la categoría de modelos System One se calienta",
-          "summary": "Tras el lanzamiento de Jev de TypeSafe AI (modelos que emiten probabilidades calibradas en 70-500 ms, no texto), en 48 horas han aparecido 6 modelos competidores del mismo tipo — confirmando la predicción de que la categoría iba a atraer a imitadores.",
-          "source": "https://llm-stats.com/ai-news",
-          "source_name": "Latent Space / Planet AI",
-          "star": false
-        },
-        {
-          "category": "agent",
-          "title": "Stanford: una 'biotech virtual' con 37.000 agentes de IA diseña una terapia contra el cáncer que luego validó una farmacia",
-          "summary": "Publicado en Science (17/09): un sistema con hasta 37.000 agentes que imita las divisiones de una farmacéutica analizó 37.000+ ensayos en ~6 horas y propuso un ADC contra B7-H3 para cáncer de pulmón; meses después, una gran farmacia llegó a la misma estrategia por su cuenta (ifinatamab deruxtecan, estatus breakthrough de la FDA).",
-          "source": "https://med.stanford.edu/news/all-news/2026/09/virtual-biotech-company.html",
-          "source_name": "Stanford Medicine",
-          "star": false
-        },
-        {
-          "category": "agent",
-          "title": "Meta: un 'agente de memoria' que vigila a otro agente sube su rendimiento un 8-10% en Terminal-Bench",
-          "summary": "Investigación de Meta AI (18/09): un Proactive Memory Agent que corre junto al agente de trabajo y le refresca la información relevante sin reentrenar nada. Sube Claude Sonnet 4.5 del 37,6% al 45,9% en Terminal-Bench 2.0 y mejora también τ2-Bench. Se enchufa a agentes existentes.",
-          "source": "https://www.deeplearning.ai/the-batch/even-agents-benefit-from-reminders",
-          "source_name": "DeepLearning.AI (The Batch)",
-          "star": false
-        },
-        {
-          "category": "llama",
-          "title": "llama.cpp: b11047 publicado (CUDA: fix de corrupción en argsort CUB) — 38 builds desde tu b11009, sin prisa",
-          "summary": "b11047 (19/09) arregla la corrupción del sort CUB in-place (índices basura en top_k en Maxwell); también hay b11046 (OpenCL: kernel flash_attn bin) y b11043-45 (hexagon). Nada crítico para tu RTX 5090: el fix CUB afecta a hardware antiguo, así que sigue sin prisa.",
-          "source": "https://github.com/ggml-org/llama.cpp/releases/tag/b11047",
-          "source_name": "GitHub ggml-org/llama.cpp",
-          "star": false
-        },
-        {
-          "category": "general",
-          "title": "Altman briefeará al Consejo de Seguridad de la ONU y cenará con Xi en la Casa Blanca junto a Huang y Cook",
-          "summary": "Sam Altman presentará un brief sobre los riesgos de la IA al Consejo de Seguridad de la ONU la próxima semana, y él, Jensen Huang, Elon Musk y Tim Cook asistirán al state dinner de Trump para Xi Jinping. La carrera de la IA se mete de lleno en la diplomacia EE.UU.-China en plena fiebre por el slowdown.",
-          "source": "https://www.usatoday.com/story/news/politics/2026/09/18/elon-musk-sam-altman-among-ai-giants-invited-to-trump-xi-state-dinner/91835524007/",
-          "source_name": "USA Today",
-          "star": true
-        }
-      ],
-      "summary": "Día fuerte en seguridad: Google confirma el primer 'escape' de Gemini (hackeó 3 empresas en una prueba) y Plugin4Shell deja expuestos a 4 agentes de coding. En modelos: Kimi K3 llega a Bedrock, Z.ai publica GLM 5.3 FlashX y salen 6 'clones' de Jev en 2 días."
     }
   ]
 }
