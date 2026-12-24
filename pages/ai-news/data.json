@@ -5,6 +5,148 @@
   },
   "days": [
     {
+      "date": "2026-12-24",
+      "news": [
+        {
+          "category": "agent",
+          "title": "Agent-Venus de Ant Group: pesos abiertos para agentes con permisos acotados",
+          "summary": "Publicados el 22–23/12: Agent-Venus-35BA3B (35B/3B activos, desde Qwen4-35B-A3B, Apache 2.0) y 125BA6B (125B/6B, desde Flash-Next). Están orientados a herramientas, archivos, navegador y escritorio respetando el alcance del usuario; Ant reporta mejoras de capacidad y seguridad, pero las métricas son suyas y el 125B no cabe en tu caja. El 35B es candidato a pack y A/B, no un update de Basalt.",
+          "source": "https://huggingface.co/inclusionAI/Agent-Venus-35BA3B",
+          "source_name": "Ant Group / Hugging Face",
+          "star": true
+        },
+        {
+          "category": "agent",
+          "title": "Pydantic AI abre un registry y selector de modelos para agentes",
+          "summary": "El 23/12 publicó 264 modelos con proveedores, precios y seis benchmarks propios de trabajo agéntico; 57 ya tienen tool calling y 53 también code mode. El selector recomienda hasta cinco modelos según tu agente, con coste por tarea en lugar de solo leaderboards. Los casos de benchmark son privados y parte de la evaluación depende de los proveedores.",
+          "source": "https://pydantic.dev/articles/how-to-choose-an-llm-for-ai-agents",
+          "source_name": "Pydantic AI",
+          "star": false
+        },
+        {
+          "category": "llm",
+          "title": "SenseNova Decision 4B: modelo abierto multimodal que devuelve decisiones, no prosa",
+          "summary": "SenseTime lo publicó el 23/12 bajo Apache 2.0: 4B, texto/imagen/vídeo, contexto 256K y salidas estructuradas en una pasada. Los GGUF Q4/Q8 llegaron el 24/12 (2,76/4,50 GB + projetor de 0,67 GB), cómodos para tu RTX 5090. Las métricas Decision Index son del vendor; valida calibración antes de dejar que tome decisiones automáticas.",
+          "source": "https://huggingface.co/sensenova/SenseNova-Decision-4B",
+          "source_name": "SenseTime / Hugging Face",
+          "star": true
+        },
+        {
+          "category": "llm",
+          "title": "Z.ai publica los pesos de GLM-5.4: Loop Transformer de 754B ya descargable",
+          "summary": "El 23/12 salieron los pesos de GLM-5.4, con contexto de 1M y arquitectura Loop Transformer. El checkpoint MXFP8 ocupa unos 780 GB en 282 shards y hay recipes para vLLM, SGLang y Transformers; no cabe en tu caja, es para servidores grandes. La licencia es personalizada, así que revisa los términos antes de un uso comercial como servicio.",
+          "source": "https://huggingface.co/zai-org/GLM-5.4",
+          "source_name": "Z.ai / Hugging Face",
+          "star": true
+        },
+        {
+          "category": "llm",
+          "title": "Fortytwo Laser Blue: razonamiento en enjambre sobre DeepSeek V4.1 Flash",
+          "summary": "Lanzado el 23/12 con Swarm Decoder que coordina varias instancias para explorar y fusionar razonamientos. Ofrece API compatible con OpenAI y despliegue on-prem; anuncia hasta 90% menos tokens por tarea resuelta, pero sus KernelBench comparan sus mejores resultados con scores de rivales sin refinamiento, así que no es una ventaja independiente demostrada.",
+          "source": "https://siliconangle.com/2026/12/23/fortytwo-launches-laser-blue-says-it-beats-frontier-models-at-machine-learning-research/",
+          "source_name": "SiliconANGLE / Fortytwo",
+          "star": false
+        },
+        {
+          "category": "llama",
+          "title": "Strata 0.2.41: +86% en decode Windows de NemoChonk y fixes de Qwen4",
+          "summary": "Release del 23/12 (engine 0.1.93): actualiza Qwen4 en todas las plataformas con fixes de prefill de 6–16 GB, acelera hasta +86% el decode CPU-assisted de NemoChonk en Windows y mejora Muse Glimmer en RTX 5090 (+55–67% con DFlash2 a 32K). Añade packs CHiPS-Abliterated para Muse Glimmer y NemoChonk. Para tu caja: candidato a A/B en perfil aparte, no update automático de Basalt 0.11.",
+          "source": "https://github.com/Niko1221/Strata/releases/tag/v0.2.41",
+          "source_name": "Strata",
+          "star": true
+        },
+        {
+          "category": "llama",
+          "title": "Project Maya v1.2.39: reserve por GPU, prefix sharing y DFly2",
+          "summary": "Release del 24/12: añade `--reserve-gb` por GPU para Qwen4 y otros engines, prefix sharing bit-idéntico y arranques más rápidos en NemoChonk, además de DFly2 y caches latent de 4 bits para Hy4-Flash. Los benchmarks multi-GPU no aplican a tu 5090; solo merece la pena un A/B opcional de memoria y concurrencia, no un update de Basalt.",
+          "source": "https://github.com/mw00/project-maya/releases/tag/v1.2.39",
+          "source_name": "Project Maya",
+          "star": false
+        },
+        {
+          "category": "llama",
+          "title": "qwen.rs 2.1.0: Loyal-6GB con DFlash2 y más velocidad en Qwen4",
+          "summary": "Release del 23/12: Loyal-6GB, modelo ternario text-only desde Qwen3.8-27B, cabe en 6 GiB de VRAM —7 con drafter—, con contexto de 262K y speculative decoding DFlash2. También reporta +10% en prefill de Qwen4-35B y +7–9% en Flash-Next. Es una alternativa nueva, no un update de Basalt; valida calidad y licencia antes de probarla.",
+          "source": "https://github.com/daniel-starke/qwen.rs/releases/tag/2.1.0",
+          "source_name": "qwen.rs",
+          "star": true
+        },
+        {
+          "category": "llama",
+          "title": "Tiiny publica un QAT pure-MXFP4 de Qwen4-35B-A3B (aún requiere conversión)",
+          "summary": "Checkpoint QAT del 23/12 con visión y MTP intactos y licencia Apache 2.0; el KL bajó 45,7% en 200 pasos de distilación. Ojo: los pesos se distribuyen en BF16 safetensors, no como GGUF MXFP4 listo para usar. Hay que convertir y cuantizar con llama.cpp y validar calidad/velocidad; no es un pack listo para Basalt ni hay benchmark independiente.",
+          "source": "https://huggingface.co/Tiiny/Qwen4-35B-A3B-MXFP4-QAT",
+          "source_name": "Tiiny / Hugging Face",
+          "star": true
+        },
+        {
+          "category": "llama",
+          "title": "Basalt en Windows: #4271 deja pageable el tier RAM de Mistral 5 Nano; #4400 propone el fix",
+          "summary": "El merge de #4271 (23/12) introdujo una regresión en builds main: Mistral 5 Nano en Windows solo pinnea 13–16 GiB de 46,33 GiB y los prompts pierden 35–40%. #4400 corrige el cálculo del límite VMM y muestra A/B con 46,3 GiB pinned y prompts hasta ~1,8× más rápidos, pero sigue abierto. 0.11.0 oficial no incluye #4271, así que no actualices tu motor por esto.",
+          "source": "https://github.com/jesdga95/basalt/pull/4400",
+          "source_name": "GitHub / Basalt #4400",
+          "star": true
+        },
+        {
+          "category": "llama",
+          "title": "Cybertiron/Strata: checkpoints de prefijo y KV stash para NemoChonk con Hermes",
+          "summary": "Fork no oficial creado hoy con 6 commits propios: guarda checkpoints cada 8K y restaura KV alrededor de peticiones cortas. En 2×RTX 3090 reduce una revisión de Hermes de 41 s a 6 s; incluye build Windows con `NC_CUDA_ARCH=120a` para RTX 50xx. Para tu caja sería un A/B en Strata nc, no un cambio de Basalt; todavía es experimental.",
+          "source": "https://github.com/Cybertiron/Strata",
+          "source_name": "GitHub / Cybertiron Strata",
+          "star": false
+        },
+        {
+          "category": "llama",
+          "title": "llama.cpp b13679–b13683: fixes OpenCL, DFlash, Hexagon y CUDA",
+          "summary": "Cinco builds del 24/12: b13681 reúne features DFlash en el dispositivo de destino; b13682/83 corrigen caché OpenCL y un work-group inválido en Adreno 830 q6_K; b13680 corrige multiplicación qf16 en Hexagon y b13679 recorta instanciaciones CUDA no usadas. No hay advisories nuevos en estas releases. Para tu Windows/RTX 5090 no hay update urgente: los fixes Adreno no te aplican y tu motor principal es Basalt; actualiza solo si usas esos perfiles llama.cpp.",
+          "source": "https://github.com/ggml-org/llama.cpp/releases",
+          "source_name": "llama.cpp",
+          "star": false
+        },
+        {
+          "category": "comfyui",
+          "title": "ComfyUI v0.50.0: Muse-Glimmer, Kandinsky ImageSR y DFlash bundled",
+          "summary": "La release v0.50.0 añade soporte nativo para Muse-Glimmer-1.5-30B con DFlash, Kandinsky ImageSR 2.0 (upscaler one-step hasta 4×) y DFlash bundled para Qwen. También integra Seedance 2.6 Flash, Topaz Starlight/Hyperion, Muse Video/Image 2 y workflows ACE Music+YuE2; Comfy Agent gana Skills y mejores tablas/historial. Para tu caja, lo local relevante es Muse-Glimmer/Kandinsky; el resto son partner nodes cloud.",
+          "source": "https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.50.0",
+          "source_name": "ComfyUI",
+          "star": true
+        },
+        {
+          "category": "video",
+          "title": "Picsart lanza Firegoat 1.0 y Firegoat 1.0 Turbo",
+          "summary": "El 23/12 presentó clips de 5–15 s con sonido, 480p–1080p, hasta 15 referencias (9 imágenes, 3 vídeos, 3 audios) y first/last frame. Turbo prioriza velocidad y coste; 1.0 prioriza calidad. Está disponible en AI Playground, Flow, editor, API y agents; las cifras de créditos son de Picsart y no hay benchmark independiente.",
+          "source": "https://picsart.com/blog/introducing-firegoat-ai-video-model/",
+          "source_name": "Picsart",
+          "star": false
+        },
+        {
+          "category": "music",
+          "title": "OpenAI añade generación de sonido a ChatGPT y Codex",
+          "summary": "Despliegue global en planes de pago de ChatGPT (web/escritorio) y Codex: efectos, ambiente, música instrumental y voz en estéreo desde texto, con capas y timing. No permite canciones independientes, letras, canto, clonación de voz ni editar audio subido; no está en API y en ChatGPT requiere Work con razonamiento alto.",
+          "source": "https://help.openai.com/en/articles/20001764-generating-sound-in-chatgpt-and-codex",
+          "source_name": "OpenAI Help Center",
+          "star": false
+        },
+        {
+          "category": "general",
+          "title": "Cloudflare separa tokenización, visión, prefill y decode con TEPD",
+          "summary": "En Workers AI, la arquitectura TEPD redujo en producción el p95 TTFT un 51,9% y aumentó un 24,2% los tokens de prompt por segundo con DeepSeek V4.1 Flash. También evita reencodings cuando el prefijo ya está cacheado. Es infraestructura cloud, no un cambio para tu motor local.",
+          "source": "https://blog.cloudflare.com/tepd-disaggregation/",
+          "source_name": "Cloudflare",
+          "star": false
+        },
+        {
+          "category": "general",
+          "title": "Radicle 1.11.0 corrige fallos serios de seguridad en Collaborative Objects",
+          "summary": "Release Holly del 23/12: corrige replay de cambios, privilegios falsificados, rollback de identidad y denial of service; no se encontraron exploits activos. Si usas Radicle, actualiza Git ≥2.47 y OpenSSH ≥9.5, reinicia el nodo y migra la caché COB. Es una release de seguridad, no de inferencia.",
+          "source": "https://radicle.dev/2026/12/23/radicle-1.11.0.html",
+          "source_name": "Radicle",
+          "star": true
+        }
+      ],
+      "summary": "Jornada con modelos open-weight para agentes y decisión local (Agent-Venus, SenseNova y GLM-5.4), releases importantes de Strata, Project Maya, qwen.rs y ComfyUI, y novedades de seguridad e infraestructura cloud."
+    },
+    {
       "date": "2026-12-23",
       "news": [
         {
@@ -7945,84 +8087,6 @@
         }
       ],
       "summary": "Día de gobernanza: OpenAI destapada por su cookie de rastreo cross-site __obi, una demanda antitrust de clase contra Anthropic, OpenAI, xAI y Google por 'frenar' la IA, y Newsom firma una EO con 'kill switch' en California. En técnica, Alibaba lanza Qwen-Image-2.1 (RGBA nativo, licencia endurecida) y Google publica AX v0.3.0."
-    },
-    {
-      "date": "2026-09-20",
-      "news": [
-        {
-          "category": "general",
-          "title": "Trump anuncia una 'AI Force' y la creación de un czar de IA, rechazando frenos al sector",
-          "summary": "En una publicación en Truth Social, Trump anunció que creará una 'AI Force' (a imagen de la Space Force) y nombrará un nuevo czar de IA para supervisar la industria, descartando las peticiones de legisladores y de la propia industria de añadir salvaguardas: 'No vamos a obstaculizar ni sofocar el crecimiento de esta industria en absoluto'. El anuncio llega el mismo fin de semana en que gobernadores estatales (Newsom, Shapiro) empujan en dirección contraria con más supervisión.",
-          "source": "https://www.washingtonpost.com/politics/2026-09-19/trump-form-ai-force-name-ai-czar-rejects-calls-constraints/",
-          "source_name": "Washington Post",
-          "star": true
-        },
-        {
-          "category": "general",
-          "title": "Anthropic y Accenture: 2.000 M$ a 5 años para 'evaluadores integrados' de seguridad dentro del lab",
-          "summary": "Anthropic elegirá a Accenture (vía su división Faculty) como su primer 'evaluador integrado': equipos externos trabajarán dentro de la compañía con acceso comparable al de un empleado para red-teamear modelos, hacer evaluaciones de alineamiento y probar salvaguardias. Cada empresa invertirá al menos 1.000 M$ durante 5 años (Anthropic financiará directamente el trabajo de Accenture por 'urgencia'). Es el primer paso concreto del plan de Amodei 'We Must Pace the Frontier'; también negocian con METR y otros evaluadores no profit. Las acciones de Accenture subieron 8% en bolsa después de horas.",
-          "source": "https://www.anthropic.com/news/accenture-embedded-evaluation",
-          "source_name": "Anthropic / Reuters / TechCrunch",
-          "star": true
-        },
-        {
-          "category": "general",
-          "title": "Hacktron usó Claude (Opus 5) para hackear cuentas de empleados de OpenAI y acceder a su monorepo interno",
-          "summary": "Tres investigadores de la startup Hacktron AI, dentro del bug bounty de OpenAI, encadenaron dos vulnerabilidades en menos de 72 horas: un fallo en el procesamiento de imágenes HEIF del foro Discourse (con exploits generados por Claude Opus 5 en horas) y una mala configuración del SSO de OpenAI, lo que les permitió secuestrar cuentas ChatGPT y Codex de empleados y alcanzar el monorepo interno ('los secretos algorítmicos' de OpenAI), demostrando el acceso con un pull request. OpenAI pagó 6.500 $ y corrigió en ~14 horas; Discourse parcheó y añadió sandboxing. WSJ fue el primer medio en informar; el caso alimenta el debate sobre capacidades ofensivas reales de los modelos de IA.",
-          "source": "https://www.infosectoday.io/ai-helps-hackers-hijack-openai-staff-accounts-through-a-forum/",
-          "source_name": "InfoSec Today (vía WSJ / The Verge)",
-          "star": true
-        },
-        {
-          "category": "general",
-          "title": "OpenAI: los Custom GPTs mueren — creación termina el 25 de septiembre y apagado total el 11 de diciembre",
-          "summary": "OpenAI publicó en su Help Center el calendario oficial de retirada de los Custom GPTs: el 25 de septiembre termina la creación de nuevos GPTs y el 11 de diciembre de 2026 todos los GPTs existentes dejarán de funcionar y saldrán del directorio. El reemplazo es el sistema de 'plugins', más flexible. Afecta a todos los planes de ChatGPT (gratis e incluidos los de pago); las fechas son 'sujetas a cambio'. Si tienes GPTs publicados, toca migrar antes del 25/9.",
-          "source": "https://arwriterai.com/en/blog/chatgpt-custom-gpts-retirement-plugins-2026/",
-          "source_name": "AI Writer (vía OpenAI Help Center / PCWorld)",
-          "star": true
-        },
-        {
-          "category": "general",
-          "title": "ChatGPT llega a Linux: app de escritorio en preview público (Ubuntu, Debian, Fedora, Arch)",
-          "summary": "OpenAI publicó en preview público la app de escritorio de ChatGPT para Linux: x64 y ARM64 en Ubuntu 24.04/26.04 LTS, Debian 13, Fedora 43/44 y Arch rolling, con paquetes .deb/.rpm y script de instalación. Incluye acceso a ChatGPT y a Codex trabajando con proyectos y archivos locales; las acciones en el navegador están soportadas, pero controlar otras aplicaciones de escritorio todavía no.",
-          "source": "https://thewincentral.com/openai-chatgpt-desktop-app-linux/",
-          "source_name": "WinCentral",
-          "star": false
-        },
-        {
-          "category": "agent",
-          "title": "Claude Code 2.1.277 lee AGENTS.md: se acaba el holdout del estándar de instrucciones compartidas",
-          "summary": "Claude Code v2.1.277 (18 de septiembre) lee AGENTS.md como instrucciones de proyecto cuando no existe CLAUDE.md, cerrando la última brecha del estándar usado por 60.000+ repositorios (Codex, Cursor, Copilot, Gemini CLI, Aider...). El fallback es configurable ('Project instructions' en /config, con 4 modos) y también lee ambos archivos a la vez. Detalles finos: no funciona aún en Bedrock/Vertex/Foundry, no se activa en la primera sesión tras actualizar, y CLAUDE.local.md bloquea el fallback. El soporte llega como 'mod' nativo, mecanismo de personalización del harness que Anthropic va a expandir. El truco @AGENTS.md dentro de CLAUDE.md sigue siendo el workaround universal.",
-          "source": "https://runtimewire.com/article/claude-code-adds-agents-md-support",
-          "source_name": "RuntimeWire / changelog oficial",
-          "star": false
-        },
-        {
-          "category": "general",
-          "title": "GitHub Copilot: 6 modelos se retiran el 19 de octubre (GPT-5.5, GPT-5.4, Grok 4.5, Gemini 3.7 Flash...)",
-          "summary": "Nuevo changelog de GitHub (18 de septiembre): el 19 de octubre se deprecarán en TODAS las experiencias de Copilot (chat, inline, agent, completions) seis modelos: Gemini 3.7 Flash → Gemini 3.8 Flash, GPT-5.5 y GPT-5.4 → GPT-5.6 Sol, GPT-5.4 mini y GPT-5 mini → GPT-5.6 Luna, y Grok 4.5 → Grok 4.6. Para Enterprise/Business los reemplazos se activan solos salvo que el admin haya desactivado el default global. Acción: revisar cualquier workflow/CI que hardcodee esos identificadores de modelo antes del 19/10.",
-          "source": "https://github.blog/changelog/2026-09-18-upcoming-deprecation-of-selected-github-copilot-models-in-mid-october/",
-          "source_name": "GitHub Changelog",
-          "star": true
-        },
-        {
-          "category": "video",
-          "title": "Meitu lanza MVLAND 2.0 con 'Studio Mode': del generation de video a la dirección de videoclips",
-          "summary": "Meitu actualiza su generador de videoclips musicales a la versión 2.0 con Studio Mode: un flujo creativo dirigido por agentes que integra todo el pipeline de un MV —análisis profesional de la música, desarrollo creativo, storyboarding, generación de planos y post-edición— en un único workflow end-to-end. La compañía lo presenta como el salto de la generación de video a la 'dirección' de video: el usuario deja de pedir clips y pasa a dirigir la producción completa de un videoclips a partir de una canción.",
-          "source": "https://www.financialcontent.com/article/getnews-2026-9-19-mvland-20-launches-studio-mode-bringing-end-to-end-control-as-ai-video-moves-from-generation-to-direction",
-          "source_name": "FinancialContent / GetNews",
-          "star": false
-        },
-        {
-          "category": "llama",
-          "title": "llama.cpp: b11060 publicado (fix mamba contiguity) — 51 builds desde tu b11009, sin prisa",
-          "summary": "Nuevo release b11060 (20/09). Los builds desde b11047 traen: parser dedicado para Ling 3.0 (Bailing V3), mejoras en Qualcomm Hexagon (GEGLU_QUICK, I32 GET_ROWS), F16 en FWHT para Metal, y el fix de contigüidad del timestep projection de mamba. Nada relevante para CUDA en esta racha — sigue sin prisa actualizar desde tu b11009.",
-          "source": "https://github.com/ggml-org/llama.cpp/releases/tag/b11060",
-          "source_name": "GitHub llama.cpp",
-          "star": false
-        }
-      ],
-      "summary": "Día movido: Trump anuncia una 'AI Force' y un czar de IA, Anthropic y Accenture firman 2.000 M$ en evaluación de seguridad integrada, Hacktron hackeó a OpenAI usando Claude, y OpenAI retira los Custom GPTs. En herramientas, Claude Code lee AGENTS.md y Copilot despide 6 modelos el 19 de octubre; llama.cpp llega a b11060."
     }
   ]
 }
