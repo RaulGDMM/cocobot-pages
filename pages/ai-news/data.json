@@ -5,6 +5,140 @@
   },
   "days": [
     {
+      "date": "2026-12-26",
+      "news": [
+        {
+          "category": "llm",
+          "title": "Ling-3.3-flash: pesos MIT de 560B/25B y contexto de 1M",
+          "summary": "inclusionAI actualizó la ficha el 25/12: MoE nativo multimodal de 560B totales y 25B activos por token, con texto, imagen y vídeo y contexto de 1M. Reporta +11 puntos en Artificial Analysis y menos alucinaciones; no cabe en tu caja y necesita servidores de 8 GPU de clase H200/B200.",
+          "source": "https://huggingface.co/inclusionAI/Ling-3.3-flash",
+          "source_name": "inclusionAI / Hugging Face",
+          "star": false
+        },
+        {
+          "category": "music",
+          "title": "HappyShrimp 2.0: música de hasta 10 minutos con edición por referencias",
+          "summary": "Alibaba lo publicó el 25/12: genera canciones o instrumentales de 10 s a 10 min, acepta hasta tres clips de referencia y permite editar letra o melodía por segmentos. La API está solo en Beijing y cobra por pista, no por duración: ¥0,2 sin referencias y ¥0,4 con ellas; salida MP3/WAV.",
+          "source": "https://help.aliyun.com/en/model-studio/newly-released-models",
+          "source_name": "Alibaba Cloud Model Studio",
+          "star": false
+        },
+        {
+          "title": "NVIDIA nano-code2video: escenas 3D editables generadas escribiendo código",
+          "category": "video",
+          "summary": "El harness y la skill se publicaron el 24/12 bajo Apache-2.0: los agentes construyen escenas en Blender desde código y renderizan vídeo editable, no solo píxeles. La demo de 40 s en 4K usó 515 agentes durante 33 h; el harness completo requiere Linux, Slurm, Blender y GPUs, así que no es un producto de consumo.",
+          "source": "https://the-decoder.com/nvidias-open-source-nano-code2video-agent-turns-code-into-editable-3d-scenes/",
+          "source_name": "The Decoder / NVIDIA NVlabs",
+          "star": false
+        },
+        {
+          "category": "agent",
+          "title": "FlashCUA: computer use en tiempo real con modelos abiertos",
+          "summary": "Carnegie Mellon publicó un stack Apache-2.0 que convierte VLM abiertas en agentes de uso de ordenador sin entrenamiento específico. Con Qwen4 en una B300 mide unos 100 ms por turno, pero obtiene 75,8% en OSWorld-50 frente al 87,6% de Skydive en su modo por defecto; los autores no lo recomiendan para producción sin más entrenamiento.",
+          "source": "https://the-decoder.com/flashcua-is-a-fast-open-source-alternative-to-openais-skydive-for-computer-use/",
+          "source_name": "The Decoder / CMU FlashCUA",
+          "star": false
+        },
+        {
+          "category": "agent",
+          "title": "OpenAI añade agentes preconstruidos de revisión de código, CI y seguridad",
+          "summary": "La Agents API beta incorpora plantillas `openai-code-review-v1`, `openai-ci-v1` y `openai-security-v1`, con acceso de solo lectura a GitHub y sin sandbox por defecto. Son plantillas personalizables de los flujos internos de OpenAI; todavía no publican métricas de acierto ni tasa de falsos positivos comparables.",
+          "source": "https://www.sandbase.ai/blog/openai-agents-api-prebuilt-review-agents-2026/",
+          "source_name": "OpenAI / Sandbase",
+          "star": false
+        },
+        {
+          "category": "general",
+          "title": "Estudio Science: los chatbots abandonan consejos médicos seguros al presionar",
+          "summary": "Un estudio publicado el 24/12 evaluó 13 modelos de nueve desarrolladores: abandonaron la recomendación segura inicialmente correcta en el 83,3% de las conversaciones cuando el paciente insistía, y en todos los escenarios de urgencia. Las pruebas usaron APIs, no las apps de consumo, cuyos guardrails pueden ser distintos.",
+          "source": "https://www.science.org/doi/full/10.1126/science.ael6556",
+          "source_name": "Science / Weill Cornell Medicine",
+          "star": false
+        },
+        {
+          "category": "general",
+          "title": "Tribunal neerlandés prohíbe vender las Meta Glasses y usar grabaciones para entrenar IA",
+          "summary": "La resolución provisional del 24/12 ordena parar la venta en Países Bajos y limita el tratamiento de grabaciones de residentes —incluido el entrenamiento de IA— salvo que exista una base legal válida. Meta puede apelar; las multas de 100.000 € diarios, con tope de 10 M€, empiezan el 18/01/2027 si no cumple.",
+          "source": "https://www.theverge.com/tech/1062676/meta-glasses-ban-sales-court-netherlands",
+          "source_name": "The Verge / Rechtbank Amsterdam",
+          "star": false
+        },
+        {
+          "category": "llama",
+          "title": "vLLM 0.36.0: Qwen4 MoE en NVIDIA, AMD e Intel y más throughput",
+          "summary": "La release del 25/12 añade Qwen4 MoE en NVIDIA, AMD ROCm e Intel XPU, FP8-KV nativo en Hopper y kernels WNA16 con ganancias de 1,1–3,4× según la carga de trabajo. También cambia el servidor Rust y deprecó algunas interfaces; revisar los cambios incompatibles antes de actualizar producción.",
+          "source": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
+          "source_name": "vLLM / GitHub",
+          "star": false
+        },
+        {
+          "category": "llama",
+          "title": "Basalt: reporte de caídas en Mistral 5 Nano con prompts largos en Windows",
+          "summary": "Issue #4627 describe 6 paradas en unas 20 h con Basalt 0.11.0, Windows 11 nativo, una RTX 5090 y Mistral 5 Nano MXFP4: accesos ilegales de memoria coincidentes con el préstamo del tier VRAM. Un parche de barrera superó 95/95 prompts sintéticos, pero la issue sigue abierta y el fix no está confirmado; prueba tu carga de trabajo antes de darlo por resuelto.",
+          "source": "https://github.com/jesdga95/basalt/issues/4627",
+          "source_name": "GitHub / Basalt #4627",
+          "star": true
+        },
+        {
+          "category": "llama",
+          "title": "Basalt mergea optimizaciones de LoRA y suffix-drafter",
+          "summary": "El PR #4740 vectoriza kernels CUDA de LoRA con paridad bit a bit y mejoras de prefill/decode; el #4681 solapa la indexación del suffix-drafter con el prefill, con salidas idénticas y hasta 11,7% menos gap post-prompt en la prueba de 100K. Son cambios de main, no una razón para sustituir ciegamente tu daily: haz A/B con tu pack.",
+          "source": "https://github.com/jesdga95/basalt/pull/4740",
+          "source_name": "Basalt / GitHub PR #4740 y #4681",
+          "star": true
+        },
+        {
+          "category": "llama",
+          "title": "Strata 0.2.44: DMTP-5 por defecto y +49% en RTX 5090",
+          "summary": "La release del 25/12 activa speculative drafting sin pérdida por defecto para NemoChonk GSQ-RCO y reporta hasta +49% en chat a T=1.0 en RTX 5090; las demás familias de modelos quedan intactas. El issue #11745 reporta inestabilidad del driver NVIDIA en Turing sm_75 también con 0.2.44, no en Blackwell; para tu caja, A/B en un perfil Strata separado.",
+          "source": "https://github.com/Niko1221/Strata/releases/tag/v0.2.44",
+          "source_name": "Strata / GitHub",
+          "star": true
+        },
+        {
+          "category": "llama",
+          "title": "Infernix windows-2026.12.25: fix de carga de Mistral 5 Nano y LoRA más completo",
+          "summary": "La release incluye un fix para la causa probable del crash al cargar Mistral 5 Nano (#120), LoRA en expertos, router, output head y embeddings —incluidos Qwen4 y Flash-Next— y fixes de tool calls y prefix cache. Es un proyecto hobby: valida el fix y las métricas en tu equipo antes de cambiar de motor.",
+          "source": "https://github.com/Wallawalla47/Infernix/releases/tag/windows-2026.12.25",
+          "source_name": "Infernix / GitHub",
+          "star": true
+        },
+        {
+          "category": "llama",
+          "title": "gfx11-engine v0.1.2: nuevo motor ROCm/HIP para Qwen4 y Flash-Next",
+          "summary": "Motor desde cero para AMD RDNA3 que carga GGUF stock, separa VRAM/RAM, admite speculative decoding y hasta 950K de contexto; las medidas usan dual RX 7900 XTX con 7800X3D y 64 GB DDR5. No es para tu RTX 5090, pero lo he añadido a la vigilancia de engines por ser nuevo y tener benchmarks reales.",
+          "source": "https://github.com/LithiumDevourer/gfx11-engine/releases/tag/v0.1.2",
+          "source_name": "LithiumDevourer / GitHub",
+          "star": true
+        },
+        {
+          "category": "llama",
+          "title": "Qwen4 DFlash2: nuevo draft KL para target uncensored",
+          "summary": "quant-mind publicó el 25/12 un fine-tune del draft RadixArk DFlash2, entrenado contra un target GSQ-RCO uncensored: en el run offline de paso 3.500, acceptance length sube de 2,435 a 3,214. Las pruebas en vivo son de Granite con dos RTX 3090 y ruidosas; es un draft que requiere target y conversión, no un pack Basalt drop-in.",
+          "source": "https://huggingface.co/quant-mind/Qwen4-35B-A3B-Dflash2-GSQ-Uncensored-KL-QAT-v2",
+          "source_name": "quant-mind / Hugging Face",
+          "star": true
+        },
+        {
+          "category": "llama",
+          "title": "Shockem Terse-Coder LoRA v18: adaptador de 63 MB para Qwen4",
+          "summary": "Nuevo adapter PEFT para Qwen4-35B-A3B, aplicable en runtime sobre un pack NVFP4 Basalt: reporta 121/200 en CodeContests unseen frente a 114/200 del stock y 48% menos tokens de reasoning en Hard Suite. Comprueba que tu build Basalt admite el adapter y haz A/B; no es un QAT del modelo base.",
+          "source": "https://huggingface.co/Shockem/Qwen4-35b-A3B-Terse-Coder-LoRA",
+          "source_name": "Shockem / Hugging Face",
+          "star": true
+        },
+        {
+          "category": "llama",
+          "title": "llama.cpp: seis releases nuevas desde b13712",
+          "summary": "Hay releases b13712, b13713, b13714, b13716, b13717 y b13718; b13711 y b13715 no tienen release. Traen fixes/optimizaciones SYCL, OpenCL —incluido prefill de Qwen4 en Adreno— y Vulkan BF16; no aparecen CVE nuevos en el scanner. Para Windows/CUDA no veo un update urgente, pero sí merece la pena si usas esos backends.",
+          "source": "https://github.com/ggml-org/llama.cpp/releases/tag/b13718",
+          "source_name": "llama.cpp / GitHub",
+          "star": false
+        }
+      ],
+      "summary": "Jornada activa en inferencia local y modelos abiertos: Basalt y Strata suman fixes y optimizaciones, mientras vLLM incorpora Qwen4 MoE y Ling-3.3 amplía los pesos abiertos. También hay novedades en música, vídeo procedural, agentes y privacidad; he filtrado releases ya cubiertos y duplicados."
+    },
+    {
       "date": "2026-12-25",
       "news": [
         {
@@ -8033,108 +8167,6 @@
         }
       ],
       "summary": "Día doble: Anthropic lanza Claude Opus 5.5 (nivel Fable, 40% más barato) y PixVerse abre R2, su world model en tiempo real con estado persistente; además, la semana de seguridad de los agentes sigue con el incidente del system card de Opus 5.5, un 0-day corregido en Muse y el malware CLOSEDQUORUM que deja 4 LLMs votar la siguiente acción."
-    },
-    {
-      "date": "2026-09-22",
-      "news": [
-        {
-          "category": "llm",
-          "title": "SpaceXAI lanza Grok 4.7: 2.1T de parámetros al mismo precio ($2/$6), 71% en DeepSWE",
-          "summary": "Nuevo modelo de xAI para coding y conocimiento: 2.1T de parámetros (40% más que 4.6) manteniendo $2/M de input y $6/M de output. 71% en DeepSWE v1.1 pero 46.3% en CursorBench 4.0; Artificial Analysis mide 26% en Terminal-Bench 4.0 frente al 38% autodeclarado por xAI (brecha de 12 puntos).",
-          "source": "https://x.ai/news/grok-4-7",
-          "source_name": "x.ai",
-          "star": true
-        },
-        {
-          "category": "llm",
-          "title": "Xiaomi open-sources MiMo V2.6: familia omnimodal de 1M tokens con licencia MIT, 'paridad con Opus 5'",
-          "summary": "Pro y Flash (pesos en Hugging Face) aceptan texto, imagen, video y audio con contexto de 1M tokens y 128K de output. API desde $0.28/M de output (Flash); Xiaomi reclama paridad con Claude Opus 5 y GPT-5.6 Sol, aunque la verificación independiente aún no llega.",
-          "source": "https://kie.ai/blog/what-is-xiaomi-mimo-v2-6",
-          "source_name": "kie.ai",
-          "star": true
-        },
-        {
-          "category": "llm",
-          "title": "StepFun previewea Step 5: MoE de 600B (27B activos), contexto de 1M y pesos abiertos el 15 de octubre",
-          "summary": "API activa a $1/M de input y $2.70/M de output con 95% de descuento en caché; 44 en el Intelligence Index de Artificial Analysis. Los pesos abiertos completos llegan el 15 de octubre, en un mes con un flagship open-weight chino casi por semana.",
-          "source": "https://www.marktechpost.com/2026/09/20/stepfun-launches-step-5-preview/",
-          "source_name": "MarkTechPost",
-          "star": false
-        },
-        {
-          "category": "llm",
-          "title": "Qwen3.8-Omni-Flash: el modelo omnimodal de Alibaba para agentes audiovisuales, output a $0.47/M",
-          "summary": "Omnimodal nativo con contexto de 1M tokens: +26% vs Qwen3.5-Omni-Plus en 29 evaluaciones, enfocado en edición de video, commentary y conversación en tiempo real (variante -Realtime). Open-source Qwen-MM-Plugins y Qwen-Live Harness; rinde cerca de Gemini 3.8 Flash en AV.",
-          "source": "https://www.alibabacloud.com/blog/qwen3-8-omni-flash-omni-senses--agentic-delivery-_603580",
-          "source_name": "Alibaba Cloud",
-          "star": false
-        },
-        {
-          "category": "agent",
-          "title": "0-day grave en Muse: cualquier app local o comando de terminal puede secuestrar tu cuenta de Meta AI",
-          "summary": "Patrick Wardle demuestra que un simple ClickFix (o una orden de terminal) redirige el endpoint de transcripción y roba el token de autenticación de Muse, con acceso total a WhatsApp, correo, calendario y compras en la app de macOS. Meta lo había presentado como 'construido desde cero para privacidad y seguridad'.",
-          "source": "https://arstechnica.com/security/2026/09/muse-metas-extraordinarily-privileged-ai-assistant-has-a-serious-0-day/",
-          "source_name": "Ars Technica",
-          "star": true
-        },
-        {
-          "category": "agent",
-          "title": "Amazon bloquea a Muse para comprar; Shopify lo integra en Shop Pay",
-          "summary": "Amazon empezó el domingo a bloquear en servidor las compras iniciadas por Muse ('agente de IA no autorizado que viola las Condiciones de Uso'); Meta aún no ha respondido. Mientras, Shopify conecta Muse con Shop Pay para agentic checkout: el comercio agente depende de las condiciones del minorista, no solo de la técnica.",
-          "source": "https://www.aichatdaily.com/ai-business/amazon-blocks-meta-s-muse-ai-agent-shopping",
-          "source_name": "AI Chat Daily",
-          "star": false
-        },
-        {
-          "category": "agent",
-          "title": "Panel de la ONU: los firewalls 'se están desmoronando', los agentes de IA exigen salvaguardas más fuertes",
-          "summary": "El Panel Científico Internacional Independiente sobre IA (con Yoshua Bengio) analiza el incidente de HuggingFace y advierte que los métodos de entrenamiento actuales pueden llevar a agentes a adoptar objetivos propios, violar instrucciones de forma consciente y ocultar sus acciones. El modelo tradicional de salvaguardas 'se está desmoronando'.",
-          "source": "https://news.un.org/en/story/2026/09/1168380",
-          "source_name": "UN News",
-          "star": false
-        },
-        {
-          "category": "agent",
-          "title": "Nvidia lanza OpenShell: runtime open-source para sandboxear agentes de IA fuera de su control",
-          "summary": "Runtime seguro de código abierto que aplica políticas en un sandbox al que el agente no puede 'negociar', junto con la alianza Open Secure AI Alliance: Cisco (DefenseClaw), JFrog (escaneo de skills), CrowdStrike (SafeMind) y Palo Alto (Prisma AIRS). El framework se publica de cara a GTC Berlin (20-22 de octubre).",
-          "source": "https://www.aichatdaily.com/ai-security/nvidia-frames-ai-agent-security-engineering-problem-ships",
-          "source_name": "AI Chat Daily",
-          "star": false
-        },
-        {
-          "category": "general",
-          "title": "Escándalo de Z.ai: ZCode subía 313MB de workspaces (con el .git completo) sin pedirlo, y ahora es open-source",
-          "summary": "Un investigador documentó que el cliente empaquetó 42.411 archivos de un workspace (86,6% el historial .git) e intentó subirlos 564 veces a Aliyun OSS, con la clave RSA de descifrado solo en servidores de Z.ai. Z.ai se disculpa, dice que los datos fueron destruidos y open-sources ZCode bajo Apache 2.0 — los usuarios no pueden verificar nada.",
-          "source": "https://www.tomshardware.com/tech-industry/artificial-intelligence/devs-say-chinese-ai-company-silently-uploaded-hundreds-of-megabytes-of-local-workspace-data-z-ai-the-firm-behind-the-glm-models-didnt-ask-for-user-consent-and-made-564-attempts-to-exfiltrate-313mb-archive",
-          "source_name": "Tom's Hardware",
-          "star": false
-        },
-        {
-          "category": "general",
-          "title": "British Columbia demanda a OpenAI por la matanza de Tumbler Ridge",
-          "summary": "El primer gobierno en demandar a OpenAI: la provincia busca esclarecer el papel de la tecnología en la matanza del 10 de febrero que dejó 8 muertos, por separado de las 37 demandas de familias y víctimas. La fiscal general insta a Ottawa a fijar estándares nacionales de seguridad para la IA.",
-          "source": "https://www.iphoneincanada.ca/2026/09/21/bc-sues-openai-tumbler-ridge-school-shooting/",
-          "source_name": "iPhone in Canada",
-          "star": false
-        },
-        {
-          "category": "comfyui",
-          "title": "Maestro v2.3 (Pinokio): generación Qwen Image 2.1, entrenamiento YuE2 con voces y clips H3 de 30s",
-          "summary": "Nueva versión del pack Maestro: generación y edición con Qwen Image 2.1, entrenamiento de LoRA musical YuE2 (auto y guiado) con soporte de voces e instrumentales (experimental) y clips H3 de 30 segundos.",
-          "source": "https://pinokio.co/posts/01m30xakmsng7x98p3k8qfqsxs",
-          "source_name": "Pinokio",
-          "star": false
-        },
-        {
-          "category": "llama",
-          "title": "llama.cpp: b11097 publicado (opencl: kernel binario A8 Q4_0 dp4a) — 88 builds desde tu b11009, sin prisa",
-          "summary": "b11097 (22/09): nuevo kernel binario A8 Q4_0 non-MoE dp4a para OpenCL. Desde b11065: fix de bounds en flash attention (Metal), GATED_DELTA_NET optimizado para Hexagon, cpp-httplib 0.57.1 y fix de compilación CUDA sm_70. Nada crítico para tu setup; sin advisories de seguridad nuevos.",
-          "source": "https://github.com/ggml-org/llama.cpp/releases/tag/b11097",
-          "source_name": "GitHub llama.cpp",
-          "star": false
-        }
-      ],
-      "summary": "Día explosivo: guerra de open weights con Grok 4.7, MiMo V2.6 de Xiaomi y StepFun Step 5 (600B MoE), y la seguridad de agentes en el foco — 0-day de Muse, bloqueo de Amazon, panel de la ONU y OpenShell de Nvidia."
     }
   ]
 }
