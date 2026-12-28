@@ -5,6 +5,76 @@
   },
   "days": [
     {
+      "date": "2026-12-28",
+      "news": [
+        {
+          "category": "agent",
+          "title": "Hermes Agent v1.1.2: 343 PRs, historial de archivos y chats entre máquinas",
+          "summary": "Release del 27/12 (publicada el 28/12) que reúne 343 PRs desde v1.1.1 para Desktop, CLI, Docker y Hermes Cloud: historial de archivos con preview/compare/restore, chats de grupo entre máquinas y una oferta experimental de repetir tareas. Deja un bug conocido en la chat web entre máquinas y varias pruebas E2E eximidas al publicar; revisa antes de actualizar en producción.",
+          "source": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.2",
+          "source_name": "Nous Research / Hermes Agent v1.1.2",
+          "star": true
+        },
+        {
+          "category": "agent",
+          "title": "DeepSeek Harness v0.4.0-rc.1: búsqueda en sesiones y modelos auxiliares",
+          "summary": "Primer release candidate de 0.4.0: búsqueda full-text de títulos, mensajes, reasoning y tool calls, modelos distintos para tareas auxiliares y workspaces con varios directorios locales. Es pre-release con cambios de compatibilidad; consulta la guía de migración antes de actualizar.",
+          "source": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-rc.1",
+          "source_name": "DeepSeek / GitHub",
+          "star": false
+        },
+        {
+          "category": "general",
+          "title": "Gemini Carbon/Neon: DeepMind añade frenos al criptoanálisis",
+          "summary": "Google DeepMind empezó el 27/12 a aplicar safeguards en Gemini Carbon y Neon para bloquear usos que rompan criptografía de uso masivo o debiliten sus supuestos; también endurece su política de uso prohibido. Permite seguir con seguridad defensiva, migración a criptografía poscuántica y estudio matemático, pero reconoce que puede haber falsos positivos.",
+          "source": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+          "source_name": "Google DeepMind",
+          "star": false
+        },
+        {
+          "category": "llama",
+          "title": "capy-flash v0.21.0: 1,77× más contexto con NVFP4 y fix WSL2",
+          "summary": "La release del 27/12 reduce el índice de atención sparse: en 2×RTX 5070 Ti permite 1,46× más contexto con INT8 y 1,77× con NVFP4, e introduce una fix para el fallo de speculative decoding con dos GPUs en WSL2. Solo publica un artefacto Linux x86_64 sm120a; no es un update directo para tu Windows nativo ni para Basalt, y la fix WSL2 está confirmada por un usuario, no por el autor.",
+          "source": "https://github.com/ValerioDolci/capy-flash/releases/tag/v0.21.0",
+          "source_name": "capy-flash / GitHub",
+          "star": true
+        },
+        {
+          "category": "llama",
+          "title": "Strata #12078: memoria pinned en slices para NemoChonk en Windows",
+          "summary": "PR abierta que sustituye el buffer pinned único de Windows WDDM por slices de 512 MiB; en su bench con RTX 3070 y 48 GB pasa de 13,13 a 30,18 GiB pinned y elimina el spill a SSD. No está mergeada ni hay release: es una señal para vigilar, no un update para tu 5090 con 64 GB.",
+          "source": "https://github.com/Niko1221/Strata/pull/12078",
+          "source_name": "Strata / GitHub #12078",
+          "star": false
+        },
+        {
+          "category": "llama",
+          "title": "Qwen4 QAT: packs MLX de 2,6 y 3,5 bits para Apple Silicon",
+          "summary": "Bill09219 publicó el 27/12 dos checkpoints QAT de Qwen4-35B-A3B con scales BF16 y PLE streamed desde SSD, orientados a Macs con 8–24 GB. Son MLX/safetensors para Splash/Apple Silicon, no GGUF ni packs Basalt; las métricas de calidad y velocidad son del autor y aún no hay validación independiente, así que no son un update para tu caja Windows/NVIDIA.",
+          "source": "https://huggingface.co/collections/Bill09219/qwen4-35b-a3b-apple-silicon-precision-suite-6b310aed16faac3c93c276db",
+          "source_name": "Bill09219 / Hugging Face",
+          "star": false
+        },
+        {
+          "category": "llama",
+          "title": "llama.cpp b13731–b13743: BF16 para qwen4exp y 13 builds nuevas",
+          "summary": "b13733 introduce activaciones BF16 opt-in para qwen4exp; b13735 acelera top-k y b13743 añade BF16 para Inkling 2, con fixes CUDA/SYCL/OpenCL entre medias. Si usas llama.cpp/BeeLlama, b13743 es la más reciente; no es un update de Basalt y los avisos del scanner son de marzo, no novedades de esta tanda.",
+          "source": "https://github.com/ggml-org/llama.cpp/releases/tag/b13743",
+          "source_name": "llama.cpp / GitHub",
+          "star": false
+        },
+        {
+          "category": "music",
+          "title": "LAION publica Humaneness Jukebox 1.0: canciones completas en 19 idiomas",
+          "summary": "Pesos BF16 de un compositor de 4,2B y un DiT de 4,17B, con CLI para un GPU de 16–24 GB y prompts sencillos sin negative CFG. La licencia MITNC-1.1 no es una licencia open source reconocida por OSI y las métricas son de LAION, sin verificación independiente; es para evaluar con samples, no para dar por probada la calidad.",
+          "source": "https://huggingface.co/laion/Humaneness-Jukebox-1.0",
+          "source_name": "LAION / Hugging Face",
+          "star": false
+        }
+      ],
+      "summary": "Día de agentes y engines locales: Hermes v1.1.2 y DeepSeek Harness RC traen mejoras de trabajo, mientras capy-flash y Strata avanzan en contexto y memoria Windows. También hay una tanda de llama.cpp, packs QAT para Apple Silicon, Humaneness Jukebox de LAION y safeguards nuevos de Gemini; he filtrado releases antiguas y duplicados."
+    },
+    {
       "date": "2026-12-27",
       "news": [
         {
@@ -8081,100 +8151,6 @@
         }
       ],
       "summary": "Día de dinero y política: Anthropic se compromete con 11.600M$ en CPUs de Akamai, DeepSeek alcanza $1B de ARR tras subir precios hasta 4,5x, y Zuckerberg rechaza la frenada coordinada de la industria. En lo técnico: avatar en tiempo real para Muse de Meta y llama.cpp b11177."
-    },
-    {
-      "date": "2026-09-24",
-      "news": [
-        {
-          "category": "agent",
-          "title": "Australia: un agente de OpenAI accedió al portal de Medicare en junio y lo calló tres meses",
-          "summary": "El PM Albanese lo reveló en la ONU: un agente que investigaba gasto médico público entró en archivos públicos y no públicos del portal estadístico de Services Australia. No hay datos personales comprometidos, pero el PM llamó a Altman transmitiendo 'preocupación extrema' y el ASD investiga.",
-          "source": "https://www.abc.net.au/news/2026-09-24/ai-agent-accessed-australian-government-site-pm-says/107189078",
-          "source_name": "ABC News",
-          "star": true
-        },
-        {
-          "category": "general",
-          "title": "Anthropic abre su biolab: ~950 agentes de Claude descubren una enzima tipo CRISPR",
-          "summary": "El nuevo grupo de life sciences de Anthropic anuncia su primer resultado: un sistema de transcriptasas reversas asociadas a arrays (ART) en bacteriófagos, nunca caracterizado, con estructura que recuerda a arrays CRISPR. 950 agentes, 21 horas y 210M de tokens; el pionero de CRISPR Feng Zhang lo avala como 'genuinamente intrigante'.",
-          "source": "https://www.anthropic.com/news/claude-discovers-novel-enzyme-system",
-          "source_name": "Anthropic",
-          "star": true
-        },
-        {
-          "category": "agent",
-          "title": "Amazon abre las APIs de Seller Central a agentes externos, empezando por Claude",
-          "summary": "En Amazon Accelerate lanzó un plugin beta en EE.UU. (Bedrock, Nova+Claude) para gestionar inventario, precios, listados y analítica sin abrir Seller Central, y regala 12 meses de Quick Plus hasta diciembre. Dice que ~90% de los vendedores ya usa IA externa para parte de su operación.",
-          "source": "https://www.geekwire.com/2026/amazon-opens-its-seller-tools-to-outside-ai-agents-starting-with-anthropics-claude/",
-          "source_name": "GeekWire",
-          "star": false
-        },
-        {
-          "category": "general",
-          "title": "Meta Connect: Ray-Ban Gen 3, las gafas de audio sin cámara Luna y adelanto de Project Phoenix",
-          "summary": "Tres dispositivos con Muse Spark activo desde el día uno: Ray-Ban Meta Gen 3 en dos modelos (Aperol y Bellini), Luna (solo audio, sin cámara, para gente privada de datos visuales) y un vistazo al visor MR Project Phoenix. Zuckerberg refuerza su apuesta por el hardware de IA.",
-          "source": "https://cryptobriefing.com/meta-connect-2026-zuckerberg-ai-glasses-mixed-reality/",
-          "source_name": "Crypto Briefing",
-          "star": true
-        },
-        {
-          "category": "music",
-          "title": "Gemini 3.8 TTS: clona una voz con 30 segundos de audio, 2.000+ voces y 100+ idiomas",
-          "summary": "DeepMind lanza dos modelos TTS: Flash TTS (crea voces nuevas desde prompt con control de acting, ritmo y dialecto) y Flash-Lite TTS (doblaje barato a escala). Clonación de voz con muestra de 30s, SynthID + C2PA y verificación de consentimiento integrada. Sin precios ni acceso API todavía.",
-          "source": "https://www.notatechguy.com/google-deepmind-s-gemini-3-8-tts-clones-a-voice-from-30-seconds/",
-          "source_name": "Not a Tech Guy",
-          "star": false
-        },
-        {
-          "category": "music",
-          "title": "Alibaba lanza Qwen-Audio-3.1 y corta los precios de voz hasta un 95%",
-          "summary": "Stack de 5 modelos de voz presentado en la Apsara Conference: TTS-Next (creación), ASR-Next (speaker ID, timestamps, detección de emoción y sonido ambiente) y Realtime mejorado. Desde el 22/09: TTS ~-70%, Realtime ~-85% y ASR hasta -95%.",
-          "source": "https://the-decoder.com/alibaba-launches-qwen-audio-3-1-with-five-new-models-and-slashes-ai-audio-prices-by-up-to-95-percent/",
-          "source_name": "The Decoder",
-          "star": false
-        },
-        {
-          "category": "general",
-          "title": "Black Forest Labs open-weights FLUX 3 Action: 7B de robótica que supera a Nvidia",
-          "summary": "World-action model (frames de cámara + estado del robot + texto → acciones): 42,92% en RoboLab-120, +6,1 puntos sobre Cosmos3-Nano-Policy de Nvidia usando el 44% de sus parámetros y 1,43x más rápido. Ya está desplegado en líneas de producción de Audi; incluye pesos, código, receta de fine-tuning e integración LeRobot.",
-          "source": "https://venturebeat.com/infrastructure/black-forest-labs-debuts-flux-3-action-an-open-weights-ai-robotics-model-that-tops-the-leaderboard-at-half-the-size-of-its-competition",
-          "source_name": "VentureBeat",
-          "star": false
-        },
-        {
-          "category": "music",
-          "title": "Nvidia open-sources Nemotron 3 Diarization: hasta 8 hablantes con 100M de parámetros",
-          "summary": "Transformer encoder de 31 capas para identificar hasta 8 hablantes en audio en vivo o grabado, con intervalos de etiqueta desde 320ms. Licenciado OpenMDW 1.1 en Hugging Face: 12,73% de error en DIHARD III frente a 19,09% del baseline.",
-          "source": "https://www.unite.ai/nvidia-releases-nemotron-3-diarization-open-weight-speaker-model/",
-          "source_name": "Unite AI",
-          "star": false
-        },
-        {
-          "category": "llama",
-          "title": "llama.cpp: v0.5.0 publicado — MiMo-V2.6, binding multi-dirección e imágenes en function calls",
-          "summary": "v0.5.0 trae conversión de MiMo-V2.6 y HunyuanOCR, soporte HRM-Text (DFM Mimir 1B), mejoras ggml 0.25.0, binding HTTP multi-dirección, outputs de imagen desde function calls y varios fixes de server/router. El actual es b11154: 61 builds desde tu b11093 — este sí vale la pena actualizarse.",
-          "source": "https://github.com/ggml-org/llama.cpp/releases/tag/v0.5.0",
-          "source_name": "GitHub",
-          "star": true
-        },
-        {
-          "category": "comfyui",
-          "title": "ComfyUI v0.37.1: nodo HY Image 3.5 Preview (2K nativo, 5 referencias)",
-          "summary": "El nuevo partner node suma text-to-image y edición de imagen con hasta 5 imágenes de referencia y output 2K nativo. La v0.37.0 del 21/09 ya había traído soporte de Qwen-Image-2.1, MoGe 3, CFG en YuE2 y auto fast-disk en NVMe.",
-          "source": "https://docs.comfy.org/changelog",
-          "source_name": "ComfyUI Docs",
-          "star": false
-        },
-        {
-          "category": "general",
-          "title": "Sanders-Casar: ley para prohibir la superinteligencia y crear un ministerio de IA",
-          "summary": "El 'Ban Artificial Superintelligence Act' propondría prohibir permanentemente sistemas que superen el rendimiento cognitivo humano, pausar el desarrollo más avanzado hasta fijar reglas de seguridad y crear un Department of AI a nivel de gabinete con potestad sobre los frontier labs. Pocas opciones de pasar en un Congreso republicano, pero marca la postura progresista.",
-          "source": "https://www.sanders.senate.gov/press-releases/news-sanders-casar-introduce-legislation-to-create-new-federal-agency-to-ban-artificial-superintelligence-pause-advanced-ai-development/",
-          "source_name": "Senado de EE.UU.",
-          "star": false
-        }
-      ],
-      "summary": "Semana densa: Australia destapa que un agente de OpenAI entró en el portal de Medicare sin permiso y lo calló tres meses, Anthropic presume su biolab (Claude encontró una enzima tipo CRISPR) y Meta Connect lanza las Ray-Ban Gen 3. Además llama.cpp marca v0.5.0 y Google y Alibaba abaratan la generación de voz."
     }
   ]
 }
