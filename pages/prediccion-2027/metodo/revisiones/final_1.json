@@ -1,0 +1,347 @@
+{
+  "comprobadas": 84,
+  "problemas": [
+    {
+      "uva": 1,
+      "gravedad": "media",
+      "frase": "Gartner cree que la mayoría de los agentes todavía no es fiable para trabajar sola en procesos críticos",
+      "que_falla": "La cita señala corpus/web/gartner_fiab.md, pero ese archivo contiene una página de error, no la afirmación de Gartner. La evidencia correcta está en corpus/01-ia/14.md y habla de entornos complejos o críticos para el negocio.",
+      "prueba_literal": "Most AI agents are not reliable enough to operate autonomously in complex or business-critical environments and are best suited for scenarios where several outcomes may be acceptable and the impact of errors can be contained.",
+      "fichero": "corpus/01-ia/14.md",
+      "propuesta": "Sustituir la cita por [corpus/01-ia/14.md] y precisarlo como «operar con autonomía en entornos complejos o críticos para el negocio»."
+    },
+    {
+      "uva": 1,
+      "gravedad": "media",
+      "frase": "Nadie sabe cuándo llegará una IA general, capaz de hacer cualquier trabajo intelectual. La comunidad de Metaculus apunta a mayo de 2030, con un margen que va de 2028 a 2035.",
+      "que_falla": "Metaculus pregunta cuándo se ideará, probará y anunciará públicamente el primer sistema de IA general; no formula esa misma pregunta como una IA capaz de hacer cualquier trabajo intelectual. La fecha y el intervalo sí pertenecen a la pregunta concreta de Metaculus.",
+      "prueba_literal": "When will the first general AI system be devised, tested, and publicly announced?",
+      "fichero": "corpus/01-ia/05.md",
+      "propuesta": "Separar la definición general de la pregunta de Metaculus: «Metaculus estima el 16 de mayo de 2030, con intervalo de febrero de 2028 a julio de 2035, para el primer sistema de IA general ideado, probado y anunciado públicamente»."
+    },
+    {
+      "uva": 1,
+      "gravedad": "media",
+      "frase": "En Europa, las reglas para los usos de alto riesgo, como decidir a quién se contrata, llegan el 2 de diciembre después de un aplazamiento.",
+      "que_falla": "La fuente distingue el anexo III, con aplicación desde el 2 de diciembre de 2027, de los sistemas de alto riesgo integrados en productos del anexo I, desde el 2 de agosto de 2028. La frase generaliza todas las reglas de alto riesgo y omite el año.",
+      "prueba_literal": "- **High-risk AI systems in Annex III**: Rules apply starting 2 December 2027\n- **High-risk AI embedded in physical products (machinery, toys, lifts, etc.) in Annex I**: Rules apply starting 2 August 2028",
+      "fichero": "corpus/01-ia/11.md",
+      "propuesta": "«En Europa, las reglas para los sistemas de alto riesgo del anexo III, como los usados para decidir a quién se contrata, se aplicarán el 2 de diciembre de 2027, tras el aplazamiento»."
+    },
+    {
+      "uva": 1,
+      "gravedad": "baja",
+      "frase": "P01: 58 % Un modelo de IA abierto igualará en 2027 la nota del mejor modelo cerrado de hoy.",
+      "que_falla": "El titular dice «igualará» y la regla computa también «o más»; además, «en 2027» incluye el 31 de diciembre, mientras la regla dice «antes del 31-12-2027».",
+      "prueba_literal": "Algún modelo de pesos abiertos alcanza 176,5 puntos o más en el índice ECI de Epoch AI antes del 31-12-2027.",
+      "fichero": "refute/texto_1.md",
+      "propuesta": "Unificar el enunciado como «iguala o supera» y fijar un mismo extremo: antes del 31 de diciembre o hasta el 31 de diciembre de 2027."
+    },
+    {
+      "uva": 1,
+      "gravedad": "baja",
+      "frase": "P03: 40 % Estados Unidos recuperará el primer puesto entre los modelos abiertos. | En la última lectura del ECI de 2027, el mejor modelo abierto es de un laboratorio estadounidense.",
+      "que_falla": "La regla no fija la fecha de corte ni cómo resolver empates o modelos conjuntos; «última lectura del ECI de 2027» admite actualizaciones distintas. La fuente advierte que los intervalos de los dos líderes se solapan y que el orden superior no es seguro.",
+      "prueba_literal": "The two leaders’ intervals overlap, so the order at the top is likely but not certain.",
+      "fichero": "corpus/01-ia/12.md",
+      "propuesta": "Fijar la clasificación ECI del 31-12-2027 o la última publicada antes de esa fecha, usar la puntuación puntual y establecer una regla expresa para empates y modelos conjuntos."
+    },
+    {
+      "uva": 2,
+      "gravedad": "media",
+      "frase": "P06: 75 % En los empleos más expuestos a la IA se volverá a contratar peor que en el resto. | En los datos del SEPE para 2026 o 2027, la contratación en exposición máxima evoluciona peor que el total. Si no publica, la predicción queda anulada.",
+      "que_falla": "La regla no fija si «2026 o 2027» significa año completo, dato acumulado o una lectura parcial; además, el titular compara con «el resto» pero la regla solo con el total. «Si no publica, queda anulada» tampoco define si ese caso cuenta como fallo.",
+      "prueba_literal": "En los datos del SEPE para 2026 o 2027, la contratación en exposición máxima evoluciona peor que el total. Si no publica, la predicción queda anulada.",
+      "fichero": "refute/texto_1.md",
+      "propuesta": "Fijar el periodo de 2027 y comparar exposición máxima con el total y con los demás niveles; si no hay datos, marcarla como no resoluble, no anulada."
+    },
+    {
+      "uva": 2,
+      "gravedad": "media",
+      "frase": "Muchas empresas cubrirán con IA lo que antes hacía el recién llegado, y eso no aparece en ninguna estadística de despidos: simplemente, la oferta no se publica.",
+      "que_falla": "La fuente dice que parte de la transformación puede producirse sin ERE y enumera eliminar vacantes, no reponer jubilaciones o reducir contratación; no afirma que jamás aparecerá en ninguna estadística ni que solo falle la publicación de ofertas.",
+      "prueba_literal": "Part of the transformation of the labor market can take place without major employment regulation proceedings. Companies can also eliminate vacancies, stop replacing retirements, or reduce the hiring of profiles intended to carry out tasks that can already be automated.",
+      "fichero": "corpus/02-trabajo/07.md",
+      "propuesta": "«Puede no aparecer como despido: las empresas también eliminarán vacantes, no repondrán jubilaciones o reducirán la contratación de perfiles automatizables»."
+    },
+    {
+      "uva": 2,
+      "gravedad": "baja",
+      "frase": "En los empleos más expuestos bajaron un 5,5 % entre 2024 y 2025, mientras el total subía un 1,2 %.",
+      "que_falla": "El SEPE mide el número de personas contratadas, no el empleo total de esas ocupaciones. Las cifras redondeadas son correctas (-5,47 % y +1,24 %), pero el sujeto debe ser la contratación.",
+      "prueba_literal": "Las ocupaciones clasificadas con exposición máxima registraron un descenso del **5,47 %** en el número de personas contratadas",
+      "fichero": "corpus/02-trabajo/05.md",
+      "propuesta": "«La contratación en las ocupaciones de exposición máxima bajó un 5,5 % entre 2024 y 2025, mientras la contratación total subió un 1,2 %»."
+    },
+    {
+      "uva": 2,
+      "gravedad": "media",
+      "frase": "El salario mínimo sube a 1.286 € en 14 pagas.",
+      "que_falla": "La fuente lo fija como 1.286 € brutos al mes en 14 pagas. El texto omite tanto «brutos» como «al mes», y la tabla repite la omisión de «brutos».",
+      "prueba_literal": "Sube a un total de **1.286 euros brutos mensuales**, en 14 pagas.",
+      "fichero": "corpus/02-trabajo/14.md",
+      "propuesta": "Escribir «1.286 € brutos al mes en 14 pagas» en el bolsillo y en la tabla."
+    },
+    {
+      "uva": 2,
+      "gravedad": "baja",
+      "frase": "En Estados Unidos, investigadores de Stanford calculan que el empleo de los jóvenes en oficios vulnerables está un 19 % por debajo de donde estaría si hubiera seguido el ritmo de los demás.",
+      "que_falla": "La fuente limita el estudio a noviembre de 2022-junio de 2026 y compara con profesiones menos expuestas a la IA, no con «los demás» en general; además lo recoge Reuters, no presenta un informe directo de Stanford.",
+      "prueba_literal": "In the US, researchers at Stanford University studied job-market shifts between November 2022 – when ChatGPT was released – and June 2026. They found young workers’ employment in occupations vulnerable to AI, like accountancy or software development, was 19% lower than it would have been if it had kept pace with less AI-exposed professions, such as construction or hairdressing.",
+      "fichero": "corpus/02-trabajo/04.md",
+      "propuesta": "«Reuters, citando a investigadores de Stanford, estudia entre noviembre de 2022 y junio de 2026 el empleo de jóvenes en ocupaciones vulnerables a IA: fue un 19 % menor que si hubiera seguido el ritmo de profesiones menos expuestas»."
+    },
+    {
+      "uva": 3,
+      "gravedad": "media",
+      "frase": "El año termina con los precios un 3,5 % más altos que hace doce meses.",
+      "que_falla": "El INE presenta el 3,5 % como indicador adelantado del IPC de diciembre de 2026, no como dato definitivo. El texto lo afirma como un cierre ya observado y sin distinguir el IPC del IPCA.",
+      "prueba_literal": "Los datos difundidos hoy son un avance de los definitivos que se publicarán el próximo mes.",
+      "fichero": "corpus/03-precios/09.md",
+      "propuesta": "«El indicador adelantado del INE sitúa la inflación interanual del IPC de diciembre de 2026 en el 3,5 %, pendiente del dato definitivo»."
+    },
+    {
+      "uva": 3,
+      "gravedad": "media",
+      "frase": "El mercado mayorista ha rondado los 97 €/MWh este año, y quien quiere asegurarse hoy el precio de 2027 paga 112.",
+      "que_falla": "La media de 2026 fue 97,3 €/MWh entre el 1 de enero y el 28 de diciembre. Los 112 €/MWh son el futuro OMIP de todo 2027 cerrado el 24 de diciembre, no un precio garantizado ni necesariamente la previsión del precio final; la fuente advierte que cambia en cada sesión.",
+      "prueba_literal": "Ninguna de estas cifras es un precio garantizado. La de Tempos es la estimación de una empresa y la de OMIP cambia en cada sesión.",
+      "fichero": "corpus/03-precios/11.md",
+      "propuesta": "«El futuro OMIP de todo 2027 cerró el 24 de diciembre en 112 €/MWh; no es un precio garantizado»."
+    },
+    {
+      "uva": 3,
+      "gravedad": "baja",
+      "frase": "GRÁFICO Subida media del IPC en España durante 2027. La franja es mi margen del 80 %: ocho de cada diez veces, el dato debería caer dentro. Fuentes: Banco de España [corpus/extra/05.md] y Funcas. [corpus/02-trabajo/09.md] Datos: [('Funcas', 3.0), ('Banco de España', 3.1), ('Dato de diciembre de 2026', 3.5)] · mío 3.2 banda (2.2, 4.5)",
+      "que_falla": "El gráfico mezcla una tasa interanual de diciembre de 2026 con previsiones de media anual de 2027, como si fuera un punto equivalente de la serie de 2027. Además, ese 3,5 % es un avance cuyo definitivo se publicará en enero.",
+      "prueba_literal": "El dato definitivo de diciembre se conocerá a mediados de enero.",
+      "fichero": "corpus/03-precios/14.md",
+      "propuesta": "Retirar el punto de diciembre de 2026 de la serie de 2027 o etiquetarlo como referencia separada y marcar el 3,5 % como adelantado."
+    },
+    {
+      "uva": 3,
+      "gravedad": "media",
+      "frase": "P07: 70 % La inflación acabará 2027 por debajo del 3,5 % actual. | El IPC interanual de noviembre de 2027, publicado por el INE en diciembre, es inferior al 3,5 %.",
+      "que_falla": "El titular habla del final de 2027, pero la regla solo comprueba noviembre; un diciembre por encima del 3,5 % cumpliría el titular y quedaría fuera del criterio. La base del 3,5 % también es un avance de diciembre de 2026.",
+      "prueba_literal": "El IPC interanual de noviembre de 2027, publicado por el INE en diciembre, es inferior al 3,5 %.",
+      "fichero": "refute/texto_1.md",
+      "propuesta": "Cambiar el titular a «la inflación de noviembre de 2027 será inferior al 3,5 %» o ampliar la regla a diciembre y resolverla con la publicación de enero de 2028."
+    },
+    {
+      "uva": 3,
+      "gravedad": "media",
+      "frase": "P08: 24 % Volveremos a ver una inflación superior al 4,5 % algún mes. | El INE publica un IPC interanual por encima del 4,5 % para algún mes de enero a noviembre de 2027.",
+      "que_falla": "El titular dice «algún mes» de 2027, pero la regla excluye diciembre. Un IPC superior al 4,5 % en diciembre cumpliría el titular y no el criterio.",
+      "prueba_literal": "El INE publica un IPC interanual por encima del 4,5 % para algún mes de enero a noviembre de 2027.",
+      "fichero": "refute/texto_1.md",
+      "propuesta": "Incluir diciembre y aplazar la resolución a enero de 2028, o limitar el titular a «entre enero y noviembre de 2027»."
+    },
+    {
+      "uva": 3,
+      "gravedad": "media",
+      "frase": "P09: 60 % La luz saldrá más barata de lo que hoy descuenta el mercado. | La media del mercado mayorista (OMIE) entre enero y noviembre de 2027 queda por debajo de 112 €/MWh.",
+      "que_falla": "Los 112 €/MWh proceden del futuro OMIP de todo 2027, mientras la regla mide la media OMIE de enero a noviembre. Cambian el mercado y el periodo, por lo que el criterio no comprueba de forma equivalente lo que el titular dice.",
+      "prueba_literal": "En OMIP, el mercado ibérico donde se negocian, el de todo 2027 cerró el 24 de diciembre a 112 €/MWh.",
+      "fichero": "corpus/03-precios/11.md",
+      "propuesta": "Alinear referencia y periodo: usar una media OMIE de todo 2027 frente a un precio equivalente, o explicar expresamente que se comparan media OMIE de enero-noviembre y futuro OMIP de todo 2027."
+    },
+    {
+      "uva": 3,
+      "gravedad": "media",
+      "frase": "Una familia que gasta 2.000 € al mes necesitará unos 62 € más para comprar lo mismo.",
+      "que_falla": "El cálculo no coincide con el 3,2 % del propio gráfico: 2.000 € × 3,2 % = 64 €. Los 62 € corresponden al 3,1 % del Banco de España, pero no se indica esa base ni se aclara que se supone que todo el gasto sigue la inflación general.",
+      "prueba_literal": "Datos: [('Funcas', 3.0), ('Banco de España', 3.1), ('Dato de diciembre de 2026', 3.5)] · mío 3.2 banda (2.2, 4.5)",
+      "fichero": "refute/texto_1.md",
+      "propuesta": "Si se usa el 3,2 % del gráfico, decir «unos 64 € más»; si se usa el 3,1 % del Banco de España, indicar esa fuente y mantener «unos 62 €»."
+    },
+    {
+      "uva": 3,
+      "gravedad": "media",
+      "frase": "Abono mensual de Cercanías | igual | Sigue en 20 € y en 10 € para jóvenes.",
+      "que_falla": "La fila omite el abono gratuito para niños nacidos entre 2013 y 2027 y las condiciones de nacionalidad o residencia legal. Los 10 € también corresponden a jóvenes nacidos entre 2001 y 2012 con esos requisitos.",
+      "prueba_literal": "Un abono nominativo sin coste para niños nacidos entre el 1 de enero de 2013 y el 31 de diciembre de 2027 con nacionalidad española o extranjera con residencia legal en España",
+      "fichero": "corpus/extra/03.md",
+      "propuesta": "Indicar 20 € generales, 10 € para jóvenes de 2001-2012 y gratuidad para niños de 2013-2027, con nacionalidad española o residencia legal en España y las condiciones autonómicas cuando correspondan."
+    },
+    {
+      "uva": 3,
+      "gravedad": "baja",
+      "frase": "El Banco de España espera una media del 3,1 % en 2027, después del 3,6 % de 2026.",
+      "que_falla": "El informe distingue el IPC (3,6 % en 2026 y 3,1 % en 2027) del IPCA (3,8 % y 3,2 %). La frase no especifica el índice y puede leerse como una única inflación general.",
+      "prueba_literal": "| IPCA | 2,7 | 3,8 | 3,2 | -0,1 | -0,5 |\n| IPCA sin energía ni alimentos | 2,6 | 3,3 | 3,2 | -0,1 | -0,3 |\n| IPC | 2,7 | 3,6 | 3,1 | -0,2 | -0,5 |",
+      "fichero": "corpus/extra/05.md",
+      "propuesta": "Especificar «IPC»: 3,6 % de media en 2026 y 3,1 % en 2027; si se refiere al IPCA, usar 3,8 % y 3,2 %."
+    },
+    {
+      "uva": 3,
+      "gravedad": "baja",
+      "frase": "La comida solo subió un 2,1 % hasta noviembre, pero en el escenario más pesimista de Funcas llegaría al 5 % en septiembre.",
+      "que_falla": "La fuente da una subida interanual de noviembre del 2,1 %; «hasta noviembre» puede leerse como una acumulación y no como la tasa interanual. Conviene precisar el periodo.",
+      "prueba_literal": "La alimentación cerró noviembre con una subida del 2,1%, según el INE, y Funcas prevé una inflación media del 3% para el año que viene. En su escenario más pesimista, los alimentos tocarían techo en septiembre, con un 5%.",
+      "fichero": "corpus/03-precios/07.md",
+      "propuesta": "«La alimentación subió un 2,1 % interanual en noviembre; en el escenario más pesimista de Funcas alcanzaría el 5 % en septiembre»."
+    },
+    {
+      "uva": 4,
+      "gravedad": "media",
+      "frase": "El Banco Central Europeo subió los tipos el 17 de diciembre, hasta el 2,75 %.",
+      "que_falla": "El BCE subió los tres tipos 25 puntos básicos; 2,75 % es solo la facilidad de depósito. Las operaciones principales quedan en 2,90 % y la facilidad marginal en 3,15 %.",
+      "prueba_literal": "En consecuencia, los tipos de interés aplicables a la facilidad de depósito, a las operaciones principales de financiación y a la facilidad marginal de crédito aumentarán hasta el 2,75 %, el 2,90 % y el 3,15 %, respectivamente, con efectos a partir del 23 de diciembre de 2026.",
+      "fichero": "corpus/04-vivienda/02.md",
+      "propuesta": "«El BCE subió los tres tipos 25 puntos básicos el 17 de diciembre: la facilidad de depósito queda en 2,75 %, las operaciones principales en 2,90 % y la facilidad marginal en 3,15 %»."
+    },
+    {
+      "uva": 4,
+      "gravedad": "baja",
+      "frase": "El euríbor cierra el año en torno al 3,33 %, un punto más que hace doce meses.",
+      "que_falla": "La fuente da una media provisional con un día por terminar y una estimación XTB de 3,337 %, no un cierre definitivo. La diferencia frente al 2,267 % de diciembre de 2025 sí es de unos 1,06 puntos.",
+      "prueba_literal": "A falta de un día para el final de año, el principal indicador de referencia de las hipotecas variables en España registra una **media provisional del 3,33%, frente al 3,314% de noviembre y al 2,267% de diciembre de 2025**.",
+      "fichero": "corpus/04-vivienda/09.md",
+      "propuesta": "«La media provisional de diciembre del euríbor a 12 meses es 3,33 %, frente a 2,267 % en diciembre de 2025»."
+    },
+    {
+      "uva": 4,
+      "gravedad": "baja",
+      "frase": "En doce meses se autorizaron 151.411 viviendas y solo se terminaron 97.513.",
+      "que_falla": "La fuente limita esas cifras a los doce meses hasta agosto de 2026; el texto las presenta como si fueran las del cierre de 2026.",
+      "prueba_literal": "En los doce meses transcurridos hasta agosto de 2026 se concedieron visados para construir 151.411 viviendas, pero solo se terminaron 97.513.",
+      "fichero": "corpus/04-vivienda/05.md",
+      "propuesta": "«En los doce meses hasta agosto de 2026 se concedieron visados para 151.411 viviendas y se terminaron 97.513»."
+    },
+    {
+      "uva": 4,
+      "gravedad": "baja",
+      "frase": "Feijóo ha anunciado avales, rebajas de impuestos para menores de 40 años y una reforma de la ley del suelo.",
+      "que_falla": "La fuente concreta avales del 100 % para hipotecas de jóvenes y una rebaja del IVA del 10 % al 4 % para la primera vivienda de menores de 40; no presenta unas rebajas fiscales generales para todos los menores de 40.",
+      "prueba_literal": "En vivienda, Feijóo promete tres reformas inmediatas: una rebaja del IVA del 10% al 4% a los menores de 40 en la adquisición de su primera vivienda, una reforma exprés de la **Ley de Suelo** para agilizar los trámites urbanísticos y avales del 100% a las hipotecas de los jóvenes.",
+      "fichero": "corpus/08-espana/03.md",
+      "propuesta": "«Feijóo promete avales del 100 % para hipotecas de jóvenes, una rebaja del IVA del 10 % al 4 % para la primera vivienda de menores de 40 y una reforma exprés de la Ley de Suelo»."
+    },
+    {
+      "uva": 4,
+      "gravedad": "media",
+      "frase": "GRÁFICO Euríbor a finales de 2027. Media mensual de noviembre de 2027, con el mismo margen del 80 %. CaixaBank y Funcas, según El Periódico. [corpus/04-vivienda/09.md] Datos: [('CaixaBank', 2.65), ('Funcas', 3.07), ('Ahora', 3.33)] · mío 3.05 banda (2.3, 3.85)",
+      "que_falla": "El archivo citado no atribuye 2,65 % a CaixaBank: recoge Bankinter 3,00-3,10 % y Funcas 3,07 %. El 2,65 % de CaixaBank aparece en otra fuente del corpus.",
+      "prueba_literal": "En 2027, el euríbor apenas variará durante el primer semestre tras llevar el BCE los tipos al 3% y cerrará el año entre el 2,65% (CaixaBank Research) y el 3,07% – 3,10% (Funcas y Bankinter).",
+      "fichero": "corpus/04-vivienda/15.md",
+      "propuesta": "Citar [corpus/04-vivienda/15.md] para CaixaBank 2,65 %; usar [corpus/04-vivienda/09.md] solo para Funcas 3,07 % y el dato actual."
+    },
+    {
+      "uva": 4,
+      "gravedad": "media",
+      "frase": "P11: 62 % El euríbor terminará el año más bajo que ahora. | La media del euríbor a 12 meses de noviembre de 2027 es inferior al 3,33 %.",
+      "que_falla": "Noviembre no es el cierre de año: el euríbor de diciembre podría subir y cumplir el titular sin cumplir la regla. El gráfico repite la confusión al titular «a finales de 2027» y usar la media de noviembre.",
+      "prueba_literal": "La media del euríbor a 12 meses de noviembre de 2027 es inferior al 3,33 %.",
+      "fichero": "refute/texto_1.md",
+      "propuesta": "Cambiar a «la media de noviembre de 2027 será inferior a 3,33 %» o usar la media de diciembre y resolverla en enero de 2028; ajustar también el título del gráfico."
+    },
+    {
+      "uva": 4,
+      "gravedad": "media",
+      "frase": "Si tu hipoteca variable se revisa en enero, prepárate: con 150.000 € a 25 años y un diferencial de 0,75, la cuota sube unos 86 € al mes.",
+      "que_falla": "XTB estima que la cuota podría subir entre 86 y 90 € al mes, no una subida segura de exactamente 86 €. La fuente condiciona el cálculo a las revisiones con datos de diciembre o enero y al diferencial del 0,75 %.",
+      "prueba_literal": "Por su parte, XTB calcula que una hipoteca de 150.000 euros a 25 años y con un diferencial del 0,75% podría encarecerse entre 86 y 90 euros mensuales con las revisiones anuales que tomen como referencia los datos de diciembre o enero.",
+      "fichero": "corpus/04-vivienda/09.md",
+      "propuesta": "«XTB estima que, con 150.000 € a 25 años y un diferencial del 0,75 %, la cuota podría subir entre 86 y 90 € al mes»."
+    },
+    {
+      "uva": 4,
+      "gravedad": "media",
+      "frase": "Si ya vives de alquiler, la actualización anual de tu contrato tiene un tope legal;",
+      "que_falla": "El límite no es universal: hay rentas por encima del máximo de referencia que no pueden subir y, para el resto, el tope del 2 % o del IRAV inferior solo se aplica en ausencia de un nuevo acuerdo. La actualización ocurre en la anualidad del contrato, no necesariamente en enero; los contratos nuevos también tienen régimen distinto según la zona.",
+      "prueba_literal": "Para el resto, en ausencia de un nuevo acuerdo entre las partes, **el incremento no podrá superar el 2%, ni el Índice de Referencia para la Actualización de Arrendamientos de Vivienda** (IRAV) cuando este sea inferior.",
+      "fichero": "corpus/04-vivienda/13.md",
+      "propuesta": "Explicar las excepciones y la anualidad: sin nuevo acuerdo, el incremento no superará el 2 % ni el IRAV si este es inferior; las rentas sobre el máximo de referencia no pueden subir y los contratos nuevos siguen su propio régimen."
+    },
+    {
+      "uva": 5,
+      "gravedad": "baja",
+      "frase": "Bank of America va de 70 dólares, si hay paz, a 130, si la guerra se desboca.",
+      "que_falla": "El escenario de 70 $ no exige solo «paz»: la fuente lo condiciona a un acuerdo de paz o a un memorando que normalice Ormuz. El texto reduce esa condición a «paz» y el gráfico la etiqueta «Con paz», sin reflejar el memorando.",
+      "prueba_literal": "Bank of America contempla un precio para el _brent_ de 70 dólares en 2027, contando con que haya un acuerdo de paz entre EE UU e Irán o una especie de memorando de entendimiento que traiga la normalidad a Ormuz, que permita al menos la recuperación de flujos por más de 20 millones de barriles diarios. En un escenario de interrupciones intermitentes del suministro, el _brent_ quedaría en 2027 en los 100 dólares y llegaría a dispararse a los 130 dólares en caso de una rápida escalada bélica.",
+      "fichero": "corpus/web/cd_brent.md",
+      "propuesta": "Etiquetar los escenarios como acuerdo de paz o memorando que normalice Ormuz (70 $), interrupciones intermitentes (100 $) y escalada rápida (130 $)."
+    },
+    {
+      "uva": 5,
+      "gravedad": "alta",
+      "frase": "P14: 22 % Estados Unidos e Irán firmarán un acuerdo que reabra Ormuz. | Antes del 31-12-2027 ambos gobiernos confirman un acuerdo firmado que incluye la libre navegación por el estrecho.",
+      "que_falla": "El titular exige que el acuerdo reabra Ormuz; la regla solo exige un acuerdo firmado con cláusula de libre navegación y no comprueba que el bloqueo termine ni que el tráfico se reabra y se verifique.",
+      "prueba_literal": "Antes del 31-12-2027 ambos gobiernos confirman un acuerdo firmado que incluye la libre navegación por el estrecho.",
+      "fichero": "refute/texto_1.md",
+      "propuesta": "Ampliar la regla a un acuerdo efectivo y verificado de reapertura de Ormuz, con boletines JMIC/UKMTO posteriores; o cambiar el titular a «firmarán un acuerdo con libre navegación»."
+    },
+    {
+      "uva": 5,
+      "gravedad": "baja",
+      "frase": "P15: 72 % La rebaja fiscal de la gasolina habrá desaparecido en diciembre. | El 1-12-2027 no hay en vigor ninguna rebaja extraordinaria del impuesto de hidrocarburos para la gasolina.",
+      "que_falla": "El titular dice que la rebaja habrá desaparecido «en diciembre», pero la regla solo comprueba el 1 de diciembre. Si la rebaja existiera ese día y terminara después, el titular sería verdad y el criterio no.",
+      "prueba_literal": "El 1-12-2027 no hay en vigor ninguna rebaja extraordinaria del impuesto de hidrocarburos para la gasolina.",
+      "fichero": "refute/texto_1.md",
+      "propuesta": "Cambiar el titular a «la rebaja habrá desaparecido el 1 de diciembre de 2027» o comprobar cualquier día de diciembre."
+    },
+    {
+      "uva": 5,
+      "gravedad": "media",
+      "frase": "Desde mañana la gasolina pierde parte de su ayuda fiscal: hasta 6 céntimos más por litro, unos 3 € en un depósito de 50 litros.",
+      "que_falla": "RTVE atribuye a la OCU una estimación condicional: hasta 6,05 céntimos/litro y 3,03 € en 50 litros solo si las gasolineras trasladan íntegramente el incremento fiscal; no es una subida garantizada. El texto la presenta como hecho y redondea sin decir que es una estimación.",
+      "prueba_literal": "Según los cálculos de la OCU, si las estaciones de servicio trasladan íntegramente el incremento fiscal al consumidor, el encarecimiento alcanzaría los 6,05 céntimos por litro.",
+      "fichero": "corpus/05-energia-iran/08.md",
+      "propuesta": "«La OCU estima que, si se trasladan íntegramente, la gasolina subirá hasta 6,05 céntimos por litro, unos 3,03 € en un depósito de 50 litros; no está garantizado»."
+    },
+    {
+      "uva": 5,
+      "gravedad": "baja",
+      "frase": "Antes de la guerra salían por Ormuz unos 120 barcos al día. En los últimos cuatro meses han sido 37.",
+      "que_falla": "La fuente es una columna de opinión y dice «unos 37»; el texto lo presenta como una cifra exacta y sin atribuirla a un recuento oficial.",
+      "prueba_literal": "si antes del 28 de febrero unos 120 buques salían diariamente por el estrecho de Ormuz, en los últimos cuatro meses solo lo hacen unos 37.",
+      "fichero": "corpus/web/exp_ormuz.md",
+      "propuesta": "Según esa columna de Expansión, antes del 28 de febrero salían unos 120 buques/día y en los últimos cuatro meses unos 37, sin presentarlo como un recuento oficial."
+    },
+    {
+      "uva": 5,
+      "gravedad": "baja",
+      "frase": "Hay más petróleo de Estados Unidos, Brasil y Guyana, y casi todos los bancos esperan precios algo más bajos que en 2026.",
+      "que_falla": "La generalización necesita matices: Bank of America plantea escenarios de 70, 100 y 130 dólares y RBC uno alto de 120, por encima de la media de 2026 (96). No todos los escenarios bancarios son más bajos.",
+      "prueba_literal": "Bank of America contempla un precio para el _brent_ de 70 dólares en 2027, contando con que haya un acuerdo de paz entre EE UU e Irán o una especie de memorando de entendimiento que traiga la normalidad a Ormuz, que permita al menos la recuperación de flujos por más de 20 millones de barriles diarios. En un escenario de interrupciones intermitentes del suministro, el _brent_ quedaría en 2027 en los 100 dólares y llegaría a dispararse a los 130 dólares en caso de una rápida escalada bélica.",
+      "fichero": "corpus/web/cd_brent.md",
+      "propuesta": "Varios escenarios centrales están por debajo de los 96 $/barril de 2026, pero BofA y RBC también contemplan escenarios superiores."
+    },
+    {
+      "uva": 6,
+      "gravedad": "alta",
+      "frase": "Con los aranceles, el Tribunal Supremo le quitó en febrero la vía más rápida. Le quedan otras leyes, más lentas y con más papeleo.",
+      "que_falla": "El Supremo invalidó IEEPA el 20 de febrero de 2026, pero esa misma jornada Trump ya aplicó un arancel del 10 % al amparo de la sección 122. El CRS señala además que esa sección no exige investigación ni determinación previa de una agencia, por lo que no todas las vías restantes son más lentas o con más papeleo.",
+      "prueba_literal": "Unlike the tariff statutes surveyed above, Section 122 does not condition the President's authority on any investigation or factual finding by an executive agency",
+      "fichero": "corpus/06-trump-cuba/10.md",
+      "propuesta": "«El Supremo invalidó IEEPA el 20 de febrero de 2026; esa misma jornada Trump recurrió a la sección 122, que permite un recargo temporal de hasta 150 días sin investigación previa de una agencia, aunque otros estatutos sí exigen investigaciones y límites»."
+    },
+    {
+      "uva": 6,
+      "gravedad": "media",
+      "frase": "La Reserva Federal prevé acabar 2027 con los tipos en el 4,6 %, por encima del 4,1 % de este año.",
+      "que_falla": "La tabla del SEP recoge la mediana de las proyecciones de los participantes sobre la política monetaria apropiada, no una decisión del FOMC ni un tipo garantizado. El 4,6 % es una mediana redondeada (4,625 % en el desglose) y el rango de participantes es mucho más amplio.",
+      "prueba_literal": "Each participant's projections were based on information available at the time of the meeting, together with her or his assessment of appropriate monetary policy—including a path for the federal funds rate and its longer-run value—and assumptions about other factors likely to affect economic outcomes.",
+      "fichero": "corpus/extra/11.md",
+      "propuesta": "«La mediana del SEP de diciembre de 2026 sitúa el tipo de fondos federales al final de 2027 en 4,6 % (4,625 % en el desglose), frente a 4,1 % en 2026; es una proyección de política apropiada, no una decisión del FOMC»."
+    },
+    {
+      "uva": 6,
+      "gravedad": "media",
+      "frase": "P16: 42 % Estados Unidos volverá a bombardear Cuba. | Washington confirma un nuevo ataque armado en territorio cubano entre el 1-1-2027 y el 31-12-2027.",
+      "que_falla": "El titular habla de bombardeo, pero la regla vale para cualquier ataque armado en territorio cubano y no distingue objetivos militares de otros ni las exclusiones. La fuente del dossier limita el criterio a ataques cinéticos contra personal, fuerzas o instalaciones gubernamentales y excluye sanciones, amenazas y actividad en Guantánamo.",
+      "prueba_literal": "Sanctions, threats, exercises and activity confined to Guantánamo do not count.",
+      "fichero": "corpus/06-trump-cuba/02.md",
+      "propuesta": "Alinear el titular y la regla: «Washington confirma un bombardeo con armas de fuego sobre objetivos militares dentro de Cuba entre el 1-1 y el 31-12-2027», con las mismas exclusiones de la fuente."
+    },
+    {
+      "uva": 6,
+      "gravedad": "baja",
+      "frase": "El Congreso puede dejar sin dinero una invasión, pero no puede vetar un misil:",
+      "que_falla": "La expresión es confusa: el Congreso no puede vetar un misil como si fuera una ley. La fuente quiere decir que no puede bloquear un ataque puntual con misiles mediante un veto legislativo.",
+      "prueba_literal": "Congress can starve an invasion. It cannot veto a missile.",
+      "fichero": "corpus/06-trump-cuba/02.md",
+      "propuesta": "«El Congreso puede restringir la financiación de una invasión, pero no puede impedir por veto un ataque puntual con misiles»."
+    }
+  ]
+}
