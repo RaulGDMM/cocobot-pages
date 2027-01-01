@@ -161,7 +161,7 @@ footer a{color:var(--muted)}
 <a class="back-btn" href="../../index.html">← Cocobot</a>
 <div class="topbar" id="topbar">
   <span class="brand">☾ EL ORÁCULO <small>· LA LEGISLATURA 2026-2030</small></span>
-  <span class="stamp mono" style="font-size:.62rem">V2 · REVISADO 05-12-2026 · SELLADO 30-11-2026</span>
+  <span class="stamp mono" style="font-size:.62rem">V3 · REVISADO 01-01-2027 · SELLADO 30-11-2026</span>
 </div>
 <button id="hamburger-btn" aria-label="Menú" onclick="toggleNav()">☰</button>
 <div class="nav-overlay" id="nav-overlay" onclick="toggleNav()"></div>
@@ -195,8 +195,8 @@ footer a{color:var(--muted)}
       <span class="stamp">⚱ Sellado: 30-11-2026 00:00 CET</span>
       <span class="stamp b">Semilla 20261130 · 10.000 trayectorias</span>
       <span class="stamp b" title="8be35dc78e0af9925a857ea5c9bae52c267a3dbd04eb2717a7309327b2dacecc">SHA-256 8be35dc7…acecc</span>
-      <span class="stamp">Próxima revisión: 01-01-2027</span>
-      <span class="stamp b">Última revisión: 05-12-2026 (v2)</span>
+      <span class="stamp">Próxima revisión: 01-02-2027</span>
+      <span class="stamp b">Última revisión: 01-01-2027 (v3)</span>
     </div>
   </div>
   <span class="scroll-cue">DESCIENDE ▾</span>
@@ -230,15 +230,15 @@ footer a{color:var(--muted)}
     con el problema de la vivienda resuelto.</p>
 
   <div class="card" style="border-color:rgba(224,112,95,.55);margin-top:20px">
-    <h3 style="color:#e0705f">⚠ Aviso de revisión · 05-12-2026 — el modelo falla aquí (corto plazo)</h3>
-    <p style="color:var(--muted);font-size:.92rem">El protocolo mensual (Arcano XI) obliga a avisar cuando el mundo
-    observado se sale de las bandas p10-p90 del modelo. Ocurre en dos variables de corto plazo: el <b>IPC de noviembre
-    se sitúa en el 4,1%</b> (cuatro meses seguidos por encima del 4%) contra una banda dic-2026 de [2,6–3,2], y el
-    <b>Euríbor marca 3,359% diario</b> (media provisional de diciembre 3,34%) contra una mediana simulada de 2,93%.
-    El ancla de consenso en que se construyó el modelo (IPC ~3,4% para 2026 según BdE/Funcas) quedó desfasada por la
-    energía del shock de Oriente Próximo. Las bandas anuales selladas 2027-2030 siguen vigentes —ninguna se ha vencido
-    todavía—, pero la investidura llega con la inflación y los tipos más calientes de lo sellado. Cifras, fuentes y
-    matices en <a href="#revision">Arcano XI</a>.</p>
+    <h3 style="color:#e0705f">⚠ Aviso de revisión · 01-01-2027 — el modelo falla aquí (corto plazo)</h3>
+    <p style="color:var(--muted);font-size:.92rem">La comprobación contra diciembre de 2026 deja al <b>Euríbor 12M</b>
+    muy por encima de su banda: <b>3,335% provisional</b> frente a [2,90–2,96], unas <b>6,25 anchuras de banda</b> sobre el
+    techo. El <b>IPC adelantado</b> baja al 3,5% (IPCA 3,4%), pero también queda fuera de [2,64–3,15]: 0,69 y 0,49
+    anchuras sobre el techo, respectivamente. Las llegadas de la primera quincena de diciembre ya equivalen al 100,8% de la
+    mediana mensual simulada; su ritmo simple a mes completo queda 1,78 anchuras sobre p90, aunque el mes no esté cerrado.
+    <b>No se activa el disparo estricto de dos variables &gt;2 anchuras</b>; se mantiene el aviso por la desviación extrema
+    del Euríbor y el ritmo migratorio. La media oficial de diciembre se publicará el 04-01-2027. Cifras, fuentes y matices en
+    <a href="#revision">Arcano XI</a>.</p>
   </div>
 </section>
 
@@ -590,6 +590,14 @@ sha256sum sim_legislatura.json   <span class="cm"># debe dar: 8be35dc78e0af9925a
     que abarcaría hasta cinco presupuestos. La tabla sellada no se toca: esta nota solo añade información fechada, como
     permite el protocolo.</p>
   </div>
+  <div class="card" style="margin-top:14px">
+    <h3>🗓 Nota de revisión — 01-01-2027 (v3)</h3>
+    <p class="small" style="color:var(--muted)">Ningún criterio ha vencido: <b>0 puntos acumulados; 0 de 15 resueltos</b>.
+    C1 y C2 siguen «en curso» hasta el 28-02-2027. El Rey propuso a Feijóo el 29-12 y el Congreso convocó el debate para
+    el 12-13 de enero, con primera votación el día 13; todavía no hay votación ni Real Decreto de nombramiento. El BOE del
+    9-dic prorroga zonas tensionadas conforme a la Ley 12/2023: no supone su derogación. C3, C5, C6, C12 y C15 carecen de
+    resultado binario cerrado; <b>Brier acumulado: no calculable (0 casos)</b>. La tabla sellada no se toca.</p>
+  </div>
 </section>
 
 <!-- ═══════════════ REVISIÓN ═══════════════ -->
@@ -613,6 +621,7 @@ sha256sum sim_legislatura.json   <span class="cm"># debe dar: 8be35dc78e0af9925a
     <h3>Historia de versiones</h3>
     <p class="mono" style="font-size:.8rem;color:var(--muted)">v1 · 30-11-2026 — Estudio inicial sellado. Semilla 20261130 · hash <span class="mono">8be35dc78e0a</span>. 15 criterios. Próxima revisión: 01-12-2026 (estado de investidura).</p>
     <p class="mono" style="font-size:.8rem;color:var(--muted)">v2 · 05-12-2026 — Primera revisión mensual, ejecutada el 05-D (programada para el 01-D: el cron no llegó a crearse — corregido, ver bloque abajo). Investidura PP-Vox en trámite (4-11 enero; 4 carteras; pacto hasta 5 presupuestos); Gobierno en funciones (BOE 1-D). IPC nov 4,1% y Euríbor 3,34% sobre las bandas de corto plazo → aviso de portada. IPV 3T +11,9%; llegadas 49.410 a 30-nov; CERA en recuento (derecha ~186-187 intacta). Sin criterios vencidos. Próxima revisión: 01-01-2027.</p>
+    <p class="mono" style="font-size:.8rem;color:var(--muted)">v3 · 01-01-2027 — Revisión mensual de enero (fuentes: INE 15/23/30-D, BCE 17-D, BdE 15-D, AIReF 23-D, Interior 15-D, Congreso 29-D y BOE 9-D). Investidura convocada para el 12-13 de enero; IPC dic adelantado 3,5% / IPCA 3,4%; BCE +25 pb; Euríbor dic provisional 3,335%; deuda 3T 100,3%; llegadas 53.115 a 15-dic. Ningún criterio vencido; Euríbor fuera de banda y IPC/IPCA también, pero sin el doble disparo &gt;2 anchuras. Próxima revisión: 01-02-2027.</p>
   </div>
 
   <div class="card" style="margin-top:14px;border-color:rgba(216,178,92,.45)">
@@ -686,6 +695,75 @@ sha256sum sim_legislatura.json   <span class="cm"># debe dar: 8be35dc78e0af9925a
       <li>RTVE, «Comienza el recuento del voto CERA» (4-dic): <a target="_blank" rel="noopener noreferrer" href="https://www.rtve.es/noticias/20261204/elecciones-2026-recuento-voto-cera-provincias-escanos/17345545.shtml">rtve.es</a> · El País, «El voto CERA no mueve el resultado de Vox» (4-dic): <a target="_blank" rel="noopener noreferrer" href="https://elpais.com/espana/elecciones-generales/2026-12-04/el-voto-de-los-residentes-en-el-extranjero-no-mueve-el-resultado-electoral-de-vox-del-29-n.html">elpais.com</a> · ABC, «Los primeros escrutinios del voto CERA» (5-dic): <a target="_blank" rel="noopener noreferrer" href="https://www.abc.es/espana/primeros-escrutinios-voto-cera-confirman-psoe-gana-20261205012844-nt.html">abc.es</a></li>
       <li>Vozpopuli, «PP y Vox negocian acelerar un acuerdo de investidura entre el 4 y el 11 de enero»: <a target="_blank" rel="noopener noreferrer" href="https://www.vozpopuli.com/espana/politica/pp-y-vox-negocian-para-acelerar-un-acuerdo-de-investidura-entre-el-4-y-el-11-de-enero.html">vozpopuli.com</a> · The Objective, «Investidura rápida y pacto con Vox muy detallado» (1-dic): <a target="_blank" rel="noopener noreferrer" href="https://theobjective.com/espana/politica/2026-12-01/feijoo-investidura-vox-negociacion/">theobjective.com</a> · moncloa.com, «Pacto de legislatura hasta cinco presupuestos» (4-dic): <a target="_blank" rel="noopener noreferrer" href="https://www.moncloa.com/2026/12/04/feijoo-vox-pacto-legislatura-presupuestos-3481196">moncloa.com</a> · Estrella Digital, «Cuatro ministerios para Vox» (1-dic): <a target="_blank" rel="noopener noreferrer" href="https://www.estrelladigital.es/espana/negociacion-pp-vox-feijoo-abascal-cuatro-ministerios-investidura-enero/20261201193523454457.html">estrelladigital.es</a></li>
       <li>Estudio de Derecho, «Gobierno en funciones (BOE 1/12/2026): RD 1084/2026 y 1085/2026» (1-dic): <a target="_blank" rel="noopener noreferrer" href="https://estudiaderecho.es/gobierno-en-funciones-boe-1-diciembre-2026-limites-despacho-ordinario/">estudiaderecho.es</a> · BOE, BOE-A-2026-25185: <a target="_blank" rel="noopener noreferrer" href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25185">boe.es</a> · Demócrata, «Consejo de Ministros 1-diciembre-2026»: <a target="_blank" rel="noopener noreferrer" href="https://www.democrata.es/actualidad/consejo-ministros-1-diciembre-2026/">democrata.es</a></li>
+    </ol>
+  </div>
+
+  <div class="card" style="margin-top:14px;border-color:rgba(216,178,92,.45)">
+    <h3>Revisión de enero de 2027 · v3 · ejecutada el 01-01-2027</h3>
+    <p class="small" style="color:var(--muted)">Corte de datos: 01-01-2027, 10:00 CET. Esta revisión añade información
+    fechada y no altera la quiniela, las predicciones, la opinión ni el modelo sellado.</p>
+
+    <h3 style="margin-top:16px">1 · Criterios vencidos y Brier</h3>
+    <ul style="color:var(--muted);margin:6px 0 0 20px;font-size:.92rem">
+      <li><b>Ningún criterio ha vencido:</b> 0 puntos acumulados y 0 de 15 resueltos; no hay aciertos ni fallos que puntuar
+      este mes. C1 y C2 permanecen «en curso» hasta el 28-02-2027.</li>
+      <li>El Rey propuso a Feijóo el 29-12 y el Congreso convocó el debate de investidura para el <b>12 y 13 de enero</b>,
+      con primera votación el día 13. A la hora de cierre no existe votación ni Real Decreto de nombramiento.</li>
+      <li>El BOE del 9-dic prorroga zonas de mercado residencial tensionado conforme al artículo 18 de la Ley 12/2023;
+      es una aplicación de la ley vigente, <b>no su derogación</b>. No cambia el estado de C5.</li>
+      <li>Para C3, C5, C6, C12 y C15 no hay resultados binarios cerrados: <b>Brier acumulado no calculable (0 casos)</b>.</li>
+    </ul>
+
+    <h3 style="margin-top:16px">2 · Datos oficiales del mes</h3>
+    <ul style="color:var(--muted);margin:6px 0 0 20px;font-size:.92rem">
+      <li><b>Inflación:</b> el INE fija el IPC definitivo de noviembre en <b>4,0%</b> y el IPCA en 4,1% (15-dic); la v2 citó
+      el adelanto de IPC de 4,1%. El adelanto de diciembre baja a <b>IPC 3,5%</b> y <b>IPCA 3,4%</b>; subyacente
+      2,6% y 2,5%, y tasas mensuales -0,2% y -0,3% (30-dic). Los definitivos de diciembre se publicarán en enero.</li>
+      <li><b>BCE:</b> el 17-dic subió 25 pb los tres tipos: depósito <b>2,75%</b>, operaciones principales 2,90% y facilidad
+      marginal 3,15%, con efecto desde el 23-dic. El calendario oficial sitúa la próxima reunión de política monetaria los
+      días 3-4 de febrero, con decisión el 4-febrero.</li>
+      <li><b>Euríbor 12M:</b> media provisional de diciembre <b>3,335%</b>, calculada con las 22 sesiones EMMI; el último
+      valor diario, del 31-dic, fue 3,338%. La difusión oficial mensual del Banco de España está prevista para el <b>04-01-2027</b>;
+      hasta entonces se etiqueta provisional.</li>
+      <li><b>Actividad, empleo y vivienda:</b> el INE publicó el 3T definitivo el 23-dic: PIB +0,7% intertrimestral y
+      <b>+2,7% interanual</b>. La EPA 4T y el avance del PIB 4T están previstos para el 29-01; el IPV 4T, para el 05-03.
+      No hay todavía observación trimestral de 2026 comparable con las series mensuales que empiezan en dic-2026.</li>
+      <li><b>Llegadas irregulares:</b> Interior acumula <b>53.115</b> personas hasta el 15-dic (+47,8% interanual), frente a
+      49.410 a 30-nov. La diferencia entre esos acumulados provisionales da <b>3.705 llegadas en la primera quincena de diciembre</b>; Canarias suma 31.668
+      (+80,4%). El balance anual completo todavía no está publicado.</li>
+      <li><b>Finanzas públicas y derecho:</b> el BdE situó la deuda de las AAPP en <b>100,3% del PIB</b> en el 3T (15-dic);
+      la AIReF recoge un avance de octubre de 98,9% y advierte de que la reducción pierde impulso y de riesgos de
+      incumplimiento fiscal (23-dic). No se ha resuelto ningún criterio puro de ley.</li>
+    </ul>
+
+    <h3 style="margin-top:16px">3 · Comprobación de bandas p10-p90</h3>
+    <p style="color:var(--muted);font-size:.92rem">Se usa como unidad la <b>anchura completa p90-p10</b>, igual que en la
+    revisión de diciembre. Contraste contra dic-2026:</p>
+    <ul style="color:var(--muted);margin:6px 0 0 20px;font-size:.92rem">
+      <li><b>IPC:</b> 3,5% (adelanto) contra [2,64–3,15] → <b>0,69 anchuras</b> sobre el techo. <b>IPCA:</b> 3,4% →
+      0,49 anchuras, usando la banda IPC del modelo como referencia.</li>
+      <li><b>Euríbor:</b> 3,335% provisional contra [2,90–2,96] → <b>6,25 anchuras</b> sobre el techo.</li>
+      <li><b>Llegadas:</b> 3.705 en la primera quincena equivalen al 100,8% de la mediana mensual (3.675). El ritmo simple
+      a mes completo sería 7.410 contra [2.957–4.559], unas <b>1,78 anchuras</b> sobre p90; es una señal orientativa,
+      no una observación mensual cerrada.</li>
+    </ul>
+    <p style="color:var(--muted);font-size:.92rem"><b>Resultado:</b> IPC/IPCA, Euríbor y el ritmo migratorio quedan fuera
+    de banda; solo el Euríbor supera 2 anchuras. Por tanto, <b>no se cumple el disparo de dos variables &gt;2 anchuras</b>
+    y se mantiene el aviso de portada por la desviación extrema del Euríbor y el ritmo migratorio. PIB, paro, vivienda y
+    deuda no tienen un contraste válido nuevo porque sus últimos datos son anteriores al inicio del modelo o aún no se
+    han publicado. Las bandas anuales de 2027 todavía no son evaluables.</p>
+
+    <h3 style="margin-top:16px">4 · Fuentes de esta revisión (consultadas el 01-01-2027)</h3>
+    <ol style="color:var(--muted);margin:6px 0 0 20px;font-size:.85rem">
+      <li>INE — IPC/IPCA, indicador adelantado de diciembre (30-dic): <a target="_blank" rel="noopener noreferrer" href="https://www.ine.es/dyngs/Prensa/adIPC1226.htm">ine.es/adIPC1226</a>.</li>
+      <li>INE — IPC/IPCA definitivos de noviembre (15-dic): <a target="_blank" rel="noopener noreferrer" href="https://www.ine.es/dyngs/Prensa/IPC1126.htm">ine.es/IPC1126</a>.</li>
+      <li>BCE — decisiones de política monetaria (17-dic) y calendario del Consejo de Gobierno: <a target="_blank" rel="noopener noreferrer" href="https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html">decisión 17-12-2026</a> · <a target="_blank" rel="noopener noreferrer" href="https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html">calendario 2027</a>.</li>
+      <li>EMMI — publicación oficial diaria del Euríbor; BdE — difusión mensual prevista para el 04-01-2027; Rankia — cálculo provisional de las 22 sesiones y valor del 31-dic: <a target="_blank" rel="noopener noreferrer" href="https://emmi-benchmarks.eu/benchmarks/euribor/rate/">emmi-benchmarks.eu</a> · <a target="_blank" rel="noopener noreferrer" href="https://www.bde.es/wbe/es/noticias-eventos/eventos/agenda/euribor-hipotecario-diciembre-de-2026.html">bde.es</a> · <a target="_blank" rel="noopener noreferrer" href="https://rankia.com/blog/mejores-hipotecas/7609966-euribor-hoy-1-enero-2027">rankia.com</a>.</li>
+      <li>INE — Contabilidad Nacional Trimestral 3T (23-dic) y calendario de publicación 2027: <a target="_blank" rel="noopener noreferrer" href="https://www.ine.es/dyngs/Prensa/CNTR3T26.htm">ine.es/CNTR3T26</a> · <a target="_blank" rel="noopener noreferrer" href="https://www.ine.es/dynt3/Calendario/calenHTML.htm?q=2027">calendario INE</a>.</li>
+      <li>Ministerio del Interior — informes quincenales acumulados a 30-11 y 15-12-2026: <a target="_blank" rel="noopener noreferrer" href="https://www.interior.gob.es/opencms/export/sites/default/.galleries/galeria-de-prensa/documentos-y-multimedia/balances-e-informes/2026/21_informe_quincenal_acumulado_01-01_al_30-11-2026.pdf">30-11 [PDF]</a> · <a target="_blank" rel="noopener noreferrer" href="https://www.interior.gob.es/opencms/export/sites/default/.galleries/galeria-de-prensa/documentos-y-multimedia/balances-e-informes/2026/22_informe_quincenal_acumulado_01-01_al_15-12-2026.pdf">15-12 [PDF]</a>.</li>
+      <li>Congreso de los Diputados — propuesta de candidato (29-dic) y convocatoria de investidura (29-dic): <a target="_blank" rel="noopener noreferrer" href="https://www.congreso.es/notas-de-prensa?_notasprensa_mvcPath=detalle&amp;_notasprensa_notaId=52913">propuesta</a> · <a target="_blank" rel="noopener noreferrer" href="https://www.congreso.es/notas-de-prensa?_notasprensa_mvcPath=detalle&amp;_notasprensa_notaId=52914">convocatoria</a>.</li>
+      <li>Banco de España — deuda de las AAPP 3T (15-dic); AIReF — Observatorio de deuda (23-dic): <a target="_blank" rel="noopener noreferrer" href="https://www.bde.es/wbe/es/noticias-eventos/actualidad-banco-espana/deuda-aapp-2026t3.html">bde.es</a> · <a target="_blank" rel="noopener noreferrer" href="https://airef.es/wp-content/uploads/2026/12/Observatorio/261223_Nota-de-prensa-Observatorio-deuda.pdf">AIReF [PDF]</a>.</li>
+      <li>BOE-A-2026-25915 — prórroga de zonas tensionadas (publicada el 09-12-2026): <a target="_blank" rel="noopener noreferrer" href="https://www.boe.es/buscar/doc.php?id=BOE-A-2026-25915">boe.es</a>.</li>
     </ol>
   </div>
 </section>
@@ -812,7 +890,7 @@ sha256sum sim_legislatura.json   <span class="cm"># debe dar: 8be35dc78e0af9925a
 </main>
 
 <footer>
-  <span>El Oráculo de la Legislatura · v2 · revisado 05-12-2026 · sellado 30-11-2026 00:00 CET · semilla 20261130 · hash <span class="mono">8be35dc78e0a</span></span>
+  <span>El Oráculo de la Legislatura · v3 · revisado 01-01-2027 · sellado 30-11-2026 00:00 CET · semilla 20261130 · hash <span class="mono">8be35dc78e0a</span></span>
   <span id="visit-counter" class="visit-counter-badge">👁️ -- visitas</span>
 </footer>
 
@@ -825,7 +903,7 @@ var Q = {"x":[0,3,6,9,12,15,18,21,24,27,30,33,36,39,42,45,48],"u":{"med":[10.1,1
   var items = ['Investidura Feijóo en enero — <b>96%</b>','Coalición PP-Vox — <b>54%</b>','Legislatura completa — <b>70%</b>',
    'PIB 2027 — <b>+2,4%</b>','Paro 2030 — <b>9,6%</b>','Vivienda legislatura — <b>+26%</b>','Alquiler — <b>+19%</b>',
    'Deuda 2030 — <b>105,8% PIB</b>','Llegadas 2027 — <b>~42.000</b>','Recesión 2027 — <b>16%</b>','Anticipadas 28-29 — <b>20%</b>',
-   'Mayoría derecha 2030 — <b>65%</b>','Criterios sellados — <b>15</b>','Próxima revisión — <b>01-01-2027</b>','Revisión dic-2026 — <b>v2 · 05-12</b>'];
+   'Mayoría derecha 2030 — <b>65%</b>','Criterios sellados — <b>15</b>','Próxima revisión — <b>01-02-2027</b>','Revisión ene-2027 — <b>v3 · 01-01</b>'];
   var half = items.join('<span class="sep">✦</span>') + '<span class="sep">✦</span>';
   document.getElementById('ticker-track').innerHTML = half + half;
 })();
