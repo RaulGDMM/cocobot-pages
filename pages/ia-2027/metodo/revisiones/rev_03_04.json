@@ -1,0 +1,95 @@
+[
+  {
+    "tema": "03-local",
+    "grupo": "hechos",
+    "indice": 1,
+    "gravedad": "media",
+    "problema": "La regla generaliza el tramo de 48–128 GB: con 0,55 bytes por peso, un MoE de 100B requiere unos 51 GB solo para pesos en el cálculo de la fuente, y la caché KV añade más; no todo ese tramo permite esos modelos.",
+    "prueba_literal": "For **inference**, memory is roughly the size of the weights, which is the number of parameters times the bytes per parameter (2 for FP16, 1 for 8-bit, about 0.55 for common 4-bit formats), plus the KV cache, which grows with context length.",
+    "texto_corregido": "Como regla orientativa, 24–32 GB permiten modelos de 32B en 4 bits; los modelos densos de 70B y los MoE de 100B+ requieren más VRAM y deben comprobarse según el archivo exacto, la cuantización, el contexto y la caché KV, sin asumir que 48 GB bastan para cualquier MoE de 100B+."
+  },
+  {
+    "tema": "03-local",
+    "grupo": "hechos",
+    "indice": 8,
+    "gravedad": "media",
+    "problema": "El precio de Framework DIY no es equivalente al de los equipos con SSD: la base es sin almacenamiento y en preventa, y el artículo advierte que los precios de lista no garantizan stock ni checkout.",
+    "prueba_literal": "A DIY base without storage is not a like-for-like comparison with a finished 2TB machine.",
+    "texto_corregido": "El 8 de diciembre de 2026, las configuraciones Gorgon de 192 GB listado en EE. UU. mostraban 6.799 USD para Framework DIY —base sin SSD y en preventa— y GMKtec, 7.299,99 USD para AMD Halo en Micro Center (solo recogida en tienda) y 7.399 USD para Minisforum, agotada; eran precios de lista, no ofertas garantizadas de stock o checkout."
+  },
+  {
+    "tema": "03-local",
+    "grupo": "hechos",
+    "indice": 12,
+    "gravedad": "leve",
+    "problema": "Omite que el salto de 256 a 512 GB requiere la versión de GPU de 80 núcleos; los 5.499 USD de partida corresponden a la configuración de 96 GB, no a todas las configuraciones.",
+    "prueba_literal": "The step from 256 to 512 GB also requires the version with the 80-core GPU.",
+    "texto_corregido": "Mac Studio con M5 Ultra ofrece 1,2 TB/s de ancho de banda y memoria unificada de 96, 256 o 512 GB; la gama parte de 5.499 USD con 96 GB, pero el paso de 256 a 512 GB requiere la versión de GPU de 80 núcleos."
+  },
+  {
+    "tema": "03-local",
+    "grupo": "hechos",
+    "indice": 13,
+    "gravedad": "leve",
+    "problema": "La fuente dice «400B parameters and more» (400B o más), no «más de 400B»; la afirmación excluye por error los modelos de exactamente 400B.",
+    "prueba_literal": "512 GB costs $22,299 and is for models of 400B parameters and more",
+    "texto_corregido": "LLMCheck indicaba que el Mac Studio M5 Ultra de 256 GB costaba 9.499 USD y añadía MiMo-V2.6-Flash, mientras que el de 512 GB costaba 22.299 USD y se recomendaba para modelos de 400B o más parámetros."
+  },
+  {
+    "tema": "04-ram",
+    "grupo": "hechos",
+    "indice": 1,
+    "gravedad": "media",
+    "problema": "La afirmación presenta el ratio como «obleas por bit» y omite la referencia indispensable: es el consumo de obleas respecto a DRAM estándar para producir la misma salida de bits, no una cantidad absoluta de obleas por bit.",
+    "prueba_literal": "This requires more wafers than standard DRAM to produce the same bit output, a measure known as trade ratio.",
+    "texto_corregido": "Micron prevé que el ratio de obleas respecto a DRAM estándar para producir la misma salida de bits pase de aproximadamente 3:1 en HBM3E a cerca de 4:1 en HBM4E y a más de 5:1 en HBM5."
+  },
+  {
+    "tema": "04-ram",
+    "grupo": "hechos",
+    "indice": 5,
+    "gravedad": "media",
+    "problema": "La afirmación generaliza el 16% a todos los chips DDR5; la fuente lo limita al chip spot de 2 GB por chip (16 Gb, 2G×8), distinto de un módulo.",
+    "prueba_literal": "The 16% decline TrendForce reported is for a DDR5 chip with a capacity of 2GB per chip (2G×8).",
+    "texto_corregido": "TrendForce comunicó el 23 de diciembre de 2026 que el precio spot de un chip DDR5 de 16 Gb (2 GB, 2G×8) había caído un 16% entre principios de diciembre y el 22; no es una caída general de todos los chips ni de los módulos."
+  },
+  {
+    "tema": "04-ram",
+    "grupo": "hechos",
+    "indice": 12,
+    "gravedad": "media",
+    "problema": "Omite que la planta de Indiana es de empaquetado avanzado y prueba: las obleas se fabrican en Corea, no en una fábrica de obleas HBM en Indiana.",
+    "prueba_literal": "Cutting edge wafers produced by SK hynix in Korea will be delivered to Indiana, where they will undergo advanced packaging and testing before Made in USA products are supplied to US customers.",
+    "texto_corregido": "La planta de empaquetado avanzado de SK hynix en Indiana prevé abrir su cleanroom en octubre de 2028 e iniciar en la segunda mitad de 2029 la producción en masa de HBM de nueva generación; las obleas llegan desde Corea para empaquetado y prueba."
+  },
+  {
+    "tema": "04-ram",
+    "grupo": "hechos",
+    "indice": 14,
+    "gravedad": "leve",
+    "problema": "Omite la condición de destino y de mercado: la capacidad adicional se destinaría principalmente a China y no aumentaría significativamente la oferta global de DRAM de gama alta.",
+    "prueba_literal": "In the near term, the expansion is expected to reduce China’s reliance on standard DRAM imports, but is unlikely to significantly increase the global supply of high-end DRAM.",
+    "texto_corregido": "Commercial Times, citado por TrendForce, esperaba que la capacidad mensual de DRAM de CXMT subiera de unas 320.000 a 420.000 obleas en 2027, con salida adicional dirigida principalmente al mercado doméstico chino y sin un aumento significativo de la oferta global de DRAM de gama alta."
+  },
+  {
+    "tema": "04-ram",
+    "grupo": "hechos",
+    "indice": 15,
+    "gravedad": "leve",
+    "problema": "Omite que una parte de la producción adicional podría absorberse en el mercado doméstico chino en lugar de llegar pronto a mercados exteriores.",
+    "prueba_literal": "Institutional investors therefore expect that much of the additional output could be absorbed domestically rather than immediately flowing into overseas markets.",
+    "texto_corregido": "La tercera fábrica de YMTC en Wuhan estaba prevista para entrar en operaciones a finales de 2026 y aumentar gradualmente la producción durante 2027, aunque una parte de esa salida adicional podría absorberse en el mercado doméstico chino en lugar de dirigirse pronto a mercados exteriores."
+  },
+  {
+    "tema": "04-ram",
+    "grupo": "pronosticos_terceros",
+    "indice": 5,
+    "gravedad": "leve",
+    "problema": "Omite la salvedad de que, pese a la bajada del DRAM de consumo, el precio medio anual global de DRAM y los ingresos de los fabricantes seguirían por encima de 2026.",
+    "prueba_literal": "However, both the annual average selling price of DRAM overall and manufacturers' revenue are expected to exceed the previous year's.",
+    "texto_corregido": "XenoSpectrum, citando a TrendForce, esperaba que la escasez de DRAM se aliviara en 2027 y que los precios contractuales de DRAM de consumo empiecen a bajar en la segunda parte del año, pero el precio medio anual global de DRAM y los ingresos de los fabricantes seguirían por encima de los de 2026."
+  },
+  {
+    "revisados": 45
+  }
+]
